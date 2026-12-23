@@ -5,13 +5,13 @@ description: Las palabras justas para que vuelva a comprarte un cliente antiguo 
 
 # Despertar mi lista dormida
 
-El encargo entero está en `referencias/encargo.md`: síguelo, con sus apartados y en ese orden. El guion se lanza desde la carpeta de trabajo de la persona, con su ruta completa dentro de esta skill (abajo va corta). El encargo dice que no hacen falta archivos ni programas: los guiones solo ahorran trabajo; sin Node, rellena las plantillas tú. No envíes nada a nadie: ni WhatsApp, ni correo, ni llamada. Enseña siempre el borrador.
+El encargo entero está en `referencias/encargo.md`: síguelo, con sus apartados y en ese orden. Su apartado B (instalar el paquete) ya está hecho si estás leyendo esto: sáltalo. Los guiones se lanzan desde la carpeta de trabajo de la persona, con su ruta completa dentro de esta skill (abajo va corta). Sin Node y sin poder instalarlo, rellena las plantillas tú. No envíes nada a nadie: ni WhatsApp, ni correo, ni llamada. Enseña siempre el borrador.
 
-**A · Pregúntame.** Las ocho preguntas, de una en una, esperando cada respuesta. No pidas nombres, teléfonos ni datos de clientes.
+**A · Pregúntame.** Las nueve preguntas, todas juntas, numeradas, cada una con su respuesta por defecto. No pidas nombres, teléfonos ni datos de clientes.
 
 Si la oferta no lleva euros, pregunta qué se pone detrás de «tu vale de» y úsalo como `importe` (no lo dejes vacío).
 
-**B · Escribe los cinco textos.** Guarda las respuestas en `respuestas.json` y lanza el guion, que usa las plantillas del encargo tal cual:
+**C · Escribe los cinco textos y las tres respuestas.** Guarda las respuestas de la persona en `respuestas.json` y lanza el guion, que usa las plantillas del encargo tal cual:
 
 ```json
 {"nombre":"","negocio":"","vendes":"","campana":"","oferta":"","importe":"","plazo":"","despedida":"","crm":false}
@@ -19,14 +19,14 @@ Si la oferta no lleva euros, pregunta qué se pone detrás de «tu vale de» y �
 
 `node scripts/textos.mjs respuestas.json textos`. Sin plazo de envío deja `plazo` vacío. Con `crm` en `true` saca también el correo en HTML.
 
-**C · Comprueba antes de enseñármelos.** El guion cuenta huecos, llaves, líneas de baja y nombres. Repasa además las cinco casillas de «COMPROBACIONES FINALES» leyendo los textos. Enséñalos los cinco en el chat, di qué casillas has comprobado y cuáles dependen de la persona al enviar, y espera su «ok».
+**D · Comprueba antes de enseñarlos.** El guion cuenta textos, respuestas, huecos, llaves, líneas de baja y nombres. Repasa además las casillas de «COMPROBACIONES FINALES» leyendo los textos. Enséñalos en el chat, di qué casillas has comprobado y cuáles dependen de la persona al enviar, y espera su «ok».
 
-**D · Dame el informe.** Con su «ok», el informe del encargo con las cifras que ha dado el guion.
+**E · Separa y guarda**, con su «ok»: `node scripts/separar.mjs "MI-LISTA.csv" "CARPETA"`, y guarda los textos en su CRM o deja el correo como borrador, como dice el encargo. No abras la lista ni los archivos que salen; enseña solo las cifras. Si es un Excel, pásalo tú a CSV sin mostrar sus datos.
 
-## Los cinco pasos de la persona
+**F · Dame el informe** del encargo, con cada línea rellena.
 
-Cuando quiera seguir: 1 «Separa tu lista por tipo de teléfono», 2 «Mira a quién puedes llamar», 3 «Escribe tu audio», 4 «Manda el audio y contesta», 5 «Llama a los fijos». Los pasos 1, 2, 4 y 5 son suyos.
+## Lo que hace la persona
 
-Para el paso 1 hay un guion que no saca ningún dato de su ordenador: `node scripts/separar.mjs lista.csv`. No abras tú el archivo ni los que genera; enseña solo las tres cifras que imprime. Si tiene un Excel, que lo guarde como CSV.
+Aprueba, pone su contraseña o su huella, contesta, decide, manda los audios y llama. Lo demás lo haces tú.
 
-Para el paso 2: sin compra ni contacto en el último año, consulta a la gestoría antes de llamar. No es asesoramiento legal.
+Sin compra ni contacto en el último año, consulta a la gestoría antes de llamar. No es asesoramiento legal.

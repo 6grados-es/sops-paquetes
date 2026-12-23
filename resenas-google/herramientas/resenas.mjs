@@ -48,7 +48,7 @@ function revisar() {
   if ((atiende === 'voy' || !f.enseñar_direccion) && !(f.zonas || []).length) mal.push('Falta la zona a la que vas.');
   if ((f.zonas || []).length > 20) mal.push('Google deja 20 zonas como mucho.');
   if (f.solo_con_cita && hay(f.horario)) ojo.push('Si solo atiendes con cita, Google pide no poner horario.');
-  if (!f.solo_con_cita && !hay(f.horario)) mal.push('Falta el horario (o pon solo_con_cita).');
+  if (!f.solo_con_cita && !hay(f.horario)) mal.push('Falta el horario (o di que es solo con cita).');
   if (!hay(f.telefono) && !hay(f.web)) mal.push('Falta un teléfono o una web.');
   const d = f.descripcion || '';
   if (!hay(d)) mal.push('Falta la descripción.');

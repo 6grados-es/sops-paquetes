@@ -42,17 +42,17 @@ Pide permiso antes de instalar y antes de descargar (el modelo ocupa 740 MB).
    shasum -a 256 "$M/parakeet-ultra-Q8_0.gguf"   # 007a59761e9258779f189df396b50d12b83bb5b79e66df4b955c230d2f2a0a59
    ```
 5. `bash scripts/mac/instalar.sh command app es`
-6. Permisos, los da la persona (tú abres la pantalla y dices el nombre exacto): en Ajustes del Sistema > Privacidad y seguridad, **Micrófono** (Handy) y **Accesibilidad** (Handy y Hammerspoon). En macOS recientes la lista puede llamarse «Anulación de las protecciones del sistema y las apps».
+6. Permisos, dalos tú controlando el ordenador (la persona aprueba el control y pone su huella o contraseña; si algo no lo puedes pulsar, abre la pantalla y di el nombre exacto): en Ajustes del Sistema > Privacidad y seguridad, **Micrófono** (Handy) y **Accesibilidad** (Handy y Hammerspoon). En macOS recientes la lista puede llamarse «Anulación de las protecciones del sistema y las apps».
 7. Si Hammerspoon está abierto: su menú > Reload Config. Abre Handy.
 
 ## Instalar en Windows
-La app de Claude de Windows puede guardar lo que instala o cambia en una copia privada que Handy no ve. Por eso en Windows **tú no instalas ni tocas ajustes**: das las órdenes y la persona las pega en una **PowerShell abierta desde el menú Inicio** (no otra), cada una en su línea, y te copia lo que salga. No uses `&&`.
+La app de Claude de Windows puede guardar lo que instala o cambia en una copia privada que Handy no ve. Por eso en Windows lanza estas órdenes tú, pero **en la pestaña Terminal del panel de la app**, que está fuera de esa copia (no desde tu propia herramienta de órdenes ni con `Start-Process`). Si no puedes usar esa pestaña, da las órdenes a la persona para que las pegue en una PowerShell abierta desde el menú Inicio y te copie lo que salga. Cada una en su línea; no uses `&&`.
 Si no tiene tecla Ctrl derecho, para y díselo antes de instalar nada.
 
 1. `winget install -e --id cjpais.Handy --source winget`
    Si da `0x800704c7`, Windows pide permiso de administrador para un componente gráfico: si ya existen `vulkan-1.dll` y `vcruntime140.dll` en `C:\Windows\System32`, repite con `--skip-dependencies`.
 2. `winget install -e --id AutoHotkey.AutoHotkey --source winget`
-3. Que abra Handy unos 10 segundos y lo cierre del todo.
+3. Abre Handy unos 10 segundos y ciérralo del todo.
 4. El modelo (740 MB), tres órdenes:
    ```powershell
    New-Item -ItemType Directory -Force "$env:APPDATA\com.pais.handy\models" | Out-Null
@@ -64,7 +64,7 @@ Si no tiene tecla Ctrl derecho, para y díselo antes de instalar nada.
 6. Configuración > Privacidad y seguridad > Micrófono: activado, también «Permitir que las aplicaciones de escritorio accedan».
 
 ## Comprobar (siempre, antes de decir que está)
-1. Mac: `bash scripts/mac/comprobar.sh`. Windows: la persona pega en la PowerShell del menú Inicio `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\dictar-con-una-tecla\scripts\windows\comprobar.ps1"`.
+1. Mac: `bash scripts/mac/comprobar.sh`. Windows, en esa misma terminal: `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\dictar-con-una-tecla\scripts\windows\comprobar.ps1"`.
 2. La persona abre un bloc de notas, pulsa la tecla, dice «esto es una prueba», vuelve a pulsar. Tiene que salir escrito.
 3. En modo `app`, lo mismo dentro de Claude (y de ChatGPT si lo usa): se enciende el micro de la app y el segundo toque lo apaga.
 No digas que funciona hasta ver el texto escrito.
@@ -81,5 +81,5 @@ No digas que funciona hasta ver el texto escrito.
 | Claude o ChatGPT delante y avisa de que no encuentra el micro | Abre un chat. Si han cambiado el nombre del botón, añádelo a la lista del guion. |
 
 ## Deshacer
-Cierra Handy. Mac: `bash scripts/mac/deshacer.sh` y Reload Config. Windows: la persona pega en la PowerShell del menú Inicio `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\dictar-con-una-tecla\scripts\windows\deshacer.ps1"`.
+Cierra Handy. Mac: `bash scripts/mac/deshacer.sh` y Reload Config. Windows, en esa misma terminal: `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\dictar-con-una-tecla\scripts\windows\deshacer.ps1"`.
 Los programas y el modelo se quedan; si la persona quiere quitarlos, se desinstalan aparte.

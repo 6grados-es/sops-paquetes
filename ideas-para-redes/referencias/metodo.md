@@ -3,10 +3,10 @@
 ## Semana
 | Día (ejemplo) | Qué se hace |
 |---|---|
-| Lunes | Apuntar preguntas y elegir tres |
-| Martes | Tres frases de gancho, la palabra que pides y el guion de cada una |
-| Miércoles | Grabar todo de una sentada |
-| Jueves, sábado y lunes siguiente | Publicar un vídeo cada día |
+| Un día | Apuntar preguntas y elegir tres |
+| Otro | Tres frases de gancho, la palabra que pides y el guion de cada una |
+| Otro | Grabar todo de una sentada |
+| Tres días alternos (por defecto, martes, jueves y sábado) | Publicar un vídeo cada día |
 | Cada día | Contestar hasta que haya charla |
 | 7 días después de cada vídeo | Mirar números y cambiar una cosa |
 

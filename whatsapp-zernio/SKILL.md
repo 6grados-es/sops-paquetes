@@ -15,7 +15,7 @@ El guion es `scripts/whatsapp.mjs`, al lado de este archivo. Necesita Node 18 o 
 
 ## La primera vez
 
-1. `node <carpeta>/scripts/whatsapp.mjs llave`: crea el archivo de la llave y lo abre. La persona pega la llave, guarda y cierra. Antes, que la cree en zernio.com, en «API Keys», con el permiso de solo lectura («Read»): así Zernio rechaza cualquier envío hecho con ella.
+1. `node <carpeta>/scripts/whatsapp.mjs llave`: crea el archivo de la llave y lo abre. La persona pega la llave, guarda y cierra. Antes, abre tú https://zernio.com/dashboard/api-keys y empieza una llave «mi Claude» con el permiso de solo lectura («Read»); crearla, copiarla y pegarla lo hace la persona. Así Zernio rechaza cualquier envío hecho con ella.
 2. `node <carpeta>/scripts/whatsapp.mjs comprobar`: tiene que decir «conectado» con las cuatro últimas cifras de su número. Que las confirme.
 
 ## Cada vez

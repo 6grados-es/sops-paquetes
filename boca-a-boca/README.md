@@ -10,7 +10,7 @@ Después abre un chat nuevo y di: «Quiero conseguir clientes con mi boca a boca
 
 ## Qué necesitas
 
-Claude con la pestaña Code (plan de pago), Node y tu lista o tus contactos exportados. Nada más que pagar.
+Claude con la pestaña Code (plan de pago) y tu lista o tus contactos (Claude los exporta contigo delante). Si falta Node, lo instala Claude. Nada más que pagar.
 
 ## Cómo se comprueba que funciona
 

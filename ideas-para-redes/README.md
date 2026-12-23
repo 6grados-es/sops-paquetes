@@ -4,13 +4,13 @@ De lo que te preguntan tus clientes saca tres vídeos a la semana: tres ganchos 
 
 ## Para instalarlo, pega esto en Claude (en la app, pestaña Code, o en la Terminal)
 
-> Instala la skill ideas-para-redes: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/ideas-para-redes.zip en una carpeta temporal, descomprímelo y ejecuta dentro `node ideas-para-redes/instalar.mjs`.
+> Instala la skill ideas-para-redes: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/ideas-para-redes.zip en una carpeta temporal, descomprímelo y ejecuta dentro `node ideas-para-redes/instalar.mjs`. Si no hay Node, copia la carpeta ideas-para-redes a mi carpeta .claude/skills.
 
 Después abre un chat nuevo en la carpeta de tu negocio y di: «No sé qué subir, estas son las preguntas que me hacen».
 
 ## Qué necesitas
 
-Claude con acceso a una carpeta y Node. Un móvil. No hace falta gastar dinero.
+Claude con acceso a una carpeta. Un móvil. No hace falta gastar dinero.
 
 ## Cómo se comprueba que funciona
 

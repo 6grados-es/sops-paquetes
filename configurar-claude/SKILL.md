@@ -17,9 +17,11 @@ Hablas con una persona que no sabe de informática: frases cortas, sin jerga, y 
 ## 1. Mira (sin cambiar nada)
 Carpeta de Claude: Mac `~/.claude`, Windows `%USERPROFILE%\.claude`. Lee, si existen, `settings.json` y `CLAUDE.md`. Para comprobar el JSON: `python3 -m json.tool <archivo>` (Mac) o `Get-Content -Raw <archivo> | ConvertFrom-Json` (PowerShell); si no hay ninguna, léelo con cuidado.
 
-## 2. Pregunta, una sola vez y todo junto
-1. ¿Qué plan pagas: Pro, Max u otro? (se ve en Ajustes › Facturación o en claude.ai › tu nombre).
-2. ¿Cómo te llamas y a qué te dedicas?
+## 2. Pregunta, una sola vez y todo junto (lo que no conteste va por defecto)
+1. Nombre y oficio. Por defecto: lo sacas de su cerebro, su web o sus chats y le enseñas la línea.
+2. Plan, Pro o Max. Por defecto: míralo tú (`claude auth status` o la tarjeta de uso) y, si no sale, Pro.
+3. ¿Quiere seguir los chats desde el móvil? Por defecto: no.
+4. ¿Qué apps usa y quiere conectar? Por defecto: correo y agenda.
 
 ## 3. Enseña la revisión
 Comprueba antes en https://code.claude.com/docs/en/model-config los nombres de los modelos de hoy. Lo de abajo es de diciembre de 2026.
@@ -31,6 +33,7 @@ Comprueba antes en https://code.claude.com/docs/en/model-config los nombres de l
 | Cuánto piensa | `modelSettings.<modelo>.effortLevel` | `"high"` en `claude-sonnet-5-6` | `"high"` en `claude-opus-5-6` |
 | Resumir el chat largo | `autoCompactWindow` | `400000` | `400000` |
 
+`modelSettings` pide la versión 2.1.251 de Code o más: si la suya es anterior, actualízala tú o dile qué botón pulsar.
 El esfuerzo va dentro de `modelSettings`: un `effortLevel` suelto en el archivo del usuario se ignora en los modelos nuevos. Si ya hay un `effortLevel` suelto, déjalo y dilo.
 Plan gratis: la pestaña Code sale, pero al pulsarla pide pagar. Di que solo puede hacer la lista del paso 6.
 
@@ -58,17 +61,18 @@ En `CLAUDE.md` escribe este bloque entre sus dos marcas, con su nombre y su ofic
 ## 5. Comprueba
 Relee los dos archivos, comprueba que el JSON sigue siendo válido y que `permissions` está igual que antes. Si algo falla, restaura la copia y dilo.
 
-## 6. Lo que solo puede hacer la persona
-No puedes verlo ni tocarlo desde aquí: no digas que está hecho. Dale esta lista numerada, con el texto de instrucciones ya relleno para pegar:
-1. Ajustes › Privacidad › «Ayuda a mejorar nuestros modelos de IA»: apagado.
-2. Ajustes › «Instrucciones para Claude» (está en «Tu Claude» o en «General»): pega el texto de «Sobre mí».
-3. Memoria (en «Tu Claude» o en «Memoria»): abrirla y corregir lo que esté mal.
-4. Abajo a la izquierda, su nombre › Language: español (España). Si dicta: Ajustes › Capacidades (o General) › «Idioma del dictado».
-5. Modo de permisos, bajo el cuadro de escribir de la pestaña Code: «Automático» para el día a día; «Manual» si hay datos de otras personas; planificación para lo grande.
-6. «Mantener el ordenador activo» y «Conectar las nuevas sesiones a Remote Control», solo si quiere seguir desde el móvil.
-7. «Omitir permisos», sin activar (Ajustes › Code), y «Activar uso del ordenador», apagado (Ajustes › Capacidades).
-8. Ajustes › Uso › «Créditos de uso»: sin activar, o con un tope.
-9. «+» › Gestionar conectores: conectar solo lo que use.
+## 6. El resto, hazlo tú (con su «sí» a la propuesta)
+Hazlo en su navegador (claude.ai › Ajustes; la sesión la inicia la persona) o en la app. Si para eso te falta la extensión de Claude para Chrome o el control del ordenador, pídelo una vez y di para qué; si lo activáis para esto, al acabar pregunta si lo deja. De uno en uno: después de cada uno vuelve a mirar el ajuste y enseña cómo ha quedado. No digas que está hecho sin haberlo visto. Lo que de verdad no puedas pulsar, dilo con su motivo y guíale solo en eso.
+1. Privacidad › «Ayuda a mejorar nuestros modelos de IA»: apagado.
+2. «Instrucciones para Claude»: pega las tres líneas de «Sobre mí», ya rellenas, sin borrar lo que hubiera, y guarda.
+3. Memoria: léela y enseña lo que parezca viejo o falso; corrige o borra solo lo que diga.
+4. Idioma de la app: español (España). Capacidades: «Idioma hablado» e «Idioma del dictado» en español.
+5. Selector de modelo y Esfuerzo del chat: el de su plan y Alto.
+6. Modo de permisos, bajo el cuadro de Code: este no lo tocas. Explica en tres líneas Automático, Manual y planificación y lo elige la persona.
+7. «Omitir permisos» sin activar (Ajustes › Code); di cómo está «Activar uso del ordenador» (Ajustes › Capacidades): apagado si no lo usa.
+8. Uso › «Créditos de uso»: sin activar o con tope. Si no, dilo: el dinero lo decide la persona.
+9. «+» › Gestionar conectores: conecta solo lo que usa (el permiso de cada cuenta lo da la persona) y deja enviar y borrar en «Requiere aprobación».
+10. Solo si quiere el móvil: «Conectar las nuevas sesiones a Remote Control» y «Mantener el ordenador activo»; la app del móvil la instala la persona.
 
 ## 7. Informe
 En pocas líneas: qué has cambiado, dónde está la copia, qué no has podido ver y que vale a partir de un chat nuevo.

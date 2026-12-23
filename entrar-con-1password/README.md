@@ -9,8 +9,6 @@ Pega esto en un chat de Claude, en la pestaña Code de la app de Claude para Mac
     Instala la skill entrar-con-1password: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/entrar-con-1password.zip en una carpeta temporal y descomprímelo.
     Copia su carpeta entrar-con-1password entera en ~/.claude/skills/entrar-con-1password, ejecuta scripts/comprobar.sh y dime qué me falta.
 
-Si la descargas tú ([ZIP](https://github.com/6grados-es/sops-paquetes/raw/main/zip/entrar-con-1password.zip)): copia la carpeta `entrar-con-1password` dentro de `~/.claude/skills/`.
-
 ## Qué necesitas
 
 - Un Mac (no funciona en Windows).

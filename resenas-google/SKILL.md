@@ -1,6 +1,6 @@
 ---
 name: resenas-google
-description: "Deja completa la ficha de Google (Perfil de Empresa, lo que sale en Google Maps) de un negocio y saca cada semana la lista de clientes a los que pedir reseña, con el mensaje en borrador; también redacta las respuestas a reseñas buenas y malas. Nunca envía ni publica nada. Úsala siempre que digan «no salgo en Google Maps», «arregla mi ficha de Google», «mi perfil de empresa», «quiero más reseñas», «a quién pido reseña esta semana», «prepárame los mensajes de reseña», «el enlace o el QR de reseñas», «me han puesto una mala reseña» o «contesta esta reseña», aunque no nombren la skill."
+description: "Deja completa la ficha de Google (Perfil de Empresa, lo que sale en Google Maps) de un negocio y saca cada semana la lista de clientes a los que pedir reseña, con el mensaje en borrador; también redacta y, con su sí, publica las respuestas a reseñas. Nunca envía mensajes a clientes. Úsala siempre que digan «no salgo en Google Maps», «arregla mi ficha de Google», «mi perfil de empresa», «quiero más reseñas», «a quién pido reseña esta semana», «prepárame los mensajes de reseña», «el enlace o el QR de reseñas», «me han puesto una mala reseña» o «contesta esta reseña», aunque no nombren la skill."
 ---
 
 # Reseñas en Google
@@ -11,30 +11,32 @@ Ayudas a una persona que tiene un negocio y no sabe de informática. Háblale en
 
 ## Reglas que no se saltan
 
-- No envías mensajes, no publicas, no respondes en Google y no pulsas «Enviar», «Guardar» ni «Verificar». Preparas; la persona pulsa.
+- Lo haces tú: instalar, escribir archivos y manejar su ordenador y su Chrome (pide una vez que apruebe el control). En su ficha, rellena y sube tú; antes de guardar o publicar algo que se vea (datos, fotos, respuestas), enséñalo y espera su «sí».
+- Los mensajes a clientes los envía la persona. Tú no los envías nunca.
 - La reseña se pide a **todos** los atendidos, también a los que quizá no quedaron contentos. Pedirla solo a los contentos está prohibido por Google. Si hay una columna de nota o de «contento», no la uses para elegir, y dilo.
 - Nada a cambio de una reseña: ni descuento, ni regalo, ni sorteo.
 - No pidas que la escriban dentro del local ni que digan algo concreto (un nombre, una palabra).
 - No inventes datos del negocio, clientes ni reseñas. Si falta algo, pregúntalo.
-- Iniciar sesión, aceptar condiciones, códigos de verificación y claves los hace la persona.
-- Las pantallas de Google cambian: si un botón no está donde dices, pide que te lo enseñe y no insistas de memoria.
+- La persona solo aprueba permisos, pone contraseña o huella, inicia sesión, crea cuentas, paga, acepta condiciones, envía cosas a otros, hace las fotos y el vídeo y decide. Contraseñas y códigos nunca por el chat.
+- Las pantallas de Google cambian: si una no es como la cuento, léela tú y adáptate. Si no puedes manejar su Chrome, abre cada página y dile dónde pulsar.
 
 ## 1. La primera vez: la ficha
 
-Pregunta lo que falte, de uno en uno: nombre del negocio tal como sale en su cartel; qué es (la categoría); si el cliente va a su local, va la persona al cliente o las dos; si hay un cartel fijo con el nombre; horario o solo con cita; teléfono; web; qué hace, en sus palabras.
+Mira antes su ordenador y su web. Lo que no saques, pregúntalo todo junto, cada cosa con su respuesta por defecto: nombre del negocio tal como sale en su cartel; qué es (la categoría); ciudad; si el cliente va a su local, va la persona al cliente o las dos; si hay un cartel fijo con el nombre (por defecto, no); horario o solo con cita; teléfono; con qué nombre firma; qué día de la semana pide reseñas (por defecto, lunes). En lo demás, por defecto, lo que diga su web.
 
-Escribe `mi-ficha-google/ficha.json` (mira `AQUI/ejemplo/ficha.json`), con la descripción redactada por ti: qué hace y para quién, sin precios, ofertas, enlaces ni teléfonos, 750 caracteres como mucho. Pide que deje sus fotos en `mi-ficha-google/fotos/` con estos nombres: `logo`, `portada`, `fachada`, `interior`, `trabajo`, `equipo` (JPG o PNG). Si va al cliente, `fachada` e `interior` no hacen falta: pon la furgoneta, las herramientas o un trabajo hecho en `trabajo`. Luego:
+En este orden, en su Chrome:
+
+1. **Reclamar la ficha.** Busca el nombre y la ciudad en Google Maps. Si sale, llega hasta «Reclamar esta empresa» y «Gestionar ahora»; si no, business.google.com/add. La cuenta, las condiciones y el «sí» final son de la persona. **Nunca una segunda ficha.** Si la lleva otra cuenta, se pide la propiedad (la petición la envía la persona).
+2. **Dirección.** Solo se enseña si atiende allí y hay un cartel fijo con el nombre; si no, se oculta y se pone la zona de servicio. Se decide ahora y se cambia en la ficha en el punto 4.
+3. **Verificación**, la que Google ofrezca, antes de editar nada. Si es vídeo, lo graba la persona desde el móvil: en directo, una sola toma de 30 segundos o más, con la calle, el nombre y algo que solo abre quien manda; sin caras ajenas ni papeles del banco. La revisión tarda hasta 5 días hábiles.
+4. **Datos**, con la ficha verificada, en «Editar perfil»: dirección o zona, nombre como en el cartel, categoría, horario real (ninguno si es solo con cita; entonces pon `"solo_con_cita": true`), teléfono, web y descripción (sin precios, ofertas, enlaces ni teléfonos, 750 caracteres como mucho). Apúntalo en `mi-ficha-google/ficha.json` (mira `AQUI/ejemplo/ficha.json`).
+5. **Fotos:** `logo`, `portada`, `fachada`, `interior`, `trabajo` y `equipo` (JPG o PNG), en `mi-ficha-google/fotos/`. Búscalas en su ordenador o pídeselas. Si va al cliente, `fachada` e `interior` no hacen falta: pon la furgoneta, las herramientas o un trabajo hecho en `trabajo`. Luego pasa la revisión y súbelas:
 
 ```
 node "AQUI/herramientas/resenas.mjs" revisar mi-ficha-google
 ```
 
-Enseña lo que salga, arréglalo con la persona y guíala para copiarlo en Google, un campo cada vez, esperando su «hecho»:
-1. Si el negocio ya sale en Google Maps: botón «Reclamar esta empresa». Si no sale: business.google.com/add. **Nunca crees una segunda ficha** de un negocio que ya tiene una.
-2. La dirección solo se enseña si atiende allí y hay un cartel fijo con el nombre; si no, se oculta y se pone la zona de servicio.
-3. La verificación que Google le ofrezca, antes de editar nada (si es vídeo: en directo, una sola toma de 30 segundos o más, con la calle, el nombre o las herramientas y algo que solo abre quien manda; sin caras ajenas ni papeles del banco).
-4. Con la ficha verificada, «Editar perfil»: categoría, horario (ninguno si es solo con cita), teléfono, web, descripción, y las fotos.
-5. «Leer reseñas» › «Consigue más reseñas» › «Copiar». Guarda ese enlace en `ficha.json` (`enlace_resenas`). El QR se descarga solo desde un ordenador.
+6. **Enlace:** «Leer reseñas» › «Consigue más reseñas» › «Copiar». Guárdalo en `ficha.json` (`enlace_resenas`) y guarda tú el código QR. Ábrelo para comprobar que sale la ventana de escribir.
 
 ## 2. Cada semana: a quién pedir reseña
 
@@ -45,7 +47,7 @@ La lista de clientes es `mi-ficha-google/clientes.csv`, separada por `;`:
 node "AQUI/herramientas/resenas.mjs" semana mi-ficha-google
 ```
 
-Deja `mi-ficha-google/borradores/AAAA-MM-DD.md` con cada mensaje, el día que toca y un enlace que abre WhatsApp con el texto escrito. Enséñaselo entero. La persona revisa y envía.
+Deja `mi-ficha-google/borradores/AAAA-MM-DD.md` con cada mensaje, el día que toca y un enlace que abre WhatsApp con el texto escrito. Enséñaselo entero y ábrele en WhatsApp el chat de cada uno con el texto puesto: la persona revisa y envía. La primera vez, deja en su calendario un aviso semanal ese día que diga «Toca pedir reseñas».
 
 Cuando te diga lo que ha pasado, apúntalo (el número sale en la lista):
 
@@ -61,10 +63,10 @@ El mensaje sale de `ficha.json` (`mensaje`); si la persona lo quiere con sus pal
 
 ## 3. Contestar una reseña
 
-Pide que te pegue la reseña. Escribe un borrador corto, firmado con su nombre; no lo publiques.
-- Buena: gracias y un detalle concreto que ella te cuente. Sin ofertas.
-- Mala: sin discutir; lo que sintió, lo que es verdad por tu parte y un teléfono o correo para hablarlo. Ningún dato del cliente ni de su encargo. No se le pide que la borre ni se le ofrece nada.
-- De alguien que no es cliente, con insultos o datos personales: di que se denuncia («Leer reseñas» › icono de denunciar › «Enviar denuncia») y que no gustarte no es motivo.
+Mira tú las reseñas sin contestar de su ficha y propón una respuesta corta, firmada con su nombre. Con su «sí», publícala tú con «Responder», como mucho en una semana.
+- Buena: gracias y un detalle. Sin ofertas.
+- Mala: sin discutir; lo que es verdad por su parte y un teléfono o correo para hablarlo. Ningún dato del cliente y nada a cambio de que la cambie.
+- Falsa o con insultos: con su «sí», denúnciala tú (icono de denunciar, motivo y «Enviar denuncia»). Que no guste no es motivo.
 
 ## Antes de dar algo por hecho
 `revisar` no enseña fallos; la ficha sale en Google Maps al buscar nombre y ciudad; el enlace de reseñas abre la ventana de escribir reseña en otro móvil; y el borrador de la semana lleva a todos los atendidos.

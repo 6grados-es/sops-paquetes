@@ -10,7 +10,7 @@ Después abre un chat nuevo y di: «Quiero despertar mi lista dormida».
 
 ## Qué necesitas
 
-Claude con la pestaña Code, Node y tu lista en CSV (para separarla). Los textos no cuestan nada aparte de tu plan.
+Claude con la pestaña Code y tu lista en CSV o Excel (para separarla). Si falta Node, lo instala Claude. Los textos no cuestan nada aparte de tu plan.
 
 ## Cómo se comprueba que funciona
 

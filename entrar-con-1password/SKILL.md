@@ -78,7 +78,7 @@ Si la extensión de 1Password parece apagada en Chrome mientras trabajas, es nor
 
 Si todavía no tiene 1Password o guarda sus claves en Chrome:
 
-1. 1Password lo instala y crea la cuenta él, desde 1password.com. La contraseña de la cuenta y el Secret Key no los ves tú.
+1. La app de 1Password la descargas e instalas tú (o la actualizas si es anterior a la 8.12.28). La cuenta la crea o la abre él; la contraseña y el Secret Key no los ves tú. La extensión de Chrome la añade él con «Añadir a Chrome»: Chrome no deja que la pulses tú.
 2. El archivo de exportación de Chrome lleva **todas** sus contraseñas sin proteger: lo exporta y lo importa él (Chrome: Google Password Manager › Settings › Download file; 1Password: File › Import › Chrome). Tú no lo abres.
 3. Cuando diga que ha importado, pídele permiso para borrar ese archivo de forma definitiva y comprueba que no queda.
 

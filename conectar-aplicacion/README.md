@@ -10,7 +10,7 @@ Después abre un chat nuevo y di: «Conéctame una aplicación».
 
 ## Qué necesitas
 
-Claude con la pestaña Code y Node. Según la app: su cuenta, una clave, o Chrome con la extensión de Claude (plan de pago).
+Claude con la pestaña Code, en Mac o Windows (si falta Node, lo instala Claude). Según la app: su cuenta, una clave, o Chrome con la extensión de Claude (plan de pago).
 
 ## Cómo se comprueba que funciona
 

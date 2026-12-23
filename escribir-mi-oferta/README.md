@@ -4,7 +4,7 @@ La hoja «Mi oferta»: a quién, qué promesa, qué se lleva, bonos, garantía y
 
 ## Para instalarlo, pega esto en Claude
 
-> Instala la skill escribir-mi-oferta: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/escribir-mi-oferta.zip en una carpeta temporal, descomprímelo y ejecuta dentro `node escribir-mi-oferta/instalar.mjs`.
+> Instala la skill escribir-mi-oferta: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/escribir-mi-oferta.zip en una carpeta temporal, descomprímelo y ejecuta dentro `node escribir-mi-oferta/instalar.mjs`. Si no hay Node, copia la carpeta escribir-mi-oferta a mi carpeta .claude/skills.
 
 Después abre un chat nuevo y di: «Ayúdame a escribir mi oferta».
 

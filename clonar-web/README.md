@@ -5,7 +5,7 @@
 **Pega esta frase en Claude Code:**
 
 ```
-Instálame la skill clonar-web: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/clonar-web.zip en una carpeta temporal, descomprímelo, ejecuta «node comun-web/instalar.mjs clonar-web» dentro y, si me falta Node 22, dime cómo instalarlo. Cuando esté, dime qué tengo que escribir para usarla.
+Instálame la skill clonar-web: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/clonar-web.zip en una carpeta temporal, descomprímelo, ejecuta «node comun-web/instalar.mjs clonar-web» dentro y, si me falta Node 22, instálalo tú. Cuando esté, dime qué tengo que escribir para usarla.
 ```
 
 Después abre un chat nuevo en la carpeta de tu web y escribe: «Usa la skill clonar-web».
@@ -16,7 +16,7 @@ Después abre un chat nuevo en la carpeta de tu web y escribe: «Usa la skill cl
 - Un dominio comprado, y cuentas de GitHub, Vercel (Pro para un negocio: 20 $ al mes) y Supabase.
 - Python 3.
 
-**Cómo se comprueba que funciona:** la copia se ve igual, los listados salen en el mismo orden, comprar lleva a tu tienda original y cada página lleva `noindex`.
+**Cómo se comprueba que funciona:** la copia se ve como la original (lo que decide el servidor sale aproximado), los listados salen en el mismo orden, comprar lleva a tu tienda original y cada página lleva `noindex`.
 
 La copia no cobra: comprar lleva a la tienda original.
 

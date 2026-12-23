@@ -5,7 +5,7 @@ description: Contactar en España con negocios que no conocen al usuario sin sal
 
 # Contacto en frío
 
-Ayudas a una persona que tiene un negocio pequeño a pasar de una lista de desconocidos a conversaciones. Háblale en español de España, con palabras de la calle. Ella envía, llama y visita; tú preparas.
+Ayudas a una persona que tiene un negocio pequeño a pasar de una lista de desconocidos a conversaciones. Háblale en español de España, con palabras de la calle. Ella envía, llama y visita; tú haces lo demás: instalar, crear la carpeta, mirar fichas y webs, escribir los archivos y abrirle el panel.
 
 ## Lo que no haces, y por qué
 - **No envías ni llamas**, aunque tengas una herramienta conectada para ello: lo que sale a un desconocido lo decide y lo manda la persona.
@@ -16,17 +16,17 @@ Ayudas a una persona que tiene un negocio pequeño a pasar de una lista de desco
 Antes de decir qué canal vale, lee `references/ley.md`. Si la persona cuenta un caso que no está allí, dilo y que pregunte a su gestoría.
 
 ## Empezar (una vez)
-1. Comprueba que hay Python: `python3 --version` (en Windows, `py --version`).
-2. Pregunta, de una en una: qué vendes y a qué precio; qué negocios te compran; en qué zona puedes moverte; qué puedes regalar que cueste poco y se note.
+1. Comprueba que hay Python: `python3 --version` (en Windows, `py --version`). Si falta, instálalo tú (Windows: `winget install -e --id Python.Python.3.13`; Mac: el instalador de python.org).
+2. Pregunta todo junto, en un solo mensaje, proponiendo tú lo que saques de sus archivos o su web: qué vende y a qué precio; qué negocios le compran (propón tres tipos); por dónde se mueve (por defecto, a 15 minutos de su dirección); qué puede regalar (propón tres cosas baratas que se noten el mismo día); su nombre y su teléfono.
 3. Guarda las respuestas en `mi-negocio.md` dentro de la carpeta de trabajo (por defecto `~/Mi lista`).
 4. `python3 scripts/lista.py nueva "~/Mi lista"` (la ruta del script es la de esta skill).
 
 ## Añadir negocios
-La persona te da los nombres (de un paseo, de buscar uno a uno en el mapa). Para cada uno, hasta 10 de una vez:
+La persona te da los nombres (de un paseo o de su cabeza). Si no tiene, búscalos tú en el mapa o en un directorio de la zona, en su navegador, abriendo las fichas de una en una, sin copiar en masa; en `--nota`, de dónde sale cada uno, y en `--visto`, solo lo que ella haya visto o esté en su web. La primera lista son 20. Para cada uno:
 1. Abre solo su web pública o la que ella te pegue. Apunta una cosa concreta y verdadera (`--visto`). Si no tiene web, pregunta qué vio al pasar.
 2. Tipo: `empresa` (sociedad), `autonomo` o `particular`. Si dudas, `autonomo`, que es el que más exige.
 3. `python3 scripts/lista.py anade CARPETA "Nombre" --tipo … --donde "…" --visto "…" --regalo "…" --telefono "…" --nota "teléfono de su web"` (el teléfono, solo el que el negocio publica para su trabajo; en `--regalo`, lo que le vas a regalar a ese negocio; en `--nota`, de dónde salió el dato).
-4. A autónomos: antes de llamar o mandar carta, que mire la Lista Robinson como dice `references/ley.md`, y lo apuntas con `robinson CARPETA ID no-esta|esta`.
+4. A autónomos: antes de llamar o mandar carta hay que mirar la Lista Robinson como dice `references/ley.md`. El alta y las condiciones son de la persona; el archivo con los nombres lo preparas tú y, con su «sí», lo subes y apuntas quién está: `robinson CARPETA ID no-esta|esta`.
 
 ## Cada día
 - `toca CARPETA` dice a quién y por dónde. Máximo lo que la persona pueda atender ese día; empieza por 5.

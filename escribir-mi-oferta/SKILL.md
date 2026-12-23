@@ -5,7 +5,7 @@ description: Escribe tu oferta en una hoja con las palabras de tus clientes, en 
 
 # Escribir mi oferta
 
-El encargo entero está en `referencias/encargo.md`: síguelo. El guion se lanza desde la carpeta de trabajo de la persona, con su ruta completa dentro de esta skill (abajo va corta). Antes de nada, lee lo que haya en el chat o en la carpeta sobre el negocio. Pregunta de una en una. Al acabar cada paso enseña solo el resultado y espera el «sí».
+El encargo entero está en `referencias/encargo.md`: síguelo. Su bloque «ANTES DE EMPEZAR» (instalar esta skill) ya está hecho si estás leyendo esto: sáltalo. El guion se lanza desde la carpeta de trabajo de la persona, con su ruta completa dentro de esta skill (abajo va corta). Antes de nada, lee lo que haya en el chat o en la carpeta sobre el negocio. Pregunta de una en una. Al acabar cada paso enseña solo el resultado y espera el «sí».
 
 Los pasos, en este orden y con estos nombres:
 
@@ -13,10 +13,17 @@ Los pasos, en este orden y con estos nombres:
 2. Pregunta qué hizo ayer
 3. Copia sus palabras
 4. Escribe tu promesa en una frase
-5a. Dale la vuelta al freno
+5a. Convierte cada freno de tu cliente en algo que haces tú
 5b. Ponle nombre a la solución
 6a. Quita la última duda
 6b. Pon el precio
+
+Cuatro cosas que no se olvidan:
+
+- Si al leerle las frases un cliente solo dice «está bien», hay que preguntarle cómo lo diría él.
+- Si de un freno quedan dos formas sin tachar, se queda la que a la persona le cuesta menos.
+- Se garantiza lo que la persona entrega, no lo que depende también del cliente.
+- Los mensajes a clientes los escribes tú y los manda la persona.
 
 Lo que supongas sobre sus clientes lleva «(por comprobar)». No inventes clientes, frases, cifras ni plazas. El plazo lo dice la persona.
 

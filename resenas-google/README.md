@@ -5,7 +5,7 @@
 **Pega esta frase en Claude Code:**
 
 ```
-Instálame la skill resenas-google: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/resenas-google.zip en una carpeta temporal, descomprímelo y lanza dentro «node comun-web/instalar.mjs resenas-google». Si mi ordenador no tiene Node 22, guíame para ponerlos. Al acabar, explícame cómo se usa.
+Instálame la skill resenas-google: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/resenas-google.zip en una carpeta temporal (en Windows con curl.exe), descomprímelo y lanza dentro «node comun-web/instalar.mjs resenas-google». Si mi ordenador no tiene Node 22, instálalo tú. Al acabar, explícame cómo se usa.
 ```
 
 Después abre un chat nuevo en una carpeta de tu negocio y escribe: «Usa la skill resenas-google».
