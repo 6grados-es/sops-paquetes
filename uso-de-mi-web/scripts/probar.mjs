@@ -84,7 +84,7 @@ if (abierta) {
   new Function("module", lee("uso/analisis.js"))(U);
   const A = U.exports.analiza({ datos, sitio: mapa, desde: hoy, hasta: hoy });
   mira(A.visitas === 1 && A.final === 1, "el panel calcularía 1 visita y 1 contacto");
-  mira(coste <= 3, `una página vista cuesta ${coste} órdenes del almacén`);
+  mira(coste <= 3, `un envío cuesta ${coste} órdenes del almacén (cada visita hace varios)`);
   mira((await fetch(base + "/.medir-llave")).status === 404 && /^\.medir-llave$/m.test(lee(".vercelignore")), "la llave no se publica ni se puede descargar");
   if (conMedir) {
     await fetch(base + "/api/medir", { method: "POST", headers: persona, body: JSON.stringify({ t: "v", p: "/", e: true, o: "google" }) });
