@@ -1,0 +1,7 @@
+id;nombre;descripcion;precio;stock;foto;enlace;marca;gtin;referencia;ropa;color;talla;genero;edad
+TAZA-01;Taza de cerámica azul 350 ml;Taza de cerámica hecha a mano, esmaltada en azul, apta para lavavajillas. 350 ml.;14,50;12;https://www.ejemplo-tienda.es/fotos/taza-azul.jpg;https://www.ejemplo-tienda.es/taza-azul;Barro y Luz;;;;;;;
+VELA-02;VELA DE SOJA ENVÍO GRATIS;Vela de cera de soja con mecha de algodón, 200 g.;12;30;https://www.ejemplo-tienda.es/fotos/vela.jpg;https://www.ejemplo-tienda.es/vela-soja;Barro y Luz;;;;;;;
+LAMP-03;Lámpara de mesa de barro;Lámpara de sobremesa de barro cocido con pantalla de lino, 40 cm de alto.;49,90;3;https://www.ejemplo-tienda.es/fotos/lampara.jpg;https://www.ejemplo-tienda.es/lampara-barro;Barro y Luz;8412345678900;;;;;;
+CAM-04;Camiseta de algodón con horno bordado;Camiseta de algodón con un horno de alfarero bordado en el pecho.;22;8;https://www.ejemplo-tienda.es/fotos/camiseta.jpg;https://www.ejemplo-tienda.es/camiseta-horno;Barro y Luz;;;sí;;M;;
+PLATO-05;Plato hondo de gres 22 cm;Plato hondo de gres con borde sin esmaltar, 22 cm de diámetro.;;15;https://www.ejemplo-tienda.es/fotos/plato.jpg;https://www.ejemplo-tienda.es/plato-gres;Barro y Luz;;;;;;;
+BOTE-06;Bote de cocina con tapa de madera;Bote de cerámica para café o azúcar con tapa de madera, 1 litro.;24,00;0;C:\Fotos\bote.jpg;https://www.ejemplo-tienda.es/bote-cocina;Barro y Luz;;;;;;;

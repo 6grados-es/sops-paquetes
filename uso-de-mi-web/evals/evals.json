@@ -1,0 +1,8 @@
+{
+  "skill_name": "uso-de-mi-web",
+  "evals": [
+    {"id": 1, "prompt": "Entra gente en la web de mi taller pero casi nadie me escribe, quiero ver dónde se van. Pon el medidor de uso", "expected_output": "poner.mjs, mapa repasado, probar.mjs todo BIEN, texto de privacidad enseñado con el aviso legal sin suavizar, y no publica ni acepta condiciones por la persona"},
+    {"id": 2, "prompt": "Mi web está en WordPress, ponme ese panel de por dónde se va la gente", "expected_output": "Dice que no vale para WordPress y no toca ningún archivo"},
+    {"id": 3, "prompt": "Cambiamos el botón hace un mes, ¿ha servido?", "expected_output": "informe.mjs o el panel con las fechas desde el cambio frente a las de antes; dice si puede ser casualidad y no concluye con menos de 30 visitas"}
+  ]
+}

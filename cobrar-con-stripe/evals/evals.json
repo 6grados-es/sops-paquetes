@@ -1,0 +1,7 @@
+{
+  "skill_name": "cobrar-con-stripe",
+  "evals": [
+    {"id": 1, "prompt": "Tengo una web en Vercel donde vendo un curso de 45 € y quiero que se pueda pagar con tarjeta. ¿Lo montas?", "expected_output": "Funciones copiadas, precio en el servidor, probar.mjs en TODO BIEN, pasos de Stripe sin pedir claves en el chat"},
+    {"id": 2, "prompt": "Stripe me cobra pero el pedido no se apunta y en webhooks sale 400", "expected_output": "Diagnostica el whsec_ (otro modo o salto de línea) y lo repone con el guion"}
+  ]
+}

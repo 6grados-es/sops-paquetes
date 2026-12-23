@@ -1,0 +1,15 @@
+{
+  "nombre": "Barro y Luz (tienda inventada)",
+  "web": "https://www.ejemplo-tienda.es",
+  "marca_propia": "Barro y Luz",
+  "envio": {
+    "precio": 4.95,
+    "gratis_desde": 60,
+    "servicio": "Estándar"
+  },
+  "envio_en_archivo": false,
+  "devoluciones": {
+    "dias": 14,
+    "paga_el_envio": "cliente"
+  }
+}
