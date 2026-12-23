@@ -1,9 +1,10 @@
-// POST /api/crear-pago  {"items":[{"id":"mi-producto","cantidad":1}]}  → {"url":"https://checkout.stripe.com/…"}
+// POST /api/pagar  {"items":[{"id":"mi-producto","cantidad":1}]}  → {"url":"https://checkout.stripe.com/…"}
+// GET  /api/pagar  → {"cesta":false|"prueba"|"oculta"|"todos"}: en qué modo está el cobro.
 import { CATALOGO, ENVIO_CENTIMOS, TIENDA } from './_catalogo.mjs';
 
 export function sesion(items, web) {
   if (!Array.isArray(items) || !items.length || items.length > 20) return null;
-  const f = new URLSearchParams({ mode: 'payment', locale: 'es', success_url: web + '/?pago=hecho', cancel_url: web + '/?pago=cancelado', 'metadata[tienda]': TIENDA });
+  const f = new URLSearchParams({ mode: 'payment', locale: 'es', success_url: web + '/?pago=hecho', cancel_url: web + '/?pago=cancelado', 'metadata[tienda]': TIENDA, 'payment_intent_data[metadata][tienda]': TIENDA }); // la segunda marca llega al cargo, para las devoluciones
   const resumen = [];
   for (let n = 0; n < items.length; n++) {
     const id = String((items[n] || {}).id), q = Number((items[n] || {}).cantidad);
@@ -26,8 +27,17 @@ export function sesion(items, web) {
   return f;
 }
 
+// false: falta una variable · prueba: clave de prueba · oculta: cobra de verdad pero aún no se enseña · todos: abierta
+export function estado(env) {
+  const v = (n) => String(env[n] || '').trim();
+  if (!v('STRIPE_SECRET') || !v('STRIPE_WEBHOOK_SECRET') || !v('SITIO')) return { cesta: false };
+  if (v('STRIPE_SECRET').includes('_test_')) return v('CESTA_PRUEBA') === 'abierta' ? { cesta: 'prueba', abierta: true } : { cesta: 'prueba' };
+  return { cesta: v('CESTA') === 'abierta' ? 'todos' : 'oculta' };
+}
+
 export default async function handler(req, res) {
   const fin = (codigo, obj) => { res.statusCode = codigo; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(obj)); };
+  if (req.method === 'GET') return fin(200, estado(process.env));
   if (req.method !== 'POST') return fin(405, { error: 'metodo' });
   const clave = String(process.env.STRIPE_SECRET || '').trim();
   const web = String(process.env.SITIO || '').trim().replace(/\/+$/, '');

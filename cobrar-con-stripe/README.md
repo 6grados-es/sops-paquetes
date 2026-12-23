@@ -13,7 +13,7 @@ Instala la skill cobrar-con-stripe: descarga https://github.com/6grados-es/sops-
 ## Qué necesitas
 - Una web con funciones de servidor (por ejemplo en Vercel; para vender hace falta su plan de pago).
 - Una cuenta de Stripe: sin cuota, con comisión por cada cobro (stripe.com/es/pricing).
-- Node 20 o más nuevo.
+- Node 22 o más nuevo (si falta, lo instala Claude).
 
 ## Cómo se comprueba que funciona
 `node scripts/probar.mjs <carpeta api de tu web>` acaba en `TODO BIEN` (no cobra ni necesita claves). Después, una

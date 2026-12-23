@@ -1,8 +1,8 @@
-// POST /api/aviso-stripe  — lo llama Stripe cuando alguien paga, firmado con STRIPE_WEBHOOK_SECRET.
+// POST /api/pagado  — lo llama Stripe cuando alguien paga o se le devuelve dinero, firmado con STRIPE_WEBHOOK_SECRET.
 // 200 apuntado (o no es de esta web) · 400 firma mala · 503 falló lo tuyo y Stripe lo reintenta.
 import crypto from 'node:crypto';
 import { TIENDA } from './_catalogo.mjs';
-import { alPagar } from './_al-pagar.mjs';
+import * as tuyo from './_al-pagar.mjs';
 
 export function firmaBuena(cuerpo, cabecera, secreto, ahora = Math.floor(Date.now() / 1000)) {
   if (!cuerpo || !cabecera || !secreto) return false;
@@ -34,10 +34,18 @@ export default async function handler(req, res) {
   let ev;
   try { ev = JSON.parse(cuerpo.toString('utf8')); } catch { return fin(400, { error: 'cuerpo' }); }
   const s = (ev.data && ev.data.object) || {};
+  // Una devolución llega como «cargo», no como sesión de pago: lleva la marca que puso pagar.mjs.
+  if (ev.type === 'charge.refunded') {
+    if (!s.metadata || s.metadata.tienda !== TIENDA) return fin(200, { ignorado: 'ajeno' });
+    if (!s.amount_refunded) return fin(200, { ignorado: 'sin-devolucion' });
+    try { await tuyo.alDevolver?.(s); }
+    catch (e) { console.error('al devolver:', e.message); return fin(503, { error: 'al-devolver' }); }
+    return fin(200, { ok: true });
+  }
   if (ev.type !== 'checkout.session.completed' && ev.type !== 'checkout.session.async_payment_succeeded') return fin(200, { ignorado: ev.type });
   if (!s.metadata || s.metadata.tienda !== TIENDA) return fin(200, { ignorado: 'ajeno' });
   if (s.payment_status !== 'paid' && s.payment_status !== 'no_payment_required') return fin(200, { ignorado: 'sin-pagar' });
-  try { await alPagar(s); }
+  try { await tuyo.alPagar(s); }
   catch (e) { console.error('al pagar:', e.message); return fin(503, { error: 'al-pagar' }); }
   return fin(200, { ok: true });
 }

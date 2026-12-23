@@ -10,15 +10,16 @@ export const REGLAS = {
   dias: 10,              // lo que dura una ronda
 };
 
-export function cuenta({ cobra, gasta, veces = 1, puedePerder, deCada = 5, recuperaIva = true }) {
+export function cuenta({ cobra, gasta, veces = 1, puedePerder, deCada = 5, recuperaIva = true, topeRonda }) {
   const mes = cobra - gasta, ano = mes * veces;
   if (!(mes > 0)) throw new Error("Un cliente no te deja nada: cobra menos o igual de lo que te cuesta. Arregla el precio antes de pagar anuncios.");
   const topeCliente = Math.floor(ano / REGLAS.parte);
   const topeContacto = Math.floor((topeCliente / deCada) * 100) / 100;
   const prueba = REGLAS.vecesPrueba * mes;
-  const tope = Math.floor(puedePerder === undefined ? prueba : Math.min(prueba, puedePerder));
+  // topeRonda: el tope de esta ronda si ya lo subiste en una anterior.
+  const tope = Math.floor(topeRonda ?? (puedePerder === undefined ? prueba : Math.min(prueba, puedePerder)));
   const factor = (1 + REGLAS.comision) * (recuperaIva ? 1 : 1 + REGLAS.iva);
-  return { mes, ano, topeCliente, topeContacto, deCada, tope, factor,
+  return { mes, ano, topeCliente, topeContacto, deCada, tope, factor, puedePerder,
     teclea: Math.floor(tope / factor), paraSinContacto: Math.min(REGLAS.vecesSinContacto * mes, tope), dias: REGLAS.dias };
 }
 
@@ -43,12 +44,20 @@ export function decidir(c, { anuncios, clientes, terminada = false }) {
     veredicto = "APAGA Y CUENTA"; porque = "La ronda ha terminado. Apaga, contesta a cada contacto y vuelve en una semana con cuántos te han comprado.";
   } else if (clientes === 0) {
     veredicto = "PARA"; porque = contactos ? "Te escriben y no compran. Revisa qué contestas y cuánto tardas, antes de gastar más." : "La ronda acabó sin contactos.";
+    if (c.tope < c.topeCliente) porque += " Con un tope tan pequeño esto no prueba que no funcione, pero no repitas igual.";
+  } else if (real / clientes > c.ano) {
+    veredicto = "PARA"; porque = "Cada cliente te ha costado más de lo que te deja en un año.";
   } else if (real / clientes > c.topeCliente) {
-    veredicto = "PARA"; porque = "Cada cliente te ha costado más de lo que puedes pagar.";
+    veredicto = "SIGUE CAMBIANDO UNA COSA"; porque = "En un año recuperas lo gastado, pero ganas menos de lo que buscas. Repite con el mismo tope, solo si puedes perderlo otra vez, y cambia una cosa: lo que ofreces, la primera línea o cómo contestas.";
   } else if (clientes >= REGLAS.clientesParaSubir) {
-    veredicto = "SUBE"; porque = `Otra ronda con un tope de ${Math.floor(c.tope * (1 + REGLAS.subida))} €, solo si puedes perderlos.`;
+    const nuevo = Math.floor(c.tope * (1 + REGLAS.subida));
+    if (c.puedePerder === undefined || nuevo <= c.puedePerder) {
+      veredicto = "SUBE"; porque = `Otra ronda con un tope de ${nuevo} €, solo si puedes perderlos.`;
+    } else {
+      veredicto = "SIGUE"; porque = `Sale a cuenta. Otra ronda con el mismo tope. Para subir a ${nuevo} € tienes que poder perderlos.`;
+    }
   } else {
-    veredicto = "SIGUE"; porque = "Sale a cuenta, pero un solo cliente puede ser suerte. Repite la ronda con el mismo tope.";
+    veredicto = "SIGUE"; porque = "Sale a cuenta, pero un solo cliente puede ser suerte. Repite con el mismo tope, solo si puedes perderlo otra vez.";
   }
   return { gastado, real, contactos, clientes: clientes ?? null, costeContacto: contactos ? real / contactos : null,
     costeCliente: clientes ? real / clientes : null, veredicto, porque, porAnuncio };
@@ -64,5 +73,5 @@ export function opciones(argv) {
 export function leerCuenta(o) {
   for (const k of ["cobra", "gasta", "puede-perder"]) if (!(num(o[k]) >= 0)) throw new Error(`Falta --${k} con un número.`);
   return cuenta({ cobra: num(o.cobra), gasta: num(o.gasta), veces: o.veces ? num(o.veces) : 1,
-    puedePerder: num(o["puede-perder"]), deCada: o["de-cada"] ? num(o["de-cada"]) : 5, recuperaIva: o["recupero-iva"] !== "no" });
+    puedePerder: num(o["puede-perder"]), deCada: o["de-cada"] ? num(o["de-cada"]) : 5, recuperaIva: o["recupero-iva"] !== "no", topeRonda: o.tope === undefined ? undefined : num(o.tope) });
 }

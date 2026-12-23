@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 const api = path.resolve(process.argv[2] || 'api');
 const trae = (f) => import(pathToFileURL(path.join(api, f)).href);
 const { CATALOGO, TIENDA } = await trae('_catalogo.mjs');
-const crear = await trae('crear-pago.mjs'), aviso = await trae('aviso-stripe.mjs');
+const crear = await trae('pagar.mjs'), aviso = await trae('pagado.mjs');
 
 let mal = 0;
 const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALLO') + ' · ' + m); if (!c) mal++; };
@@ -39,6 +39,23 @@ for (const campo of ['rawBody', 'body']) {
   const res = await new Promise((si, no) => { const r = { statusCode: 200, setHeader() {}, end() { si(this.statusCode); } }; aviso.default(leido, r).catch(no); });
   ok(res === 200, 'entra también con el cuerpo ya leído en req.' + campo);
 }
+
+// devolución: con 0 céntimos devueltos, para que tu alDevolver no se ejecute
+const marca = f && f.get('payment_intent_data[metadata][tienda]');
+ok(marca === TIENDA, 'la marca de la web llega al cargo (sirve para las devoluciones)');
+const devol = (tienda) => JSON.stringify({ type: 'charge.refunded', data: { object: { id: 'ch_test_prueba', livemode: false, amount_refunded: 0, metadata: { tienda } } } });
+const contesta = (texto) => new Promise((si, no) => {
+  const t = Math.floor(Date.now() / 1000);
+  const req = Object.assign(Readable.from([Buffer.from(texto)]), { method: 'POST', headers: { 'stripe-signature': 't=' + t + ',v1=' + crypto.createHmac('sha256', secreto).update(t + '.' + texto).digest('hex') } });
+  const r = { statusCode: 200, setHeader() {}, end(x) { si(r.statusCode + ' ' + x); } };
+  aviso.default(req, r).catch(no);
+});
+ok(await contesta(devol(TIENDA)) === '200 {"ignorado":"sin-devolucion"}', 'el aviso de devolución (charge.refunded) se reconoce');
+ok(await contesta(devol('otra')) === '200 {"ignorado":"ajeno"}', 'una devolución de otra cosa se ignora');
+
+const base = { STRIPE_WEBHOOK_SECRET: 'x', SITIO: 'x' }, prueba = { ...base, STRIPE_SECRET: 'rk_test_inventada' }, real = { ...base, STRIPE_SECRET: 'rk_live_inventada' };
+const estados = [{}, prueba, { ...prueba, CESTA_PRUEBA: 'abierta' }, real, { ...real, CESTA: 'abierta' }].map((e) => JSON.stringify(crear.estado(e)));
+ok(estados.join() === '{"cesta":false},{"cesta":"prueba"},{"cesta":"prueba","abierta":true},{"cesta":"oculta"},{"cesta":"todos"}', 'GET /api/pagar dice en qué modo está el cobro');
 
 const raiz = [api, path.dirname(api), path.dirname(path.dirname(api))];
 ok(raiz.some((d) => fs.existsSync(path.join(d, '.vercelignore'))), 'hay .vercelignore');

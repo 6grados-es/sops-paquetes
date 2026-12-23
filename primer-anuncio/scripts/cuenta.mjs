@@ -12,4 +12,5 @@ Mi tope (lo que puedo perder): ${eur(c.tope)}
 En Meta tecleo, como presupuesto total: ${eur(c.teclea)}
 Días de la ronda: ${c.dias}
 Paro antes si llevo ${eur(c.paraSinContacto)} gastados y ningún contacto.`);
+  if (c.tope < c.topeCliente) console.log("Ojo: tu tope es menor que tu máximo por cliente. Con tan poco, no conseguir ninguno no prueba que el anuncio no funcione.");
 } catch (e) { console.log(e.message); process.exit(1); }

@@ -10,7 +10,7 @@ Después abre un chat nuevo en la carpeta de tu web y di: «Mide mi web».
 
 ## Qué necesitas
 
-Un Mac o un Windows, Claude con plan de pago (pestaña Code), Node 22 o más y una web de páginas publicada en Vercel. Si la web es de un negocio, Vercel Pro: 20 US$ al mes por persona. El almacén de las cifras (Upstash) tiene un plan gratis de 500.000 órdenes al mes.
+Un Mac o un Windows, Claude con plan de pago (pestaña Code; si falta Node, lo instala él) y una web de páginas publicada en Vercel. Si la web es de un negocio, Vercel Pro: 20 US$ al mes por persona. El almacén de las cifras (Upstash) tiene un plan gratis de 500.000 órdenes al mes.
 
 ## Cómo se comprueba que funciona
 

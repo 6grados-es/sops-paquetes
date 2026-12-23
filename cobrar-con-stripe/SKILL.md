@@ -1,6 +1,6 @@
 ---
 name: cobrar-con-stripe
-description: Pone el cobro con tarjeta en una web que ya existe, con la página de pago de Stripe, el aviso (webhook) firmado y su prueba sin cobrar. Úsala siempre que alguien quiera cobrar en su web, poner un botón de «comprar» o «pagar», montar Stripe o un checkout, recibir el aviso de un pago, o cuando Stripe cobra pero el pedido no aparece o el webhook da «400» o «firma», aunque no diga «Stripe». No sirve para montar una tienda entera con cesta y panel de pedidos (para eso, la plantilla de tienda) ni para mandar un enlace de pago suelto.
+description: Pone el cobro con tarjeta en una web que ya existe, con la página de pago de Stripe, el aviso (webhook) firmado y su prueba sin cobrar. Úsala siempre que alguien quiera cobrar en su web, poner un botón de «comprar» o «pagar», montar Stripe o un checkout, recibir el aviso de un pago, o cuando Stripe cobra pero el pedido no aparece o el webhook da «400» o «firma», aunque no diga «Stripe». No sirve para montar una tienda entera con cesta y panel de pedidos (para eso, la plantilla de tienda) ni para mandar un enlace de pago suelto. Úsala también cuando el encargo del SOP «cobrar con tarjeta» la pida como base.
 ---
 
 # Cobrar con tarjeta en una web que ya existe
@@ -8,7 +8,8 @@ description: Pone el cobro con tarjeta en una web que ya existe, con la página 
 El cliente pulsa «Comprar» en la web, paga en la página de Stripe (la tarjeta nunca pasa por la web) y Stripe avisa al
 servidor de que ha pagado. Habla en palabras sencillas y en español.
 
-**Primero mira si es esto lo que hace falta.** Si quiere cesta, pedidos guardados, albarán y un panel, no lo montes a
+**Primero mira de dónde viene.** Si la persona trae el encargo del SOP de cobrar con tarjeta, esta skill es su base y donde digan cosas distintas (cesta, panel, rutas, variables, guion de claves) manda el encargo.
+**Si no lo trae, mira si es esto lo que hace falta.** Si quiere cesta, pedidos guardados, albarán y un panel, no lo montes a
 mano: usa la plantilla `https://github.com/6grados-es/tienda-plantilla` y sigue su `INSTALAR.md`.
 Si solo quiere cobrar una vez a alguien, un enlace de pago de Stripe (*Payment Links*) basta y no hay que programar.
 
@@ -31,23 +32,23 @@ Si solo quiere cobrar una vez a alguien, un enlace de pago de Stripe (*Payment L
 2. **Pregunta** qué se vende, a cuánto, si hay envío y qué tiene que pasar al pagar (correo, apuntarlo, nada).
 3. **Copia las plantillas** a la web (están hechas para funciones de Vercel; en otra tecnología, respeta las mismas
    reglas):
-   - `plantillas/crear-pago.mjs` → `api/crear-pago.mjs`
-   - `plantillas/aviso-stripe.mjs` → `api/aviso-stripe.mjs`
+   - `plantillas/pagar.mjs` → `api/pagar.mjs`
+   - `plantillas/pagado.mjs` → `api/pagado.mjs`
    - `plantillas/catalogo.mjs` → `api/_catalogo.mjs` (aquí van los precios, en céntimos)
-   - `plantillas/al-pagar.mjs` → `api/_al-pagar.mjs` (qué pasa con cada pago)
+   - `plantillas/al-pagar.mjs` → `api/_al-pagar.mjs` (qué pasa con cada pago y con cada devolución)
    - `plantillas/vercelignore` → `.vercelignore`, en la carpeta desde la que se publica
 4. **El botón**:
    ```js
-   const r = await fetch('/api/crear-pago', { method: 'POST', body: JSON.stringify({ items: [{ id: 'mi-producto', cantidad: 1 }] }) });
+   const r = await fetch('/api/pagar', { method: 'POST', body: JSON.stringify({ items: [{ id: 'mi-producto', cantidad: 1 }] }) });
    const { url } = await r.json();
    if (url) location.href = url;
    ```
 5. **Prueba sin Stripe** (no necesita claves): `node <ruta de esta skill>/scripts/probar.mjs <carpeta api de la web>`.
    Tiene que acabar en `TODO BIEN`. Una prueba que ya has visto fallar y arreglas vale más que una que no has mirado.
-6. **En Stripe, modo prueba** (lo hace la persona):
-   - clave restringida con **Checkout Sessions: escritura** y nada más;
-   - webhook a `https://<dominio>/api/aviso-stripe` con `checkout.session.completed` y
-     `checkout.session.async_payment_succeeded`;
+6. **En Stripe, modo prueba** (las pantallas las llevas tú en su navegador y rellenas lo que no es secreto; la persona inicia sesión, crea y copia las claves y las pega):
+   - clave restringida con escritura en **Checkout Sessions** y en **Refunds** (devoluciones), y nada más;
+   - webhook a `https://<dominio>/api/pagado` con `checkout.session.completed`,
+     `checkout.session.async_payment_succeeded` y `charge.refunded`;
    - `vercel link` y `node <ruta>/scripts/poner-claves.mjs`; la variable `SITIO` (`https://<dominio>`) no es secreta;
    - publicar.
 7. **Compra de prueba** con `4242 4242 4242 4242`, fecha futura y cualquier CVC. En Stripe, *Webhooks*, la respuesta
@@ -61,6 +62,10 @@ Si solo quiere cobrar una vez a alguien, un enlace de pago de Stripe (*Payment L
 | `502` al comprar | A la clave restringida le falta un permiso, o no está puesta. El registro del alojamiento dice cuál. |
 | Cambié una variable y sigue igual | Falta volver a publicar. |
 | El pago de prueba no sale en Stripe | Estás mirando el modo real. |
+
+Las devoluciones llegan a `alDevolver`, en el mismo archivo. `GET /api/pagar` dice en qué modo está el cobro: sin
+variables (`false`), `prueba`, `oculta` (clave real sin `CESTA=abierta`) o `todos`. Es solo información: el botón del
+paso 4 no la consulta; si quieres esconderlo hasta abrir, haz que la pregunte antes de enseñarse.
 
 Lo que se apunta en `_al-pagar.mjs` puede llegar **dos veces** (Stripe repite el aviso): usa el id del pago para no
 duplicar. Si tu código falla, deja que salte el error: así Stripe lo reintenta. Mientras no apuntes nada, los pagos
