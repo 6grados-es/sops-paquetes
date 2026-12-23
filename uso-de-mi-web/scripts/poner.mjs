@@ -36,7 +36,7 @@ function escribe(f, texto, que) {
   mkdirSync(dirname(join(web, f)), { recursive: true });
   writeFileSync(join(web, f), texto);
 }
-for (const f of ["uso-medir.js", "api/uso.mjs", "uso/index.html", "uso/panel.js", "uso/panel.css", "uso/analisis.js", "uso/demo.js", "uso/mapa.js", "uso/mapa.css"])
+for (const f of ["uso-medir.js", "api/uso.mjs", "uso/index.html", "uso/panel.js", "uso/panel.css", "uso/analisis.js", "uso/demo.js", "uso/ratones.js", "uso/mapa.js", "uso/mapa.css"])
   escribe(f, readFileSync(join(aqui, "web", f), "utf8"));
 
 const sinCerrar = [];

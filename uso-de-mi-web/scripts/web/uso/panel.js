@@ -21,6 +21,7 @@
     ordenador: '<rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/>', fuera: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
     cuenta: '<path d="M5 20V11M12 20V4M19 20v-6"/>', clic: '<path d="m10 10 9.5 4-4 1.6-1.6 4z"/><path d="M8 3v2.5M3 8h2.5M4.4 4.4l1.8 1.8M11.6 4.4 9.8 6.2M4.4 11.6l1.8-1.8"/>',
     cerrar: '<path d="M6 6l12 12M18 6 6 18"/>', tiempo: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>',
+    raton: '<path d="m5 3.5 13.5 8-6 1.4-3 5.6z"/>', va: '<path d="M7 4.500v15l12.500-7.500z"/>', pausa: '<path d="M8 5v14M16 5v14"/>', otra: '<path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9"/><path d="M19.500 4v5h-5"/>', mano: '<path d="M12 3v18M3 12h18M12 3 9.500 5.500M12 3l2.500 2.500M12 21l-2.500-2.500M12 21l2.500-2.500M3 12l2.500-2.500M3 12l2.500 2.500M21 12l-2.500-2.500M21 12l-2.500 2.500"/>',
     llave: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
   };
   const ico = (n) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[n] + '</svg>';
@@ -51,8 +52,9 @@
     E.llave = lee();
     // el mapa de calor (mapa.js): las mismas fechas, el mismo aparato y los mismos datos
     if (!sobre) sobre = window.USO_SOBRE({
-      S: E.S, U, esc, num, pct, seg, ico, app,
-      estado: () => ({ datos: E.datos, quien: E.quien, rango: E.rango, fechas: fechas(), hoy: haceDias(0), demo: E.demo }),
+      S: E.S, U, esc, num, pct, seg, ico, boton, app,
+      estado: () => ({ datos: E.datos, quien: E.quien, rango: E.rango, fechas: fechas(), hoy: haceDias(0), ahora: new Intl.DateTimeFormat('en-GB', { timeZone: E.S.zona || 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()), demo: E.demo, ratones: E.demo || !!E.recorrido }),
+      ratones: async ([d, h]) => { const r = await fetch('/api/uso?ratones&desde=' + d + '&hasta=' + h, { headers: { 'x-llave': E.llave }, cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status)); return (await r.json()).visitas; },
       rango: (r) => { E.rango = r; pinta(); trae(); }, quien: (q) => { E.quien = q; pinta(); },
     });
     if (!E.demo && !E.llave) return entrada();
@@ -68,7 +70,7 @@
     if (E.demo) return (E.guarda[k] = window.USO_DEMO(d, h, E.S));
     const r = await fetch('/api/uso?desde=' + d + '&hasta=' + h, { headers: { 'x-llave': E.llave }, cache: 'no-store' });
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error || String(r.status)), { estado: r.status }); }
-    const j = await r.json();
+    const j = await r.json(); E.recorrido = j.recorrido;
     if (h < haceDias(0)) E.guarda[k] = j.datos;   // lo de hoy cambia: se pide cada vez
     return j.datos;
   }
@@ -202,14 +204,14 @@
     app.innerHTML = '<header class="cab"><div><h1>Uso de la web</h1><span>' + esc(E.S.web) + '</span></div>' + (E.demo ? '' : '<button type="button" class="salir" data-salir>' + ico('salir') + 'Salir del panel</button>') + '</header>' + aviso +
       '<div class="filtros"><div class="grupo" role="group" aria-label="Fechas">' + [[1, 'Ver hoy'], [7, 'Ver 7 días'], [28, 'Ver 28 días']].map(([n, t]) => boton('rango', n, t, E.rango === n)).join('') + boton('rango', 'x', 'Elegir fechas', propio) +
       (propio ? '<span class="fechas"><input type="date" id="d" aria-label="Desde" value="' + d + '" max="' + haceDias(0) + '"><input type="date" id="h" aria-label="Hasta" value="' + h + '" max="' + haceDias(0) + '"></span>' : '') + '</div>' +
-      '<div class="grupo" role="group" aria-label="Aparato">' + boton('quien', 'todo', 'Ver todo', E.quien === 'todo') + boton('quien', 'movil', 'Ver móvil', E.quien === 'movil', 'movil') + boton('quien', 'ordenador', 'Ver ordenador', E.quien === 'ordenador', 'ordenador') + '</div><button type="button" class="pastilla ver-web" data-sobre>' + ico('clic') + 'Ver sobre la web</button></div>' +
+      '<div class="grupo" role="group" aria-label="Aparato">' + boton('quien', 'todo', 'Ver todo', E.quien === 'todo') + boton('quien', 'movil', 'Ver móvil', E.quien === 'movil', 'movil') + boton('quien', 'ordenador', 'Ver ordenador', E.quien === 'ordenador', 'ordenador') + '</div><div class="dos-ver"><button type="button" class="pastilla ver-web" data-sobre>' + ico('clic') + 'Ver sobre la web</button>' + (E.demo || E.recorrido ? '<button type="button" class="pastilla ver-web" data-ratones>' + ico('raton') + 'Ver los ratones</button>' : '') + '</div></div>' +
       (A.visitas || A.caminos.length ? comoVa(A) + camino(A) + partes(A) + botones(A) + caminos(A) + horas(A) + origenes(A) + aparatos(A) + otras(A) + muertos(A) + deFiar(A) : '<section><p class="vacio">Ninguna visita en estas fechas.</p></section>');
     const al = (sel, f) => app.querySelectorAll(sel).forEach((b) => { b.onclick = () => f(b); });
     al('[data-rango]', (b) => { E.rango = b.dataset.rango === 'x' ? fechas() : Number(b.dataset.rango); pinta(); trae(); });
     al('[data-quien]', (b) => { E.quien = b.dataset.quien; pinta(); });
     al('[data-camino]', (b) => { E.camino = b.dataset.camino; pinta(); });
     al('[data-salir]', salir);
-    al('[data-sobre]', () => sobre.abre());
+    al('[data-sobre]', () => sobre.abre()); al('[data-ratones]', () => sobre.ratones());
     for (const id of ['d', 'h']) { const i = document.getElementById(id); if (i) i.onchange = () => { const a = document.getElementById('d').value, b = document.getElementById('h').value; if (a && b) { E.rango = a <= b ? [a, b] : [b, a]; trae(); } }; }
   }
   let anchoAntes = innerWidth > 760;

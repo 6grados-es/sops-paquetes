@@ -1,8 +1,11 @@
-// El dato crudo del uso de la web, sin saber quién es nadie: solo totales por día. No interpreta nada y vale para cualquier web.
+// El dato crudo del uso de la web, sin saber quién es nadie: solo totales por día, salvo los ratones (abajo). No interpreta nada y vale para cualquier web.
 //   GET  /api/uso?estado                → si la web tiene que medir y cómo (lo lee uso-medir.js)
 //   POST /api/uso                       → 204: suma lo de una página vista
 //   GET  /api/uso?mapa                  → el mapa de la web (nombres de páginas, partes y botones), para el panel
 //   GET  /api/uso?desde=…&hasta=…       → el dato crudo entre dos días, solo con la llave (cabecera x-llave)
+//   GET  /api/uso?ratones&desde=…&hasta=… → el camino del ratón de las 60 últimas visitas que dijeron que sí, con la misma llave
+// Los ratones, apagados de serie: solo con USO_RATON=si y USO_RECORRIDO=si en Vercel, los dos. Aquí ya no son totales: se guarda el camino
+// de cada visita, solo en ordenador, solo en la portada del mapa y solo de quien dice que sí a un aviso que lo cuenta (uso-medir.js).
 // No lee ni guarda la IP, y no apunta en ningún registro lo que llega.
 //
 // Cómo se guarda: un hash por día, «uso:d:AAAA-MM-DD». Cada campo es un total: «móvil página qué clave n|v|t».
@@ -18,6 +21,8 @@
 //   hecho     *             lo que avisa la web veces            en cuántas visitas      —
 //   grupo     *             el grupo del mapa  visitas que hicieron algo de esa lista
 //   sin-gesto *             ''                 páginas abiertas sin tocar nada: no son una visita
+//
+// Los ratones van aparte: una lista por día, «uso:r:AAAA-MM-DD», con un trozo de visita en cada línea. Se borra sola a los 30 días.
 import { createHash, timingSafeEqual } from 'node:crypto';
 import MAPA from './_uso-mapa.mjs';
 import NOMBRES_WEB from './_uso-nombres.mjs';
@@ -30,6 +35,7 @@ const ETIQUETAS = new Set('a address article aside body button canvas dd details
 const ROBOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|^whatsapp|pingdom|monitor|curl|wget|python|node/i;
 const GUARDA = 750 * 86400;   // los días se borran solos antes de los 25 meses
 const MAX_DIAS = 400;
+const GUARDA_RATON = 30 * 86400, TROZOS = 1000, VISITAS = 60, PESA = 3e6;   // trozos guardados al día, visitas que se enseñan y letras que caben en una respuesta
 
 const entero = (v, max) => { const n = Math.floor(Number(v)); return n > 0 ? Math.min(n, max) : 0; };
 // Lo que manda el navegador no se cree: solo nombres que están en el código de la web, y números con tope. Lo desconocido se
@@ -54,8 +60,8 @@ const CLAVE = {
 const DE_TODA = new Set(['hora', 'origen', 'destino', 'hecho', 'grupo', 'sin-gesto']);
 
 export function ahora(cuando = new Date()) { // el día y la hora de la web, no los del aparato de quien visita
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: MAPA.zona || 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(cuando).map((x) => [x.type, x.value]));
-  return { dia: p.year + '-' + p.month + '-' + p.day, hora: String(Number(p.hour)) };
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: MAPA.zona || 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(cuando).map((x) => [x.type, x.value]));
+  return { dia: p.year + '-' + p.month + '-' + p.day, hora: String(Number(p.hour)), minuto: p.hour + ':' + p.minute };
 }
 
 // De lo que llega a los totales que hay que sumar: { 'm p q k n': cuánto }
@@ -72,6 +78,32 @@ export function limpia(b, hora) {
     for (const [c, x] of [['n', n], ['v', v], ['t', t]]) if (x) suma[base + c] = (suma[base + c] || 0) + x;
   }
   return suma;
+}
+
+// El trozo del camino del ratón: o entero y con sentido, o nada. «i» es un número al azar que solo une los trozos de una página abierta.
+const conCamino = () => [process.env.USO_RATON, process.env.USO_RECORRIDO].every((v) => (v || '').trim() === 'si');
+export function camino(b) {
+  const r = b && b.r, ent = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+  if (!r || typeof r !== 'object' || !conCamino() || b.m !== 0 || b.p !== MAPA.partes.pagina || !/^[a-z0-9]{8,16}$/.test(texto(r.i)) || !ent(r.n, 60) || !ent(r.d, 6000)) return null;
+  if (!Array.isArray(r.b) || !r.b.length || r.b.length > 40 || !Array.isArray(r.q) || !r.q.length || r.q.length > 400) return null;
+  const bl = r.b.map((x) => nom(texto(x))); let t = 0;
+  for (const p of r.q) { if (!Array.isArray(p) || p.length < 5 || p.length > 6 || !ent(p[0], 6000) || p[0] < t || !ent(p[1], bl.length - 1) || !ent(p[2], 1000) || !ent(p[3], 10000) || !ent(p[4], 1000) || (p.length === 6 && p[5] !== 1)) return null; t = p[0]; }
+  const { dia, minuto } = ahora(new Date(Date.now() - entero(r.h, 3 * 3600000)));
+  return { dia, linea: { i: r.i, n: r.n, h: minuto, s: Math.max(r.d, t), b: bl, q: r.q } };
+}
+// Tres órdenes: el trozo, el tope del día y la caducidad, que cuenta desde el primero del día (NX): nada pasa de 30 días.
+const guardaCamino = ({ dia, linea }) => { const k = 'uso:r:' + dia; return almacen([['RPUSH', k, JSON.stringify(linea)], ['LTRIM', k, -TROZOS, -1], ['EXPIRE', k, GUARDA_RATON, 'NX']]); };
+// Las últimas visitas entre dos días, la más nueva primero: [{d, h, s, trozos:[{b,q}…]}…]. El número al azar no sale de aquí.
+export async function caminos(desde, hasta) {
+  const salen = [], limite = Date.now() - GUARDA_RATON * 1000 - 86400000; let pesa = 0;
+  for (let t = Date.parse(hasta + 'T12:00:00Z'); t >= Math.max(limite, Date.parse(desde + 'T12:00:00Z')) && salen.length < VISITAS && pesa < PESA; t -= 86400000) {
+    const d = new Date(t).toISOString().slice(0, 10); if (t > Date.now() + 86400000 * 2) continue;
+    const V = new Map();
+    for (const l of (await almacen([['LRANGE', 'uso:r:' + d, 0, -1]]))[0] || []) { const x = JSON.parse(l); (V.get(x.i) || V.set(x.i, []).get(x.i)).push(x); }
+    const L = [...V.values()].map((T) => { T.sort((a, b) => a.n - b.n); return { d, h: T.map((x) => x.h).sort()[0], s: Math.max(...T.map((x) => x.s)), trozos: T.map((x) => ({ b: x.b, q: x.q })) }; }).sort((a, b) => (a.h < b.h ? 1 : -1));
+    for (const v of L) { pesa += JSON.stringify(v).length; if (salen.length >= VISITAS || pesa > PESA) break; salen.push(v); }
+  }
+  return salen;
 }
 
 // Suma todos los totales de una vez. Upstash cobra 1 orden por el EVAL y 1 por cada llamada de dentro: así una página vista
@@ -139,7 +171,7 @@ export default {
 
     if (peticion.method === 'GET' && url.searchParams.has('estado')) {
       if (!hayAlmacen() || copia) return fin(200, { mide: false });
-      return fin(200, { mide: true, prueba: process.env.USO_PRUEBA === '1', quieto: MAPA.quieto || 30, para: MAPA.para || 3, final: MAPA.final, grupos: GRUPOS, sinVisita: MAPA.sinVisita || [] }, 'public, max-age=300');
+      return fin(200, { mide: true, prueba: process.env.USO_PRUEBA === '1', quieto: MAPA.quieto || 30, para: MAPA.para || 3, final: MAPA.final, grupos: GRUPOS, sinVisita: MAPA.sinVisita || [], recorrido: conCamino(), portada: MAPA.partes.pagina }, 'public, max-age=300');
     }
     if (peticion.method === 'GET' && url.searchParams.has('mapa')) return fin(200, MAPA);
 
@@ -150,8 +182,9 @@ export default {
         if (String(peticion.headers.get('origin') || '').replace(/^https?:\/\//, '') !== casa) return fin(204);
         const cuerpo = await peticion.text();
         if (cuerpo.length > 20000) return fin(204);
-        const { dia, hora } = ahora(), suma = limpia(JSON.parse(cuerpo), hora), campos = Object.entries(suma);
+        const { dia, hora } = ahora(), b = JSON.parse(cuerpo), suma = limpia(b, hora), campos = Object.entries(suma);
         if (campos.length) await almacen([['EVAL', SUMA, 2, 'uso:d:' + dia, 'uso:primero', GUARDA, dia, ...campos.flat()]]);
+        const c = camino(b); if (c) await guardaCamino(c);
       } catch (e) { console.error(/almacén/.test(e.message) ? e.message : 'uso: paquete roto'); } // nunca lo que ha llegado
       return fin(204);
     }
@@ -162,7 +195,7 @@ export default {
     if (!hayAlmacen()) return fin(503, { error: 'sin-almacen' });
     const F = /^20\d\d-\d\d-\d\d$/, desde = url.searchParams.get('desde') || '', hasta = url.searchParams.get('hasta') || '';
     if (!F.test(desde) || !F.test(hasta) || !(desde <= hasta)) return fin(400, { error: 'fechas' });
-    try { return fin(200, { datos: await datos(desde, hasta) }); }
+    try { return fin(200, url.searchParams.has('ratones') ? { visitas: conCamino() ? await caminos(desde, hasta) : [] } : { recorrido: conCamino(), datos: await datos(desde, hasta) }); }
     catch (e) { console.error(e.message); return fin(502, { error: 'almacen' }); }
   },
 };

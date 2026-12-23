@@ -16,6 +16,7 @@ process.env.KV_REST_API_URL = falso.url;
 process.env.KV_REST_API_TOKEN = "prueba";
 process.env.LLAVE_INFORME = lee(".medir-llave");
 process.env.USO_PRUEBA = "1";
+if (!abierta) { delete process.env.USO_RATON; delete process.env.USO_RECORRIDO; }
 delete process.env.VERCEL_ENV;
 const carga = async (f) => (await import(pathToFileURL(join(web, f)).href)).default;
 const api = { "/api/uso": await carga("api/uso.mjs") };
@@ -55,7 +56,7 @@ if (abierta) {
   mira(panel.includes("/uso/panel.js") && /name="robots" content="noindex/.test(panel) && !/<script[^>]+(uso-medir|medir|aviso)\.js/.test(panel), "el panel está en /uso, escondido a los buscadores y sin medirse");
   // el mapa de calor abre la web en un marco: ahí la medición solo dice los nombres, ni escucha ni manda nada
   const enMarco = (mapa) => {
-    const hace = [], el = { children: [], classList: [], tagName: "BODY", querySelector: () => null, addEventListener: (e) => hace.push(e) }, d = { ...el, body: el, documentElement: el, referrer: "" };
+    const hace = [], el = { children: [], classList: [], tagName: "BODY", querySelector: () => null, querySelectorAll: () => [], addEventListener: (e) => hace.push(e) }, d = { ...el, body: el, documentElement: el, referrer: "" };
     const w = { document: d, location: new URL("https://web.example/"), navigator: { userAgent: "x", sendBeacon: () => hace.push("manda") }, performance, URL, URLSearchParams, localStorage: { getItem: () => "1" }, sessionStorage: { getItem: () => null }, matchMedia: () => ({ matches: true }), fetch: () => { hace.push("pide"); return new Promise(() => {}); }, IntersectionObserver: function () { hace.push("mira"); }, addEventListener: (e) => hace.push(e), requestAnimationFrame: (g) => g(), setTimeout: (g) => g(), setInterval: () => hace.push("reloj") };
     let dado = null; w.window = w; w.parent = mapa ? { USO_MAPA: (_, n) => { dado = n; } } : {};
     runInNewContext(lee("uso-medir.js"), w);
@@ -102,6 +103,21 @@ if (abierta) {
   const R = U.exports.unaPagina(datos, true, "inicio"), otro = U.exports.unaPagina(datos, false, "inicio");
   mira(R.vista.v === 1 && R.clics[trozo + "|>wa.me"]?.n === 1 && R.bloques[trozo]?.s === 4.5 && !otro.vista.n, "el mapa de calor enseñaría ese clic y esos segundos, solo en móvil");
   mira(coste <= 3, `un envío cuesta ${coste} órdenes del almacén (cada visita hace varios)`);
+  // los ratones: apagados de serie, con dos interruptores, y solo lo que se ha dicho que se guarda
+  const camino = (mas = {}, fuera = {}) => ({ p: mapa.partes.pagina, m: 0, f: [], ...fuera, r: { i: "abcd1234efgh", n: 0, h: 60000, d: 50, b: [trozo, "Ana Pérez"], q: [[0, 0, 500, 5000, 400], [2, 0, 510, 5100, 410], [9, 1, 1, 2, 3, 1]], ...mas } });
+  const listas = () => [...falso.datos].filter(([k]) => k.startsWith("uso:r:")), hayCamino = () => listas().reduce((a, [, l]) => a + l.length, 0);
+  const pideRatones = (llave) => fetch(`${base}/api/uso?ratones&desde=${ayer}&hasta=${hoy}`, { headers: llave ? { "x-llave": llave } : {} }), ayer = new Intl.DateTimeFormat("en-CA", { timeZone: mapa.zona }).format(new Date(Date.now() - 86400000));
+  await manda(camino()); process.env.USO_RATON = "si"; await manda(camino()); delete process.env.USO_RATON; process.env.USO_RECORRIDO = "si"; await manda(camino());
+  const estado = async () => (await (await fetch(base + "/api/uso?estado")).json()).recorrido, conUno = await estado();
+  mira(!hayCamino() && conUno === false && /E\.recorrido \|\| movil/.test(lee("uso-medir.js")) && !/'si:/.test(lee("uso-medir.js")), "los ratones vienen apagados: sin los dos interruptores ni se pregunta ni se guarda");
+  process.env.USO_RATON = "si";
+  for (const [dato, cab] of [[camino({}, { m: 1 })], [camino({}, { p: "privacidad" })], [camino(), { ...persona, origin: "https://otra-web.example" }], [camino(), { ...persona, "user-agent": "Googlebot/2.1" }], [camino({ i: "Ana Pérez" })], [camino({ n: 61 })], [camino({ q: [[5, 0, 1, 1, 1], [2, 0, 1, 1, 1]] })], [camino({ q: [[1, 7, 1, 1, 1]] })], [camino({ q: [[1, 0, 1, 1, 1, "x"]] })], [camino({ q: Array(401).fill([1, 0, 1, 1, 1]) })]]) await manda(dato, cab);
+  mira(!hayCamino() && await estado() === true, "con los dos, no entra el ratón del móvil, de otra página, de un robot ni nada roto");
+  await manda(camino()); await manda(camino({ n: 1, h: 61000, d: 70, q: [[60, 0, 1, 1, 1]] }));
+  const { visitas = [] } = await (await pideRatones(process.env.LLAVE_INFORME.trim())).json(), v = visitas[0] || { trozos: [] }, crudo = JSON.stringify(listas());
+  mira(visitas.length === 1 && /^\d\d:\d\d$/.test(v.h) && v.s === 70 && v.trozos.length === 2 && !/Ana/.test(crudo) && !JSON.stringify(visitas).includes("abcd1234efgh") && (await pideRatones()).status === 401, "el ratón de una visita sale con su hora, sin nombres, y solo con la llave");
+  mira(listas().length && listas().every(([k]) => falso.plazos.get(k) === 30 * 86400), "los ratones se borran solos a los 30 días");
+  delete process.env.USO_RATON; delete process.env.USO_RECORRIDO;
   mira((await fetch(base + "/.medir-llave")).status === 404 && /^\.medir-llave$/m.test(lee(".vercelignore")), "la llave no se publica ni se puede descargar");
   if (conMedir) {
     await fetch(base + "/api/medir", { method: "POST", headers: persona, body: JSON.stringify({ t: "v", p: "/", e: true, o: "google" }) });

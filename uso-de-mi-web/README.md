@@ -2,6 +2,8 @@
 
 Un panel en tu propia web que te dice qué partes miran, qué pulsan, a qué hora entran, qué camino hacen y dónde se van antes de reservar, comprar o escribirte. Y un mapa de calor: tu web de verdad con los clics encima de cada botón. Sin saber quién es nadie: solo totales por día.
 
+Trae además, apagado, «Ver los ratones»: los de todas las visitas a la vez, moviéndose sobre tu web. Eso ya no son totales: guarda el camino de cada visita 30 días, solo en ordenador, solo en la portada y solo de quien dice que sí a un aviso. Que lo lea un abogado antes de encenderlo.
+
 ## Para instalarlo, pega esto en Claude
 
 > Instala la skill uso-de-mi-web: baja tú https://github.com/6grados-es/sops-paquetes/raw/main/zip/uso-de-mi-web.zip a una carpeta temporal (en Mac con `curl -fL -o`; en Windows con `curl.exe -fL -o`), descomprímelo, ejecuta con node el `instalar.mjs` que trae dentro y, cuando acabe, sigue los pasos de su `SKILL.md` para poner el medidor de uso en la web de esta carpeta.
@@ -24,6 +26,7 @@ Abres tu web desde el móvil, pulsas el botón de WhatsApp y el panel (tu-web/us
 - **Análisis** (`uso/analisis.js`): se copia igual.
 - **Mapa de la web** (`api/_uso-mapa.mjs`): lo único que se cambia.
 - **Lo que pinta** (`uso/index.html`, `panel.js`, `panel.css`, `demo.js`): se copia igual.
+- **Los ratones** (`uso/ratones.js`): se copia igual. Solo guardan algo con los dos interruptores puestos, `USO_RATON` y `USO_RECORRIDO`, en su propio sitio del almacén, que se borra solo a los 30 días.
 - **El mapa de calor** (`uso/mapa.js`, `mapa.css`): abre tu web dentro del panel y pone las cifras encima. Se copia igual y ahí dentro no se mide ni se envía nada.
 
 No es asesoría legal.

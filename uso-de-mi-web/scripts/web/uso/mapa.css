@@ -29,7 +29,35 @@
 .s-ficha div{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:4px}
 .s-ficha div b{font-size:22px;font-weight:600}
 .s-ficha p{margin:4px 0 0;width:100%;color:var(--suave);font-size:15px}
-.pastilla.ver-web{margin-left:auto;background:var(--acento);border-color:var(--acento);color:#fff;font-weight:600}
+/* los ratones a la vez (ratones.js): a un lado, quién hay y a qué hora entró; abajo, el tiempo */
+.con-ratones{grid-template:"barra barra" auto "web visitas" minmax(0,1fr) "mando mando" auto/minmax(0,1fr) 264px}
+.con-ratones .s-barra{grid-area:barra}.con-ratones .s-escena{grid-area:web}
+.s-visitas{grid-area:visitas;border-left:1px solid var(--linea);display:flex;flex-direction:column;min-height:0;min-width:0}
+.s-cuantos{margin:0;padding:12px 16px 8px;font-weight:600;font-size:17px;line-height:1.25}
+.s-tira{overflow:auto;min-height:0;padding:0 8px 12px}
+.s-tira h3{margin:12px 8px 4px;font-size:14px;font-weight:400;color:var(--suave)}
+.s-tira h3::first-letter{text-transform:uppercase}
+.s-visita{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:7px 8px 8px}
+.s-visita b{font-size:19px;font-weight:600}
+.s-visita .s-rato{color:var(--suave);font-size:14px;text-align:right}
+.s-visita .s-ahora{grid-column:1/-1;font-size:15px;line-height:1.2}
+.s-visita:hover{background:var(--fondo)}
+.s-visita.ido{color:var(--suave)}
+.s-visita[aria-pressed=true]{background:var(--acento);color:#fff}
+.s-visita[aria-pressed=true] span{color:#fff}
+.s-mando{grid-area:mando;border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+.s-mando[hidden]{display:none}
+.s-mando [data-va]{background:var(--tinta);color:#fff;border-color:var(--tinta);min-width:112px;justify-content:center}
+.s-linea{flex:1 1 220px;display:flex;align-items:center;gap:12px;min-width:0}
+.s-linea input{flex:1;min-width:0;height:28px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.s-linea input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tinta) var(--va,0%),var(--linea) var(--va,0%))}
+.s-linea input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--tinta);border:2px solid #fff}
+.s-linea input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tinta) var(--va,0%),var(--linea) var(--va,0%))}
+.s-linea input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--tinta);border:2px solid #fff}
+.s-reloj{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.s-fila[hidden]{display:none}
+.dos-ver{margin-left:auto;display:flex;gap:8px}
+.pastilla.ver-web{background:var(--acento);border-color:var(--acento);color:#fff;font-weight:600}
 @media (max-width:760px){
   .s-barra{padding-bottom:6px}
   .s-barra .franja{padding:3px 12px;font-size:13px}
@@ -41,5 +69,16 @@
   .s-fechas{margin-left:0}
   .s-pie{font-size:13px;padding-top:4px}.s-escala{display:none}
   .s-fila.dos .pastilla svg.i{display:none}
-  .pastilla.ver-web{margin-left:0}
+  .dos-ver{margin-left:0;flex-wrap:wrap}
+  .con-ratones{grid-template:"barra" auto "web" minmax(0,1fr) "visitas" auto "mando" auto/minmax(0,1fr)}
+  .s-visitas{border-left:0;border-top:1px solid var(--linea)}
+  .s-cuantos{padding:6px 12px 2px;font-size:15px}
+  .s-tira{display:flex;gap:6px;padding:2px 12px 6px;align-items:end}
+  .s-tira h3{margin:0 2px 8px 6px;white-space:nowrap;font-size:13px}
+  .s-visita{flex:none;width:142px;padding:5px 8px 6px;border:1px solid var(--linea)}
+  .s-visita b{font-size:16px}.s-visita .s-rato{font-size:12.5px}
+  .s-visita .s-ahora{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .s-mando{padding:7px 12px calc(7px + env(safe-area-inset-bottom));gap:6px 10px}
+  .s-mando [data-va]{min-width:98px}
+  .s-linea{flex-basis:180px}.s-reloj{font-size:13px}
 }

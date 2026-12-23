@@ -2,6 +2,7 @@
 // cuánto se paran en ella. Es un modo del panel (/uso): misma llave, mismas fechas y mismas cifras (las pide y las guarda panel.js).
 // Vale para cualquier web: aquí no se nombra ninguna. Los nombres de cada cosa los da uso-medir.js, el mismo que cuenta, así que lo que
 // se ve es lo que se guardó. Dentro del marco no se mide y no sale nada: ni formularios, ni pagos, ni avisos a otros contadores.
+// La capa de los ratones es de ratones.js; aquí solo se le abre la web y se le dice cuándo pintar.
 // Aquí no se cuenta nada: lo hace U.unaPagina (analisis.js). Lo único propio de una web es «sobre», en su mapa, y es opcional.
 (function () {
   'use strict';
@@ -18,20 +19,21 @@
   window.USO_SOBRE = function (api) {
     const { S, U, esc, num, pct, seg, ico } = api, M = Object.assign({ abre: '/', paran: 'a' }, S.sobre), raiz = document.documentElement;
     let caja = null, marco = null, V = null, vuelta = 0, reloj = 0, deja = null;
-    const $ = (s) => caja.querySelector(s), E = { capa: 'clic', aparato: '', juntas: null, ruta: '/' };
+    const $ = (s) => caja.querySelector(s), ratones = window.USO_RATONES.capa(Object.assign({ cuenta: () => barra() }, api)), E = { capa: 'clic', aparato: '', juntas: null, ruta: '/' };
     const deEntrada = () => (matchMedia('(hover:hover) and (pointer:fine)').matches ? 'ordenador' : 'movil');
     // solo páginas de esta web, y no el propio panel
     function buena(r) { try { const u = new URL(r, location.origin); return u.origin === location.origin && !/^\/(uso|api)(\/|\.html?$|$)/.test(u.pathname) ? u.pathname + u.search : M.abre; } catch (_) { return M.abre; } }
-    const delHash = () => { const m = /^#mapa=(.*)$/.exec(location.hash); if (!m) return null; try { return buena(decodeURI(m[1])); } catch (_) { return M.abre; } };
-    const direccion = (r) => location.pathname + location.search + (r ? '#mapa=' + r : '');
+    const delHash = () => { const m = /^#(mapa|ratones)=(.*)$/.exec(location.hash); if (!m) return null; let ruta = M.abre; try { ruta = buena(decodeURI(m[2])); } catch (_) {} return { ruta, capa: m[1] === 'ratones' ? 'raton' : '' }; };
+    const direccion = (r) => location.pathname + location.search + (r ? (E.capa === 'raton' ? '#ratones=' : '#mapa=') + r : '');
 
     // lo que la web tenga guardado en este navegador (un carrito, un aviso aceptado) se deja como estaba al cerrar; lo del panel («uso-») no se toca
     function guardado() { const g = {}; try { for (const k of Object.keys(localStorage)) if (k.indexOf('uso-') !== 0) g[k] = localStorage.getItem(k); } catch (_) {} return g; }
 
     // ——— abrir y cerrar ———
-    function abre(ruta, sinHistoria) {
+    function abre(ruta, sinHistoria, capa) {
       if (caja) return;
-      const q = api.estado().quien;
+      E.capa = capa || (E.capa === 'raton' ? 'clic' : E.capa); if (E.capa === 'raton' && api.estado().quien === 'movil') api.quien('ordenador');   // en el móvil no hay ratón
+      const q = E.capa === 'raton' ? 'ordenador' : api.estado().quien;
       E.aparato = q === 'todo' ? deEntrada() : q; E.ruta = buena(ruta || M.abre); E.juntas = null; E.fallos = 0;
       deja = guardado(); try { localStorage.setItem('medir-no', '1'); } catch (_) {}   // si está medir-mi-web al lado, tampoco cuenta esto
       caja = document.createElement('div'); caja.className = 'sobre'; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-label', 'La web con los datos encima');
@@ -46,13 +48,13 @@
     function cierra(sinHistoria) {
       if (!caja) return;
       cancelAnimationFrame(vuelta); clearTimeout(reloj); delete window.USO_MAPA;
-      caja.remove(); caja = marco = V = null; raiz.classList.remove('con-sobre'); api.app.inert = false;
+      ratones.sale(); caja.remove(); caja = marco = V = null; raiz.classList.remove('con-sobre'); api.app.inert = false;
       try { const ya = guardado(); for (const k in ya) if (!(k in deja)) localStorage.removeItem(k); for (const k in deja) if (deja[k] !== ya[k]) localStorage.setItem(k, deja[k]); } catch (_) {}
       if (!sinHistoria) history.replaceState(null, '', direccion(''));
       const b = api.app.querySelector('[data-sobre]'); if (b) b.focus();
     }
-    addEventListener('popstate', () => { const r = delHash(); if (!r) cierra(true); else if (!caja && api.estado().datos) abre(r, true); });
-    addEventListener('keydown', (ev) => { if (caja && ev.key === 'Escape') { if (!$('.s-ficha').hidden) suelta(); else cierra(); } });
+    addEventListener('popstate', () => { const r = delHash(); if (!r) cierra(true); else if (!caja && api.estado().datos) abre(r.ruta, true, r.capa); });
+    addEventListener('keydown', (ev) => { if (caja && ev.key === 'Escape') { if (!$('.s-ficha').hidden) suelta(); else if (!ratones.suelta()) cierra(); } });
     addEventListener('resize', () => { if (caja) mide(); });
 
     // el móvil, a su ancho; el ordenador, al de la ventana si cabe y, si no, a 1280 y encogido
@@ -81,7 +83,7 @@
       if (!caja || w !== marco.contentWindow) return;
       const d = w.document, host = d.createElement('div'); host.setAttribute('data-mapa', '');
       const s = host.attachShadow({ mode: 'open' });
-      s.innerHTML = '<style>' + ESTILO + '</style><div class="doc"></div><div class="fix"></div>';
+      s.innerHTML = '<style>' + ESTILO + window.USO_RATONES.ESTILO + '</style><div class="doc"></div><div class="fix"></div>';
       host.style.setProperty('--e', E.escala);
       V = { w, d, nombres, host, doc: s.querySelector('.doc'), fix: s.querySelector('.fix'), items: new Map(), bloques: [], claves: new WeakMap(), fijos: new WeakMap(), sucio: true, ultimo: 0, sel: null };
       d.documentElement.appendChild(host);
@@ -89,6 +91,7 @@
       for (const e of ['click', 'pointerdown', 'mousedown', 'touchstart']) host.addEventListener(e, (ev) => ev.stopPropagation(), { passive: true });
       const ensucia = () => { if (V && V.w === w) V.sucio = true; };
       w.addEventListener('scroll', ensucia, { passive: true, capture: true }); w.addEventListener('resize', ensucia);
+      for (const e of ['wheel', 'touchmove']) w.addEventListener(e, () => ratones.suelta(), { passive: true });   // quien mueve la página deja de seguir a nadie
       new w.MutationObserver(ensucia).observe(d.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'href', 'style', 'aria-hidden'] });
       vigila(w, d);
       E.ruta = w.location.pathname + w.location.search; E.sinMedir = false; history.replaceState(null, '', direccion(E.ruta));
@@ -127,10 +130,13 @@
           V.juntas = E.juntas === null ? V.R.vista.v < U.POCAS : E.juntas; if (V.juntas) V.R = T;
         }
         V.demo = e.demo; V.vistas = new Set(); V.sucio = true;
+        V.ratonesHay = p === S.partes.pagina && e.ratones; if (E.capa === 'raton' && !V.ratonesHay) ponCapa('clic');
         repasa();
       }
-      barra(); if (V && V.sel) ficha();
+      barra(); if (V && E.capa === 'raton') { ratones.entra(caja); mide(); ratones.datos(V, e); }
+      if (V && V.sel) ficha();
     }
+    function ponCapa(c) { E.capa = c; if (c !== 'raton' && ratones.dentro()) { ratones.sale(); mide(); } history.replaceState(null, '', direccion(E.ruta)); }
     function espera() { if (V) for (const x of [V.doc, V.fix]) x.classList.add('trae'); }
 
     function falla() { if (caja) { datos(); avisa('No se han podido traer las cifras. Revisa la conexión.', 6000); } }
@@ -275,6 +281,7 @@
     function sigue() {
       vuelta = requestAnimationFrame(sigue);
       if (!V || !V.R || !V.d.defaultView) return;
+      if (E.capa === 'raton') ratones.pinta(performance.now());
       const ya = performance.now() - V.ultimo;
       if ((V.sucio && ya > 230) || ya > 1500) repasa(); else coloca();
     }
@@ -304,6 +311,7 @@
     // ——— la barra, fuera de la web ———
     function denominador() {
       if (E.sinMedir) return 'Esta página no se mide'; if (!V || !V.R) return 'Cargando…';
+      if (E.capa === 'raton') { const n = ratones.cuantos(); return !n ? 'Todos los ratones a la vez' : num(n) + (n === 1 ? ' visita dejó' : ' visitas dejaron') + ' ver su ratón'; }
       const v = V.R.vista.v; if (!v) return 'Nadie la ha visto en estas fechas';
       const que = V.juntas ? 'estas páginas' : 'esta página';
       return v >= U.POCAS ? 'De las ' + num(v) + ' visitas que vieron ' + que : v === 1 ? '1 visita vio ' + que : num(v) + ' visitas vieron ' + que + ': pocas para dar porcentajes';
@@ -316,15 +324,19 @@
       $('.s-barra').innerHTML = (e.demo ? '<div class="franja demo"><b>Ejemplo.</b> Todas las cifras son inventadas.</div>' : '') +
         '<div class="s-fila"><button type="button" class="pastilla s-cerrar" data-foco="cerrar">' + ico('cerrar') + 'Cerrar</button><div class="s-que"><b>' + esc(nombrePagina()) + '</b><span>' + denominador() + '</span></div>' +
         '<div class="grupo s-ap" role="group" aria-label="Aparato">' + b('ap', 'movil', 'Ver móvil', E.aparato === 'movil', 'movil') + b('ap', 'ordenador', 'Ver ordenador', E.aparato === 'ordenador', 'ordenador') + '</div></div>' +
-        '<div class="s-fila dos"><div class="grupo" role="group" aria-label="Qué se ve">' + b('capa', 'clic', 'Ver qué pulsan', E.capa === 'clic', 'clic') + b('capa', 'tiempo', 'Ver dónde se paran', E.capa === 'tiempo', 'tiempo') + '</div>' +
+        '<div class="s-fila dos"><div class="grupo" role="group" aria-label="Qué se ve">' + b('capa', 'clic', 'Ver qué pulsan', E.capa === 'clic', 'clic') + b('capa', 'tiempo', 'Ver dónde se paran', E.capa === 'tiempo', 'tiempo') + (V && V.ratonesHay ? b('capa', 'raton', 'Ver los ratones', E.capa === 'raton', 'raton') : '') + '</div>' +
         '<div class="grupo s-fechas" role="group" aria-label="Fechas">' + [[1, 'Ver hoy'], [7, 'Ver 7 días'], [28, 'Ver 28 días']].map(([n, t]) => b('rango', n, t, e.rango === n)).join('') + b('rango', 'x', 'Elegir fechas', propio) +
         (propio ? '<span class="fechas"><input type="date" data-d aria-label="Desde" value="' + d + '" max="' + e.hoy + '"><input type="date" data-h aria-label="Hasta" value="' + h + '" max="' + e.hoy + '"></span>' : '') + '</div>' +
-        (g ? '<div class="grupo" role="group" aria-label="De cuáles">' + b('juntas', '', 'Ver solo esta', !V.juntas) + b('juntas', '1', 'Ver todas: ' + nombrePagina(), V.juntas) + '</div>' : '') + '</div>' +
-        '<div class="s-fila s-pie"><span class="s-escala">' + (E.capa === 'tiempo' ? 'Poco rato<i></i>Mucho' : 'Pocos clics<i></i>Muchos') + '</span><span class="s-otros"></span></div>';
+        (g && E.capa !== 'raton' ? '<div class="grupo" role="group" aria-label="De cuáles">' + b('juntas', '', 'Ver solo esta', !V.juntas) + b('juntas', '1', 'Ver todas: ' + nombrePagina(), V.juntas) + '</div>' : '') + '</div>' +
+        '<div class="s-fila s-pie"' + (E.capa === 'raton' ? ' hidden' : '') + '><span class="s-escala">' + (E.capa === 'tiempo' ? 'Poco rato<i></i>Mucho' : 'Pocos clics<i></i>Muchos') + '</span><span class="s-otros"></span></div>';
       const al = (sel, f) => caja.querySelectorAll('.s-barra ' + sel).forEach((x) => { x.onclick = () => f(x); });
       $('.s-cerrar').onclick = () => cierra();
-      al('[data-capa]', (x) => { E.capa = x.dataset.capa; suelta(); if (V) repasa(); barra(); });
-      al('[data-ap]', (x) => { if (E.aparato === x.dataset.ap) return; E.aparato = x.dataset.ap; suelta(); V = null; mide(); api.quien(E.aparato); barra(); try { marco.contentWindow.location.reload(); } catch (_) { marco.src = E.ruta; } });
+      al('[data-capa]', (x) => {
+        const c = x.dataset.capa; if (c === E.capa) return; ponCapa(c); suelta();
+        if (c === 'raton' && E.aparato === 'movil') return cambia('ordenador');
+        if (c === 'raton') return datos(); if (V) repasa(); barra();
+      });
+      al('[data-ap]', (x) => { if (E.aparato === x.dataset.ap) return; if (E.capa === 'raton') ponCapa('clic'); cambia(x.dataset.ap); });
       al('[data-rango]', (x) => api.rango(x.dataset.rango === 'x' ? e.fechas : Number(x.dataset.rango)));
       al('[data-juntas]', (x) => { E.juntas = !!x.dataset.juntas; suelta(); datos(); });
       const i = caja.querySelector('[data-d]'), j = caja.querySelector('[data-h]');
@@ -333,6 +345,7 @@
       const alto = $('.s-escena').clientHeight; if (alto !== E.alto) { E.alto = alto; mide(); }
       otros();
     }
+    function cambia(ap) { E.aparato = ap; suelta(); V = null; mide(); api.quien(ap); barra(); try { marco.contentWindow.location.reload(); } catch (_) { marco.src = E.ruta; } }
     // los clics que no se pueden enseñar encima de nada: nunca se callan ni salen como cero
     function otros() {
       const o = caja && caja.querySelector('.s-otros'); if (!o) return;
@@ -360,6 +373,6 @@
     }
 
     // panel.js: ya hay datos (o han cambiado), se están pidiendo, o ya no hay sesión
-    return { falla, abre: () => abre(), datos() { if (caja) datos(); else { const r = delHash(); if (r) abre(r, true); } }, espera, cierra: () => cierra(), abierto: () => !!caja };
+    return { falla, abre: () => abre(), ratones: () => abre(null, false, 'raton'), datos() { if (caja) datos(); else { const r = delHash(); if (r) abre(r.ruta, true, r.capa); } }, espera, cierra: () => cierra(), abierto: () => !!caja };
   };
 })();

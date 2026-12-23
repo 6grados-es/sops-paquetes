@@ -1,13 +1,13 @@
 ---
 name: uso-de-mi-web
-description: Pone en la web del usuario un medidor de uso y un panel privado en su-web/uso que enseña qué partes de la portada miran, qué botones pulsan (también encima de la propia web, como mapa de calor), a qué hora entran, qué camino hacen y en qué paso se van antes de reservar, comprar o escribir; y cada mes ayuda a cambiar una sola cosa y comprobar si ha funcionado. Úsala siempre que digan «pon el medidor de uso», «quiero ver qué hacen en mi web», «por qué entran y no me escriben», «dónde se va la gente», «qué parte de mi web no ve nadie», «mejorar mi web», «abre el panel de mi web», «quiero un mapa de calor de mi web», «cuántos pulsan este botón» o «cómo ha ido el cambio que hicimos», aunque no digan la palabra analítica. Para solo contar visitas y de dónde llegan basta medir-mi-web.
+description: Pone en la web del usuario un medidor de uso y un panel privado en su-web/uso que enseña qué partes de la portada miran, qué botones pulsan (también encima de la propia web, como mapa de calor), a qué hora entran, qué camino hacen y en qué paso se van antes de reservar, comprar o escribir; y cada mes ayuda a cambiar una sola cosa y comprobar si ha funcionado. Úsala siempre que digan «pon el medidor de uso», «quiero ver qué hacen en mi web», «por qué entran y no me escriben», «dónde se va la gente», «qué parte de mi web no ve nadie», «mejorar mi web», «abre el panel de mi web», «quiero un mapa de calor de mi web», «cuántos pulsan este botón», «quiero ver los ratones de la gente» o «cómo ha ido el cambio que hicimos», aunque no digan la palabra analítica. Para solo contar visitas y de dónde llegan basta medir-mi-web.
 ---
 
 # Uso de mi web
 
 La persona no sabe nada de informática. Háblale corto, en palabras de 11 años, y haz tú lo técnico. Lo que de verdad es suyo (iniciar sesión, aceptar condiciones, pagar, pegar la llave, decir «publica») se lo pides, con su página ya abierta, y esperas. Instalar, copiar y abrir páginas lo haces tú.
 
-No mira por dónde mueven el ratón: eso necesita permiso de cada visitante y este paquete no lo lleva.
+De serie no mira por dónde mueven el ratón. Puede hacerlo, apagado y con permiso de cada visita: «Ver los ratones», abajo. No lo enciendas por tu cuenta ni lo ofrezcas al instalar: solo si te lo pide.
 
 ## La rutina de cada mes (para esto sirve)
 1. Abre `su web/uso`, «Ver 28 días», o lanza `node <esta skill>/scripts/informe.mjs "<carpeta>" https://<su web>` (`--hoy` para las de hoy).
@@ -33,6 +33,19 @@ En el panel, botón **«Ver sobre la web»**. Se abre su web de verdad y se reco
 
 Solo lo ve quien ha entrado con la llave. Con él abierto no se cuenta nada y no se envía nada: ni formularios ni pagos. Si sale en blanco, la web prohíbe que la abran dentro de otra página: en `vercel.json`, `X-Frame-Options: SAMEORIGIN` (y, con `Content-Security-Policy`, `frame-ancestors 'self'`). `probar.mjs` lo avisa si está en `vercel.json`.
 
+## Ver los ratones (apagado de serie)
+Encima de la web se ven los ratones de todas las visitas a la vez, como si hubieran entrado en el mismo momento, cada uno con su hora de entrada. Se mueve libre o elige uno y la página le sigue. Para enseñárselo sin encender nada: `su web/uso?ejemplo`, «Ver los ratones».
+
+**Aquí ya no son solo totales.** Se guarda el camino de cada visita: 30 días, solo en ordenador, solo en la portada (`partes.pagina` del mapa) y solo de quien dice que sí a un aviso que lo cuenta. Sin nombre ni IP, con un número al azar que se pierde al cerrar la página.
+
+Para encenderlo, si te lo pide, en este orden:
+1. Léele el párrafo de arriba y dile que **antes lo tiene que leer su abogado**. Si no lo ha leído, no sigas.
+2. Añade a su página de privacidad el segundo texto de `referencias/privacidad.md`, con su botón. La portada tiene que enlazar esa página: sin enlace, el aviso no sale.
+3. Los dos interruptores: `npx vercel@latest env add USO_RATON production` y `npx vercel@latest env add USO_RECORRIDO production`, los dos con el valor `si`. Con uno solo no se pregunta ni se guarda nada.
+4. `probar.mjs` y, con su sí, publicar. Entra en la portada con un ordenador que no haya abierto el panel, di que sí, mueve el ratón y sal: en «Ver los ratones», «Ver hoy», sale el tuyo.
+
+Para apagarlo, quita uno de los dos (`npx vercel@latest env rm USO_RECORRIDO production`) y publica: deja de preguntar, de guardar y de enseñarse. Lo guardado se borra solo a los 30 días. Las visitas de antes de encenderlo no se pueden recuperar.
+
 ## Ponerlo por primera vez
 1. **Mira la carpeta.** Tiene que ser la de su web, de páginas `.html`, publicada en Vercel. WordPress, Wix, Shopify, Next.js u otra que se genere al publicar: esto no vale; dilo y no toques nada.
 2. **Pregunta** «¿La web es de tu negocio?». Si lo es, Vercel gratis (Hobby) no vale: sus condiciones lo limitan a uso personal. El plan Pro cuesta 20 US$ al mes por persona y lo contrata él en vercel.com. No sigas sin que lo sepa.
@@ -56,14 +69,14 @@ Si añades páginas, partes o botones, lanza `poner.mjs` otra vez (no pisa el ma
 Si mueves una parte de sitio, pon `partes.bloques` del mapa en el mismo orden que la portada: «el salto más grande» se calcula con ese orden. `probar.mjs` da MAL hasta que cuadran.
 
 ## Aviso legal (dilo tal cual, no lo suavices)
-No prometas que «no hace falta aviso». La guía de la AEPD de enero de 2024 sobre cookies de medición (https://www.aepd.es/guias/guia-cookies-analiticas-externas.pdf) deja medir sin pedir permiso, por página y sumado por día, cosas como el tiempo, cuánto se baja, los clics y la página desde la que se llega, siempre informando; y dice que lo que pase de su lista necesita permiso. Esta medición va más allá en el detalle por trozo de página, la hora a la que entran, los pasos del camino por visita y de dónde venía quien acaba escribiendo. Que lo confirme con quien le lleve lo legal antes de publicar. No es asesoría legal.
+No prometas que «no hace falta aviso». La guía de la AEPD de enero de 2024 sobre cookies de medición (https://www.aepd.es/guias/guia-cookies-analiticas-externas.pdf) deja medir sin pedir permiso, por página y sumado por día, cosas como el tiempo, cuánto se baja, los clics y la página desde la que se llega, siempre informando; y dice que lo que pase de su lista necesita permiso. Esta medición va más allá en el detalle por trozo de página, la hora a la que entran, los pasos del camino por visita y de dónde venía quien acaba escribiendo. Que lo confirme con quien le lleve lo legal antes de publicar. «Ver los ratones» no entra en esa lista: guarda el camino de cada visita, necesita el sí de cada una y que un abogado lo lea antes de encenderlo. No es asesoría legal.
 
 ## Gasto
-El almacén (Upstash, plan gratis) da 500.000 órdenes al mes (https://upstash.com/pricing/redis, comprobado el 23-12-2026). Cada envío cuesta 3 órdenes (5 el primero del día) y una visita suele hacer entre 2 y 8 envíos: caben **unas 20.000 visitas al mes**, o más. Si además tiene medir-mi-web, comparten el tope: unas 15.000. Abrir el panel gasta unas decenas de órdenes.
+El almacén (Upstash, plan gratis) da 500.000 órdenes al mes (https://upstash.com/pricing/redis, comprobado el 23-12-2026). Cada envío cuesta 3 órdenes (5 el primero del día) y una visita suele hacer entre 2 y 8 envíos: caben **unas 20.000 visitas al mes**, o más. Si además tiene medir-mi-web, comparten el tope: unas 15.000. Abrir el panel gasta unas decenas de órdenes. Con los ratones encendidos, cada envío de quien dijo que sí cuesta 3 más. Se guardan como mucho 1.000 envíos al día y se enseñan las 60 últimas visitas.
 
 ## Lo que no hace
-- No cuenta personas, cuenta visitas. No hay recorrido de nadie: solo parejas de páginas sumadas.
+- No cuenta personas, cuenta visitas. Tampoco enseña el recorrido de una visita de una página a otra: solo parejas de páginas sumadas. «Ver los ratones» enseña el de la portada, si se enciende.
 - «Pulsó para escribir» no es «escribió».
 - Alguien con malas intenciones puede inflar las cifras.
-- El mapa de calor enseña qué se pulsa y dónde se paran, no por dónde va el ratón ni el punto exacto. Va sobre la web de hoy: si has quitado un botón, sus clics de antes no salen encima.
+- El mapa de calor enseña qué se pulsa y dónde se paran, no el punto exacto. Va sobre la web de hoy: si has quitado un botón, sus clics de antes no salen encima.
 - En webs que cambian de pantalla sin cargar otra página solo cuenta la primera.
