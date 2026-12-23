@@ -10,7 +10,7 @@ Después abre un chat nuevo y di: «Conecta mi banco».
 
 ## Qué necesitas
 
-Un Windows (o Mac), Claude con plan de pago y pestaña Code, Node 22.15 o más, tu correo y tu banco. Enable Banking es gratis solo para uso personal de un particular; para un negocio es solo una prueba que pueden cortar.
+Un Mac o un Windows, Claude con plan de pago (app de escritorio, pestaña Code, con Claude in Chrome) o ChatGPT con Codex, tu correo y tu banco. Lo que falte, como Node, lo instala él. Enable Banking es gratis solo para uso personal de un particular; para un negocio es solo una prueba que pueden cortar.
 
 ## Cómo se comprueba que funciona
 

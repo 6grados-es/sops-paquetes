@@ -12,7 +12,12 @@ En las órdenes de abajo, `AQUI` es la carpeta de esta skill (cámbialo por su r
 Debajo, «yo», «mi» y «me» son la persona; «tú» eres tú.
 
 Trabajas en la carpeta de mi web: ves mis archivos y ejecutas órdenes. Trabaja solo en main y
-devel; si la rama actual no es main, para y pregúntame antes de seguir.
+devel; si la rama actual no es main ni devel, para y pregúntame antes de seguir.
+
+Tú lo haces todo: instalar, ejecutar órdenes, abrir apps, pulsar en las webs, poner los ajustes
+y comprobar que han quedado bien. Pídeme una vez el control del ordenador y del navegador. Yo
+solo apruebo ese control, pongo mi contraseña o mi huella, inicio sesión, creo cuentas, acepto
+condiciones, pago, escribo claves donde me digas (nunca en el chat), decido y doy el sí.
 
 ## PRINCIPIO: si no se puede hacer real, se quita.
 
@@ -48,10 +53,12 @@ devel; si la rama actual no es main, para y pregúntame antes de seguir.
 
 4. Prepara la foto real recortada. En la carpeta de mi web crea material/ con mi
    foto original y los intermedios, y ponla en .gitignore y en .vercelignore. Si no
-   sabes cuál es mi foto, pregúntame; si su nombre lleva espacios, renómbrala. Si te
-   falta algo, instálalo y dime qué instalas. Mac: brew install node git pipx imagemagick,
-   pipx ensurepath, una Terminal nueva y pipx install "rembg[cpu,cli]". Windows:
-   winget install Python.Python.3.12 y ImageMagick.ImageMagick, una PowerShell nueva y
+   sabes cuál es mi foto, pregúntame; si su nombre lleva espacios, renombra la copia. Si te
+   falta algo, instálalo tú y dime qué instalas. Mac: brew install node git pipx imagemagick,
+   pipx ensurepath, una terminal nueva y pipx install "rembg[cpu,cli]" (sin Homebrew, baja su
+   instalador oficial .pkg, enlazado en brew.sh, y ábrelo; yo pongo la contraseña). Windows:
+   winget install -e --source winget --id Git.Git, y lo mismo con OpenJS.NodeJS.LTS,
+   Python.Python.3.12 e ImageMagick.ImageMagick (una orden por línea), una PowerShell nueva y
    python -m pip install "rembg[cpu,cli]". Con productos:
 ```
 rembg i -m isnet-general-use material/MI-FOTO material/foto-rec.png
@@ -64,8 +71,10 @@ magick material/foto-corte.png -define webp:alpha-quality=95 -quality 88 foto.we
 
 5. Monta un solo movimiento que siga al scroll: una sección #escena con un
    contenedor .fijo, y una variable --p de 0 a 1 que leen el texto (.texto) y el
-   dibujo (.dibujo). Para diseñar, usa el plugin frontend-design: si no lo tienes,
-   pídeme que pegue /plugin install frontend-design@claude-plugins-official.
+   dibujo (.dibujo). Para diseñar, usa el plugin frontend-design. Si no lo tienes, instálalo
+   tú: claude plugin marketplace add anthropics/claude-plugins-official y después claude plugin
+   install frontend-design@claude-plugins-official. Solo si no puedes, dime en una línea que
+   pegue /plugin install frontend-design@claude-plugins-official; si no eres Claude, sigue sin él.
    De partida tienes los tres archivos que ya funcionan en AQUI/plantilla/ (index.html,
    app.js y estilos.css). Si ya tengo web, no pises mi index.html: mete solo la sección
    #escena y enlaza estilos.css y app.js. Si no, copia los tres.
@@ -95,7 +104,7 @@ node "AQUI/../comun-web/herramientas/capturas.mjs" . --selector "#escena" --sali
    commit, mira git config user.name y git config user.email; si falta alguno,
    pídeme mi nombre y mi correo y ponlos con git config --global, sin cambiar los
    que ya haya. Si ya tiene git: git branch --show-current. Trabaja solo en main y
-   devel; si la rama actual no es main, para y pregúntame antes de seguir. Antes de
+   devel; si la rama actual no es main ni devel, para y pregúntame antes de seguir. Antes de
    guardar, este guion apunta .env*, node_modules/ y material/ en .gitignore y .vercelignore y
    comprueba que no sube nada privado:
 ```
@@ -109,11 +118,14 @@ node "AQUI/../comun-web/herramientas/limpio.mjs" .
 
 ## PASO 9 · Publica y captura otra vez
 
-9. Publica y captura otra vez en la web publicada, no en el navegador integrado.
+9. Antes de publicar, enséñame las capturas de antes y de después y pide mi sí. Con mi sí,
+   publica y captura otra vez en la web publicada, no en el navegador integrado.
    Subir devel no cambia mi web publicada: llega cuando pasa a main. Con
    git remote -v mira si la carpeta tiene a dónde subir: si sale una dirección,
-   git push -u origin HEAD; si no sale nada, dime dónde publico mi web y hazlo tú si
-   puedes. Si hace falta una cuenta o una clave, para y pídemela. Después abre en la
+   git push -u origin HEAD; si no sale nada, dime dónde publico mi web y hazlo tú.
+   Si falta iniciar sesión, lánzalo tú y yo la confirmo en el navegador; si falta una cuenta,
+   ábreme el alta; una clave nunca va por el chat. Si mi web es de un negocio y el alojamiento
+   cobra, dímelo antes. Después abre en la
    web publicada la dirección de un archivo de material/: tiene que dar 404
    (node "AQUI/../comun-web/herramientas/limpio.mjs" . --web https://MI-WEB --ruta material/foto-rec.png).
    Las capturas de la web publicada salen con el mismo guion del paso 6, poniendo su dirección

@@ -59,6 +59,7 @@ if (orden === "bancos") {
   const hasta = s.access?.valid_until?.slice(0, 10), cuantas = s.accounts?.length;
   console.log(`Permiso guardado: ${s.aspsp?.name}, ${cuantas} cuentas, vale hasta ${hasta}.`);
 } else if (orden === "leer") {
+  if(!existsSync("sesiones.json")) throw Error("No hay ningún permiso guardado: repite el paso 4");
   const cache = lee("movimientos.json", {}), DIA = 864e5;
   for (const s of lee("sesiones.json", [])) for (const c of s.cuentas) {
     const id = `${s.banco} …${c.fin || c.uid.slice(0, 4)}`;

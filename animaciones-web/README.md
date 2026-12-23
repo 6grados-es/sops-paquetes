@@ -5,7 +5,7 @@
 **Pega esta frase en Claude Code:**
 
 ```
-Instálame la skill animaciones-web: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/animaciones-web.zip en una carpeta temporal, descomprímelo, ejecuta «node comun-web/instalar.mjs animaciones-web» dentro y, si me falta Node 22, dime cómo instalarlo. Cuando esté, dime qué tengo que escribir para usarla.
+Instálame la skill animaciones-web: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/animaciones-web.zip en una carpeta temporal, descomprímelo, ejecuta «node comun-web/instalar.mjs animaciones-web» dentro y, si me falta Node 22, instálalo tú. Cuando esté, dime qué tengo que escribir para usarla.
 ```
 
 Después abre un chat nuevo en la carpeta de tu web y escribe: «Usa la skill animaciones-web».

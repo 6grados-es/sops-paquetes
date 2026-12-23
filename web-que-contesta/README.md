@@ -5,7 +5,7 @@
 **Pega esta frase en Claude Code:**
 
 ```
-Instálame la skill web-que-contesta: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/web-que-contesta.zip en una carpeta temporal, descomprímelo, ejecuta «node comun-web/instalar.mjs web-que-contesta» dentro y, si me falta Node 22, dime cómo instalarlo. Cuando esté, dime qué tengo que escribir para usarla.
+Instálame la skill web-que-contesta: descarga https://github.com/6grados-es/sops-paquetes/raw/main/zip/web-que-contesta.zip en una carpeta temporal, descomprímelo, ejecuta «node comun-web/instalar.mjs web-que-contesta» dentro y, si me falta Node 22, instálalo tú. Cuando esté, dime qué tengo que escribir para usarla.
 ```
 
 Después abre un chat nuevo en la carpeta de tu web y escribe: «Usa la skill web-que-contesta».
