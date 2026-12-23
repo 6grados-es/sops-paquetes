@@ -4,6 +4,7 @@
   'use strict';
   const app = document.getElementById('app'), U = window.USO, LLAVE = 'uso-llave';
   const E = { rango: 7, quien: 'todo', camino: null, datos: null, antes: null, guarda: {}, llave: '', S: null, demo: new URLSearchParams(location.search).has('ejemplo') };
+  let sobre = null;
   const lee = () => { try { return localStorage.getItem(LLAVE) || ''; } catch (_) { return ''; } };
   const pon = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} };
 
@@ -19,6 +20,7 @@
     salir: '<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>', movil: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
     ordenador: '<rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/>', fuera: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
     cuenta: '<path d="M5 20V11M12 20V4M19 20v-6"/>', clic: '<path d="m10 10 9.5 4-4 1.6-1.6 4z"/><path d="M8 3v2.5M3 8h2.5M4.4 4.4l1.8 1.8M11.6 4.4 9.8 6.2M4.4 11.6l1.8-1.8"/>',
+    cerrar: '<path d="M6 6l12 12M18 6 6 18"/>', tiempo: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>',
     llave: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
   };
   const ico = (n) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[n] + '</svg>';
@@ -31,7 +33,7 @@
       '<button class="principal">Entrar al panel</button><a href="?ejemplo">Ver un ejemplo con cifras inventadas</a></form>';
     app.querySelector('form').onsubmit = (ev) => { ev.preventDefault(); E.llave = document.getElementById('ll').value.trim(); trae(); };
   }
-  function salir() { pon(LLAVE, null); E.llave = ''; E.datos = null; E.guarda = {}; entrada(); }
+  function salir() { if (sobre) sobre.cierra(); pon(LLAVE, null); E.llave = ''; E.datos = null; E.guarda = {}; entrada(); }
   function error(texto) {
     app.innerHTML = '<div class="entrada"><h1>No se pudo cargar</h1><p>' + esc(texto) + '</p><button type="button" class="principal">Volver a intentarlo</button></div>';
     app.querySelector('button').onclick = arranca;
@@ -47,6 +49,12 @@
     document.title = 'Uso de la web · ' + E.S.web;
     E.camino = E.S.partes.pagina;
     E.llave = lee();
+    // el mapa de calor (mapa.js): las mismas fechas, el mismo aparato y los mismos datos
+    if (!sobre) sobre = window.USO_SOBRE({
+      S: E.S, U, esc, num, pct, seg, ico, app,
+      estado: () => ({ datos: E.datos, quien: E.quien, rango: E.rango, fechas: fechas(), hoy: haceDias(0), demo: E.demo }),
+      rango: (r) => { E.rango = r; pinta(); trae(); }, quien: (q) => { E.quien = q; pinta(); },
+    });
     if (!E.demo && !E.llave) return entrada();
     trae();
   }
@@ -66,16 +74,17 @@
   }
   async function trae() {
     const [d, h] = fechas(), a = U.antesDe(d, h);
-    app.classList.add('trae');
+    app.classList.add('trae'); sobre.espera();
     try {
       const [datos, antes] = await Promise.all([pide(d, h), pide(a[0], a[1])]);
       if (fechas().join() !== d + ',' + h) return;
       if (!E.demo) { pon(LLAVE, E.llave); pon('uso-no', '1'); }   // este navegador es de casa: sus visitas no cuentan
       if (E.rango === 7 && !E.vuelto && !datos.filas.length && datos.primero === haceDias(0)) { E.vuelto = true; E.rango = 1; return trae(); }   // el primer día aún no hay ninguno entero
-      E.datos = datos; E.antes = antes; pinta();
+      E.datos = datos; E.antes = antes; E.bueno = E.rango; pinta(); sobre.datos();
     } catch (e) {
       app.classList.remove('trae');
-      if (e.estado === 401) { pon(LLAVE, null); return entrada('Esa llave no es. Cópiala entera y vuelve a probar.'); }
+      if (e.estado === 401) { sobre.cierra(); pon(LLAVE, null); return entrada('Esa llave no es. Cópiala entera y vuelve a probar.'); }
+      if (sobre.abierto()) { E.rango = E.bueno; pinta(); return sobre.falla(); }   // con el mapa abierto se queda en las fechas que sí tiene
       error(e.message === 'sin-llave' ? 'Falta subir la llave (LLAVE_INFORME) a Vercel y volver a publicar.' : e.message === 'sin-almacen' ? 'Falta el almacén de las cifras en Vercel.' : 'El almacén no contesta. Prueba dentro de un rato.');
     }
   }
@@ -193,13 +202,14 @@
     app.innerHTML = '<header class="cab"><div><h1>Uso de la web</h1><span>' + esc(E.S.web) + '</span></div>' + (E.demo ? '' : '<button type="button" class="salir" data-salir>' + ico('salir') + 'Salir del panel</button>') + '</header>' + aviso +
       '<div class="filtros"><div class="grupo" role="group" aria-label="Fechas">' + [[1, 'Ver hoy'], [7, 'Ver 7 días'], [28, 'Ver 28 días']].map(([n, t]) => boton('rango', n, t, E.rango === n)).join('') + boton('rango', 'x', 'Elegir fechas', propio) +
       (propio ? '<span class="fechas"><input type="date" id="d" aria-label="Desde" value="' + d + '" max="' + haceDias(0) + '"><input type="date" id="h" aria-label="Hasta" value="' + h + '" max="' + haceDias(0) + '"></span>' : '') + '</div>' +
-      '<div class="grupo" role="group" aria-label="Aparato">' + boton('quien', 'todo', 'Ver todo', E.quien === 'todo') + boton('quien', 'movil', 'Ver móvil', E.quien === 'movil', 'movil') + boton('quien', 'ordenador', 'Ver ordenador', E.quien === 'ordenador', 'ordenador') + '</div></div>' +
+      '<div class="grupo" role="group" aria-label="Aparato">' + boton('quien', 'todo', 'Ver todo', E.quien === 'todo') + boton('quien', 'movil', 'Ver móvil', E.quien === 'movil', 'movil') + boton('quien', 'ordenador', 'Ver ordenador', E.quien === 'ordenador', 'ordenador') + '</div><button type="button" class="pastilla ver-web" data-sobre>' + ico('clic') + 'Ver sobre la web</button></div>' +
       (A.visitas || A.caminos.length ? comoVa(A) + camino(A) + partes(A) + botones(A) + caminos(A) + horas(A) + origenes(A) + aparatos(A) + otras(A) + muertos(A) + deFiar(A) : '<section><p class="vacio">Ninguna visita en estas fechas.</p></section>');
     const al = (sel, f) => app.querySelectorAll(sel).forEach((b) => { b.onclick = () => f(b); });
     al('[data-rango]', (b) => { E.rango = b.dataset.rango === 'x' ? fechas() : Number(b.dataset.rango); pinta(); trae(); });
     al('[data-quien]', (b) => { E.quien = b.dataset.quien; pinta(); });
     al('[data-camino]', (b) => { E.camino = b.dataset.camino; pinta(); });
     al('[data-salir]', salir);
+    al('[data-sobre]', () => sobre.abre());
     for (const id of ['d', 'h']) { const i = document.getElementById(id); if (i) i.onchange = () => { const a = document.getElementById('d').value, b = document.getElementById('h').value; if (a && b) { E.rango = a <= b ? [a, b] : [b, a]; trae(); } }; }
   }
   let anchoAntes = innerWidth > 760;

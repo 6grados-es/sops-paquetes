@@ -17,10 +17,6 @@ requestAnimationFrame(function () { setTimeout(function () {
   if (q.has('no-contar')) pon('localStorage', NO, '1');
   if (q.has('contar')) pon('localStorage', NO, null);
 
-  var robot = navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent);
-  if (robot && lee('localStorage', 'uso-prueba') !== '1') return;   // las pruebas propias, y solo si el servidor es de prueba
-  if (lee('localStorage', NO) === '1' || !w.IntersectionObserver || !w.fetch) return;
-
   // ——— nombres: los que tenga el código ———
   var ruta = function (p) { return p.toLowerCase().replace(/^\/|\.html?$|\/$/g, '').replace(/(^|\/)index$/, '').replace(/\/$/, '') || 'inicio'; };
   var pagina = ruta(location.pathname), MAIN = d.querySelector('main') || d.body, movil = !w.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -51,6 +47,15 @@ requestAnimationFrame(function () { setTimeout(function () {
     if (u.origin !== location.origin) return '>' + (h || 'fuera');
     return u.hash && ruta(u.pathname) === pagina ? '#' + u.hash.slice(1) : '>' + ruta(u.pathname);
   }
+
+  // dentro de un marco no es una visita: no mide nunca. Si el marco es el mapa de calor del panel, solo le dice cómo se llama cada cosa
+  if (w.parent !== w) {
+    try { if (w.parent.USO_MAPA) w.parent.USO_MAPA(w, { pagina: pagina, bloques: bloques, llamados: llamados, bloqueDe: bloqueDe, aDonde: aDonde, nombre: nombre }); } catch (_) {}
+    return;
+  }
+  var robot = navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent);
+  if (robot && lee('localStorage', 'uso-prueba') !== '1') return;   // las pruebas propias, y solo si el servidor es de prueba
+  if (lee('localStorage', NO) === '1' || !w.IntersectionObserver || !w.fetch) return;
 
   // ——— lo que falta por mandar: filas [página, qué, clave, veces, visitas, décimas] ———
   var E = null, F = {}, activa = false, dentro = false, partes = {}, aqui = null, desde = null, ultimo = performance.now(), mandado = 0;

@@ -1,0 +1,45 @@
+/* El mapa de calor (mapa.js): la barra va fuera de la web y la web, en un marco. Lo de dentro lleva su estilo en mapa.js. */
+.con-sobre{overflow:hidden}
+.sobre{position:fixed;inset:0;z-index:50;background:#fff;display:grid;grid-template-rows:auto minmax(0,1fr);font-size:16px}
+.s-barra{border-bottom:1px solid var(--linea);padding-bottom:8px;min-width:0}
+.s-barra .franja{margin:0;padding:5px 20px;border:0;border-radius:0;background:var(--tinta);color:#fff;font-size:15px}
+.s-fila{display:flex;align-items:center;gap:8px 24px;padding:8px 20px 0;min-width:0}
+.s-fila.dos{flex-wrap:wrap}
+.sobre .grupo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sobre .pastilla{min-height:38px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sobre .pastilla svg.i{width:17px;height:17px}
+.s-que{flex:1;min-width:0;line-height:1.2}
+.s-que b{display:block;font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-que span{font-size:15px;color:var(--suave)}
+.s-fechas{margin-left:auto}
+.sobre .fechas{display:flex;gap:6px}
+.sobre .fechas input{border:1px solid var(--tinta);border-radius:10px;padding:6px 8px;font-size:15px;background:#fff;min-width:0}
+.s-pie{font-size:14px;color:var(--suave);flex-wrap:wrap}
+.s-escala{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.s-escala i{width:74px;height:9px;border-radius:5px;background:linear-gradient(90deg,#ffcd28,#ff7800,#cd0a14)}
+.s-escena{position:relative;background:#e9e7ea;overflow:hidden;min-height:0}
+.s-marco{margin:0 auto;overflow:hidden;background:#fff}
+.s-marco.movil{margin-top:12px;border-radius:18px;outline:1px solid #b9b7bb}
+.s-marco iframe{border:0;display:block;transform-origin:0 0}
+.s-aviso{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:10px;padding:10px 16px;font-size:16px;max-width:calc(100% - 28px);width:max-content}
+.s-ficha{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#fff;border:1px solid var(--tinta);border-radius:14px;padding:12px 16px 14px}
+.s-ficha header{display:flex;align-items:center;gap:12px}
+.s-ficha header b{flex:1;font-size:18px;font-weight:600;line-height:1.2}
+.s-ficha .cerrar{border:1px solid var(--linea);background:#fff;border-radius:999px;width:38px;height:38px;display:grid;place-items:center;flex:none}
+.s-ficha div{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:4px}
+.s-ficha div b{font-size:22px;font-weight:600}
+.s-ficha p{margin:4px 0 0;width:100%;color:var(--suave);font-size:15px}
+.pastilla.ver-web{margin-left:auto;background:var(--acento);border-color:var(--acento);color:#fff;font-weight:600}
+@media (max-width:760px){
+  .s-barra{padding-bottom:6px}
+  .s-barra .franja{padding:3px 12px;font-size:13px}
+  .s-fila{padding:6px 12px 0;gap:6px 10px}
+  .s-ap .pastilla span,.s-cerrar{font-size:15px}
+  .s-ap .pastilla span{display:none}
+  .sobre .pastilla{padding:0 11px;font-size:15px;min-height:36px}
+  .s-que b{font-size:17px}.s-que span{font-size:13.5px;display:block}
+  .s-fechas{margin-left:0}
+  .s-pie{font-size:13px;padding-top:4px}.s-escala{display:none}
+  .s-fila.dos .pastilla svg.i{display:none}
+  .pastilla.ver-web{margin-left:0}
+}

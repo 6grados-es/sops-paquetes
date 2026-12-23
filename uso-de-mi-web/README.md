@@ -1,6 +1,6 @@
 # Uso de mi web
 
-Un panel en tu propia web que te dice qué partes miran, qué pulsan, a qué hora entran, qué camino hacen y dónde se van antes de reservar, comprar o escribirte. Sin saber quién es nadie: solo totales por día.
+Un panel en tu propia web que te dice qué partes miran, qué pulsan, a qué hora entran, qué camino hacen y dónde se van antes de reservar, comprar o escribirte. Y un mapa de calor: tu web de verdad con los clics encima de cada botón. Sin saber quién es nadie: solo totales por día.
 
 ## Para instalarlo, pega esto en Claude
 
@@ -16,7 +16,7 @@ No sirve para WordPress, Wix, Shopify ni Next.js.
 
 ## Cómo se comprueba que funciona
 
-Abres tu web desde el móvil, pulsas el botón de WhatsApp y el panel (tu-web/uso) enseña 1 visita y 1 contacto de hoy.
+Abres tu web desde el móvil, pulsas el botón de WhatsApp y el panel (tu-web/uso) enseña 1 visita y 1 contacto de hoy. En «Ver sobre la web», ese botón lleva un 1.
 
 ## Cómo está hecho
 
@@ -24,6 +24,7 @@ Abres tu web desde el móvil, pulsas el botón de WhatsApp y el panel (tu-web/us
 - **Análisis** (`uso/analisis.js`): se copia igual.
 - **Mapa de la web** (`api/_uso-mapa.mjs`): lo único que se cambia.
 - **Lo que pinta** (`uso/index.html`, `panel.js`, `panel.css`, `demo.js`): se copia igual.
+- **El mapa de calor** (`uso/mapa.js`, `mapa.css`): abre tu web dentro del panel y pone las cifras encima. Se copia igual y ahí dentro no se mide ni se envía nada.
 
 No es asesoría legal.
 

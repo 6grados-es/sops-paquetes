@@ -1,6 +1,6 @@
 ---
 name: uso-de-mi-web
-description: Pone en la web del usuario un medidor de uso y un panel privado en su-web/uso que enseña qué partes de la portada miran, qué botones pulsan, a qué hora entran, qué camino hacen y en qué paso se van antes de reservar, comprar o escribir; y cada mes ayuda a cambiar una sola cosa y comprobar si ha funcionado. Úsala siempre que digan «pon el medidor de uso», «quiero ver qué hacen en mi web», «por qué entran y no me escriben», «dónde se va la gente», «qué parte de mi web no ve nadie», «mejorar mi web», «abre el panel de mi web» o «cómo ha ido el cambio que hicimos», aunque no digan la palabra analítica. Para solo contar visitas y de dónde llegan basta medir-mi-web.
+description: Pone en la web del usuario un medidor de uso y un panel privado en su-web/uso que enseña qué partes de la portada miran, qué botones pulsan (también encima de la propia web, como mapa de calor), a qué hora entran, qué camino hacen y en qué paso se van antes de reservar, comprar o escribir; y cada mes ayuda a cambiar una sola cosa y comprobar si ha funcionado. Úsala siempre que digan «pon el medidor de uso», «quiero ver qué hacen en mi web», «por qué entran y no me escriben», «dónde se va la gente», «qué parte de mi web no ve nadie», «mejorar mi web», «abre el panel de mi web», «quiero un mapa de calor de mi web», «cuántos pulsan este botón» o «cómo ha ido el cambio que hicimos», aunque no digan la palabra analítica. Para solo contar visitas y de dónde llegan basta medir-mi-web.
 ---
 
 # Uso de mi web
@@ -11,7 +11,7 @@ No mira por dónde mueven el ratón: eso necesita permiso de cada visitante y es
 
 ## La rutina de cada mes (para esto sirve)
 1. Abre `su web/uso`, «Ver 28 días», o lanza `node <esta skill>/scripts/informe.mjs "<carpeta>" https://<su web>` (`--hoy` para las de hoy).
-2. Mira **el paso donde más gente se va** y la parte que casi nadie ve.
+2. Mira **el paso donde más gente se va** y la parte que casi nadie ve. Para verlo en su sitio, «Ver sobre la web» (abajo, «El mapa de calor»).
 3. Cambiad **UNA sola cosa** (mira «Qué probar»). Dos a la vez y no sabréis cuál fue.
 4. Apunta en `cambios-de-la-web.md`, en la carpeta de la web: la fecha, qué se cambió y las cifras de antes.
 5. **Cuatro semanas después**, compara con «Elegir fechas»: los 28 días desde el cambio. El panel los pone frente a los 28 de antes.
@@ -22,6 +22,16 @@ Qué probar, según dónde se vayan:
 - Casi nadie llega a una parte importante: súbela.
 - Muchos tocan algo que no hace nada: haz que lo haga o que no parezca un botón.
 - Abren la página de reservar y no terminan: pide menos datos.
+
+## El mapa de calor: la web con las cifras encima
+En el panel, botón **«Ver sobre la web»**. Se abre su web de verdad y se recorre como siempre; al pasar de página salen las cifras de esa página.
+- **«Ver qué pulsan»:** cada botón lleva sus clics y qué parte de las visitas que vieron la página lo pulsó («54 · 15 %»). Más rojo, más clics. Al tocar la cifra sale su detalle.
+- **«Ver dónde se paran»:** cada parte lleva los segundos que se quedan y cuántos llegan.
+- «Ver móvil» y «Ver ordenador» van por separado: son dos páginas distintas.
+- Con menos de 30 visitas de esa página salen los clics y ningún porcentaje.
+- Si el mismo enlace sale varias veces en la misma parte, comparten la cifra y pone «entre 4».
+
+Solo lo ve quien ha entrado con la llave. Con él abierto no se cuenta nada y no se envía nada: ni formularios ni pagos. Si sale en blanco, la web prohíbe que la abran dentro de otra página: en `vercel.json`, `X-Frame-Options: SAMEORIGIN` (y, con `Content-Security-Policy`, `frame-ancestors 'self'`). `probar.mjs` lo avisa si está en `vercel.json`.
 
 ## Ponerlo por primera vez
 1. **Mira la carpeta.** Tiene que ser la de su web, de páginas `.html`, publicada en Vercel. WordPress, Wix, Shopify, Next.js u otra que se genere al publicar: esto no vale; dilo y no toques nada.
@@ -37,7 +47,7 @@ Qué probar, según dónde se vayan:
 9. **El texto de privacidad.** Añade a su página de privacidad el de `referencias/privacidad.md` (créala si no existe y enlázala al pie). Enséñaselo antes y léele el aviso legal de abajo.
 10. **Publica solo con su sí:** `npx vercel@latest --prod`. Después, `https://<su web>/.medir-llave`, `/.env.local` y `/CLAUDE.md` tienen que dar 404.
 11. **Comprueba de verdad:** que abra la web desde un móvil que no haya entrado en el panel, pulse el botón de WhatsApp y cierre. `informe.mjs ... --hoy` tiene que decir 1 visita y 1 contacto.
-12. **Que entre en el panel:** `su web/uso`. Cópiala tú sin enseñarla con `node <esta skill>/scripts/llave.mjs copiar "<carpeta>"`, ábrele el panel y que él solo la pegue. No la escribas en el chat, en la página ni en la dirección. Para verlo antes de tener visitas: `su web/uso?ejemplo`.
+12. **Que entre en el panel:** `su web/uso`. Cópiala tú sin enseñarla con `node <esta skill>/scripts/llave.mjs copiar "<carpeta>"`, ábrele el panel y que él solo la pegue. No la escribas en el chat, en la página ni en la dirección. Enséñale el botón «Ver sobre la web». Para verlo antes de tener visitas: `su web/uso?ejemplo`.
 13. Dile que abra `su web/?no-contar` en sus otros aparatos para no contarse.
 
 ## Después de cambiar la web
@@ -55,5 +65,5 @@ El almacén (Upstash, plan gratis) da 500.000 órdenes al mes (https://upstash.c
 - No cuenta personas, cuenta visitas. No hay recorrido de nadie: solo parejas de páginas sumadas.
 - «Pulsó para escribir» no es «escribió».
 - Alguien con malas intenciones puede inflar las cifras.
-- No enseña capturas ni mapas de calor.
+- El mapa de calor enseña qué se pulsa y dónde se paran, no por dónde va el ratón ni el punto exacto. Va sobre la web de hoy: si has quitado un botón, sus clics de antes no salen encima.
 - En webs que cambian de pantalla sin cargar otra página solo cuenta la primera.

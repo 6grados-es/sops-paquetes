@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { paginasHtml, propone, portada, textoMapa, textoNombres } from "./comun.mjs";
+import { cierraMarco, paginasHtml, propone, portada, textoMapa, textoNombres } from "./comun.mjs";
 
 const aqui = dirname(fileURLToPath(import.meta.url)), web = process.argv[2] && resolve(process.argv[2]);
 const para = (m) => { console.error(m); process.exit(1); };
@@ -36,7 +36,7 @@ function escribe(f, texto, que) {
   mkdirSync(dirname(join(web, f)), { recursive: true });
   writeFileSync(join(web, f), texto);
 }
-for (const f of ["uso-medir.js", "api/uso.mjs", "uso/index.html", "uso/panel.js", "uso/panel.css", "uso/analisis.js", "uso/demo.js"])
+for (const f of ["uso-medir.js", "api/uso.mjs", "uso/index.html", "uso/panel.js", "uso/panel.css", "uso/analisis.js", "uso/demo.js", "uso/mapa.js", "uso/mapa.css"])
   escribe(f, readFileSync(join(aqui, "web", f), "utf8"));
 
 const sinCerrar = [];
@@ -72,6 +72,7 @@ const mapa = (await import("file://" + join(web, "api/_uso-mapa.mjs") + "?" + Da
 console.log(`\n${mapaNuevo ? "Mapa propuesto (repásalo)" : "Mapa (no lo toco)"} en api/_uso-mapa.mjs`);
 console.log("Partes de la portada: " + mapa.partes.bloques.map((b) => b[1]).join(" · "));
 console.log("Botones: " + (mapa.botones.map((b) => b[0]).join(" · ") || "ninguno: añádelos en el mapa"));
+if (cierraMarco(vercel)) console.log("OJO: vercel.json no deja abrir la web dentro de un marco y el mapa de calor saldría en blanco. En sus cabeceras pon X-Frame-Options: SAMEORIGIN (y, si hay Content-Security-Policy, frame-ancestors 'self'): solo la abre tu propia web.");
 if (bloques.length < 3) console.log("OJO: la portada tiene menos de 3 partes. Mete cada sección en su propia <section id=\"…\"> dentro de <main>.");
 const sobran = mapa.partes.bloques.filter((b) => !bloques.some((x) => x[0] === b[0])), faltanP = bloques.filter((b) => !mapa.partes.bloques.some((x) => x[0] === b[0]));
 const enMapa = mapa.partes.bloques.map((b) => b[0]).filter((b) => bloques.some((x) => x[0] === b)), enWeb = bloques.map((b) => b[0]).filter((b) => enMapa.includes(b));

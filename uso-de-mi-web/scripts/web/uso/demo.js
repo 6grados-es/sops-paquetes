@@ -54,5 +54,37 @@
     }
     return { primero: '2026-01-01', filas: Object.values(F), puntos: [] };
   };
+
+  // ——— para ver el ejemplo encima de la web (mapa.js), donde hay más botones que en la simulación ———
+  // Lo que ya tiene cifra no se toca. Lo demás se inventa a partir de su nombre: el mismo botón sale siempre con la misma cifra
+  const suerte = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
+  // una sola de las páginas que se ven juntas: su trocito de las visitas de todas
+  r.USO_DEMO.parte = function (R, id) {
+    const f = .06 + suerte(id) * .2, P = { vista: { n: Math.round(R.vista.n * f), v: Math.round(R.vista.v * f), s: R.vista.s * f }, clics: {}, bloques: {}, total: 0 };
+    for (const k in R.clics) { const n = Math.round(R.clics[k].n * f), v = Math.min(n, Math.round(R.clics[k].v * f)); if (n) { P.clics[k] = { n, v, s: 0 }; P.total += n; } }
+    return P;
+  };
+  r.USO_DEMO.completa = function (R, claves, bloques, M) {
+    const mete = (k, n, v) => { R.clics[k] = { n, v: Math.min(n, v, R.vista.v), s: 0 }; R.total += n; }, V = R.vista.v;
+    // a qué lleva una clave; las páginas de una misma carpeta («carpeta/*» en el mapa de la web) son lo mismo
+    const destino = (k) => { const a = k.split('|')[1], g = a[0] === '>' && M.paginas.find((x) => x[0].slice(-1) === '*' && a.slice(1).indexOf(x[0].slice(0, -1)) === 0); return g ? '>' + g[0] : a; };
+    if (!R.demo) {   // la primera vez: lo que en la simulación estaba en un trozo que la página no tiene se reparte entre los suyos
+      const donde = new Set(claves.map((k) => k.split('|')[0])), sueltas = R.demo = Object.keys(R.clics).filter((k) => k.split('|')[1][0] !== '!' && !donde.has(k.split('|')[0]));
+      R.fijos = new Set(Object.keys(R.clics).filter((k) => sueltas.indexOf(k) < 0).map(destino));
+    }
+    for (const k of R.demo) if (R.clics[k] && claves.length) {
+      const L = [...new Set(claves)].filter((x) => !R.clics[x] && destino(x) === destino(k)); if (!L.length) continue;
+      const { n, v } = R.clics[k], w = L.map((x) => Math.pow(suerte(x), 4) + .01), W = w.reduce((a, x) => a + x, 0); delete R.clics[k]; R.total -= n;
+      let da = 0, van = 0; L.forEach((x, i) => { da += w[i] / W * n; const toca = Math.round(da) - van; van += toca; mete(x, toca, Math.ceil(toca * v / n)); });
+    }
+    if (!R.trozos) {
+      R.trozos = true;
+      if (!bloques.some((b) => R.bloques[b]) && R.vista.n) {
+        let n = R.vista.n; const T = bloques.map((b, i) => { if (i) n = Math.round(n * (.78 + suerte('b' + b) * .2)); return { b, n, w: n * (.25 + suerte('t' + b)) }; }), W = T.reduce((a, t) => a + t.w, 0);
+        for (const t of T) R.bloques[t.b] = { n: t.n, v: Math.round(t.n * (.35 + suerte('p' + t.b) * .5)), s: R.vista.s * t.w / W };
+      }
+    }
+    for (const k of claves) if (!R.clics[k]) { const h = suerte(k), n = R.fijos.has(destino(k)) || h < .1 ? 0 : Math.round(V * (.003 + .055 * h * h * h) * 1.1); mete(k, n, Math.round(n / 1.1)); }
+  };
   if (typeof module === 'object' && module.exports) module.exports = r.USO_DEMO;
 })(typeof window === 'undefined' ? {} : window);

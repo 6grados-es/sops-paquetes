@@ -5,7 +5,8 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { almacenFalso } from "./almacen-falso.mjs";
-import { paginasHtml, portada, textoNombres } from "./comun.mjs";
+import { runInNewContext } from "node:vm";
+import { cierraMarco, paginasHtml, portada, textoNombres } from "./comun.mjs";
 
 const web = resolve(process.argv[2] || "."), abierta = process.argv.includes("--abierta");
 if (!existsSync(join(web, "api/uso.mjs"))) { console.error("Antes lanza poner.mjs en esa carpeta."); process.exit(1); }
@@ -52,6 +53,20 @@ if (abierta) {
   mira(/requestAnimationFrame\(function \(\) \{ setTimeout/.test(lee("uso-medir.js")), "la medición empieza cuando la página ya está pintada");
   const panel = await (await fetch(base + "/uso")).text();
   mira(panel.includes("/uso/panel.js") && /name="robots" content="noindex/.test(panel) && !/<script[^>]+(uso-medir|medir|aviso)\.js/.test(panel), "el panel está en /uso, escondido a los buscadores y sin medirse");
+  // el mapa de calor abre la web en un marco: ahí la medición solo dice los nombres, ni escucha ni manda nada
+  const enMarco = (mapa) => {
+    const hace = [], el = { children: [], classList: [], tagName: "BODY", querySelector: () => null, addEventListener: (e) => hace.push(e) }, d = { ...el, body: el, documentElement: el, referrer: "" };
+    const w = { document: d, location: new URL("https://web.example/"), navigator: { userAgent: "x", sendBeacon: () => hace.push("manda") }, performance, URL, URLSearchParams, localStorage: { getItem: () => "1" }, sessionStorage: { getItem: () => null }, matchMedia: () => ({ matches: true }), fetch: () => { hace.push("pide"); return new Promise(() => {}); }, IntersectionObserver: function () { hace.push("mira"); }, addEventListener: (e) => hace.push(e), requestAnimationFrame: (g) => g(), setTimeout: (g) => g(), setInterval: () => hace.push("reloj") };
+    let dado = null; w.window = w; w.parent = mapa ? { USO_MAPA: (_, n) => { dado = n; } } : {};
+    runInNewContext(lee("uso-medir.js"), w);
+    return { hace, dado };
+  };
+  const con = enMarco(true), sinMapa = enMarco(false);
+  mira(con.dado?.pagina === "inicio" && ["bloqueDe", "aDonde", "nombre"].every((k) => typeof con.dado[k] === "function") && !con.hace.length && !sinMapa.dado && !sinMapa.hace.length, "con el mapa de calor abierto no se cuenta ni se manda nada", [...con.hace, ...sinMapa.hace].join(", "));
+  mira(panel.indexOf("/uso/mapa.js") > 0 && panel.indexOf("/uso/mapa.js") < panel.indexOf("/uso/panel.js") && (await fetch(base + "/uso/mapa.css")).ok && !html.some((f) => /uso\/mapa/.test(lee(f))), "el mapa de calor está en el panel y en ninguna página de la web");
+  let vercel = {}; try { vercel = JSON.parse(lee("vercel.json") || "{}"); } catch { /* roto: lo dirá Vercel */ }
+  mira(!cierraMarco(vercel), "la web se deja abrir dentro de su propio panel", "en vercel.json pon X-Frame-Options: SAMEORIGIN");
+
   mira(lee("api/_uso-nombres.mjs") === textoNombres(web), "la lista de nombres está al día", "vuelve a lanzar poner.mjs");
 
   const mapa = await (await fetch(base + "/api/uso?mapa")).json(), partes = portada(web).bloques.map((b) => b[0]);
@@ -84,6 +99,8 @@ if (abierta) {
   new Function("module", lee("uso/analisis.js"))(U);
   const A = U.exports.analiza({ datos, sitio: mapa, desde: hoy, hasta: hoy });
   mira(A.visitas === 1 && A.final === 1, "el panel calcularía 1 visita y 1 contacto");
+  const R = U.exports.unaPagina(datos, true, "inicio"), otro = U.exports.unaPagina(datos, false, "inicio");
+  mira(R.vista.v === 1 && R.clics[trozo + "|>wa.me"]?.n === 1 && R.bloques[trozo]?.s === 4.5 && !otro.vista.n, "el mapa de calor enseñaría ese clic y esos segundos, solo en móvil");
   mira(coste <= 3, `un envío cuesta ${coste} órdenes del almacén (cada visita hace varios)`);
   mira((await fetch(base + "/.medir-llave")).status === 404 && /^\.medir-llave$/m.test(lee(".vercelignore")), "la llave no se publica ni se puede descargar");
   if (conMedir) {

@@ -33,6 +33,10 @@ export function nombres(web) {
 export const textoNombres = (web) => "// Lo escribe poner.mjs: los nombres que hay en el código de la web. Lo que no esté aquí se cuenta como «otra» u «otro».\n" +
   "export default " + JSON.stringify(nombres(web)).replace(/,/g, ",\n") + ";\n";
 
+// ¿la web prohíbe que la abran dentro de un marco, también a ella misma? Entonces el mapa de calor no se vería
+export const cierraMarco = (vercel) => (Array.isArray(vercel.headers) ? vercel.headers : []).flatMap((h) => h.headers || []).some(({ key, value }) =>
+  (/^x-frame-options$/i.test(key) && !/sameorigin/i.test(value)) || (/^content-security-policy$/i.test(key) && /frame-ancestors(?![^;]*('self'|\*))/i.test(value)));
+
 // ——— un árbol de la página, lo justo para saber sus trozos ———
 const SOLAS = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
 const CIERRA_P = new Set("address article aside blockquote div dl fieldset figure footer form h1 h2 h3 h4 h5 h6 header hr main nav ol p section table ul".split(" "));
@@ -121,7 +125,7 @@ export function propone(web) {
     grupos: { mira: [...otras.map((r) => "vista:" + r), "destino:*", "hecho:*"], final: ["destino:>wa.me", "destino:>tel:", "destino:>mail:", "hecho:formulario"] },
     final: "final", hechos: ["formulario"], sinVisita: lista.filter((r) => GRACIAS.test(r)),
     origenes: { directo: "Directo o sin decirlo", google: "Google", "otros-buscadores": "Otros buscadores", ia: "Una IA", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", whatsapp: "WhatsApp", youtube: "YouTube", correo: "Un correo", cartel: "Un cartel o QR", "otra-web": "Otra web" },
-    tiempos: otras.slice(0, 8),
+    tiempos: otras.slice(0, 8), sobre: { abre: "/" },
   };
 }
 
@@ -134,6 +138,7 @@ const EXPLICA = {
   pasos: "el camino: cada paso tiene que caber dentro del anterior", grupos: "visitas que han hecho AL MENOS UNA de la lista. Se decide al medir: cambiarlo no rehace lo ya contado",
   final: "el grupo que importa: de él se cuenta además de dónde venía la gente", hechos: "lo que la web puede avisar con (window.uso = window.uso || []).push('algo')",
   sinVisita: "páginas a las que llegar no es una visita nueva (volver de un pago)", origenes: "nombres de los sitios de los que llegan", tiempos: "páginas de las que se enseña cuánto se quedan",
+  sobre: "el mapa de calor: la página por la que se abre. Si en una parte hay enlaces que abren algo sin cambiar de página y otros que sí, «paran» dice cuáles son los primeros (un selector de CSS)",
 };
 export const textoMapa = (mapa) => "// EL MAPA DE ESTA WEB: qué significa cada nombre del dato crudo. Es lo único que se cambia a mano; poner.mjs no lo pisa.\n" +
   "// Cambiar un nombre no toca lo guardado: las cifras de antes se vuelven a leer con el mapa nuevo.\nexport default {\n" +

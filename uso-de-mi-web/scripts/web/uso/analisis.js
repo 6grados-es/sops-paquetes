@@ -23,6 +23,16 @@
   // el mismo número de días, justo antes
   const antesDe = (desde, hasta) => { const n = cuantosDias(desde, hasta); return [masDias(desde, -n), masDias(desde, -1)]; };
 
+  // una página (o «carpeta/*», todas las suyas) en un aparato, para verla encima de la web: qué se pulsa y cuánto se paran
+  function unaPagina(datos, movil, patron) {
+    const p = (x) => casa(patron, x), R = { vista: suma(datos, movil, 'vista', null, p), clics: {}, bloques: {}, total: 0 };
+    for (const f of datos.filas) if ((f.q === 'clic' || f.q === 'bloque') && f.m === movil && p(f.p)) {
+      const L = f.q === 'clic' ? R.clics : R.bloques, t = L[f.k] || (L[f.k] = { n: 0, v: 0, s: 0 });
+      t.n += N(f.n); t.v += N(f.v); t.s += N(f.t) / 10; if (f.q === 'clic') R.total += N(f.n);
+    }
+    return R;
+  }
+
   // entre qué dos valores está la proporción de verdad, con 95 % de confianza (Wilson)
   function margen(a, n) {
     if (!n) return [0, 1];
@@ -130,6 +140,6 @@
       raton: suma(datos, movil, 'raton').n, sinGesto: suma(datos, movil, 'sin-gesto').n,
     };
   }
-  const U = { POCAS, analiza, suma, puntos, antesDe, margen, cambia, cuantosDias };
+  const U = { POCAS, analiza, suma, puntos, antesDe, margen, cambia, cuantosDias, unaPagina, casa };
   if (typeof module === 'object' && module.exports) module.exports = U; else r.USO = U;
 })(this);
