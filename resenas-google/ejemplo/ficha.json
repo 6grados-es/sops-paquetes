@@ -1,0 +1,19 @@
+{
+  "nombre": "Taller Ejemplo",
+  "tu_nombre": "Ana",
+  "categoria": "Taller de reparación de bicicletas",
+  "categorias_extra": [],
+  "atiende": "local",
+  "enseñar_direccion": true,
+  "cartel": true,
+  "direccion": "Calle Inventada 1",
+  "zonas": [],
+  "horario": "Lunes a viernes, de 9 a 18",
+  "solo_con_cita": false,
+  "telefono": "600 000 000",
+  "web": "",
+  "descripcion": "Arreglamos y ponemos a punto bicicletas de calle y de montaña. Te decimos lo que hay antes de tocar nada.",
+  "enlace_resenas": "https://ejemplo.invalid/tu-enlace-de-resenas",
+  "dias_despues": 1,
+  "mensaje": ""
+}

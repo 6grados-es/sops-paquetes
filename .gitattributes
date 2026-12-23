@@ -1,0 +1,4 @@
+# Los mismos bytes en Mac y en Windows: si no, los ZIP no coinciden.
+* text=auto eol=lf
+*.zip binary
+*.png binary

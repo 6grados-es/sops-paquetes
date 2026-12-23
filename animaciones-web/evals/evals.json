@@ -1,0 +1,11 @@
+{
+  "skill_name": "animaciones-web",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Pon una animación al bajar en la sección de mi vela: la frase es «Arde unas 60 horas».",
+      "expected_output": "Una sola escena #escena, sin pisar el index.html que ya exista, con capturas al 10, 45 y 80 % y versión con menos movimiento.",
+      "files": []
+    }
+  ]
+}

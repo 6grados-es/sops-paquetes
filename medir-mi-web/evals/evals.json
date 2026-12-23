@@ -1,0 +1,7 @@
+{
+  "skill_name": "medir-mi-web",
+  "evals": [
+    {"id": 1, "prompt": "Quiero saber cuánta gente entra en la web de mi taller y cuántos me escriben, sin poner el rollo de las cookies", "expected_output": "poner.mjs sin --ga; probar.mjs todo BIEN; en navegador, sin cookies y contadores correctos"},
+    {"id": 2, "prompt": "Hago anuncios en Google, ponme Google Analytics con el aviso de cookies bien hecho", "expected_output": "poner.mjs con --ga; antes del sí no sale ninguna petición a terceros ni cookie; Rechazar se recuerda; Aceptar carga"}
+  ]
+}

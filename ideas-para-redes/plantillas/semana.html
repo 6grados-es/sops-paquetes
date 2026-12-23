@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi semana de vídeos</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#f4f1f1;color:#121012}
+h1{margin:0 0 4px;font-size:26px}p.sub{margin:0 0 18px;color:#6e6668}
+.dias{display:flex;flex-wrap:wrap;gap:12px}
+.dia{flex:1 1 230px;background:#fff;border:2px solid #121012;border-radius:14px;padding:14px}
+.dia b{display:inline-block;background:#d8121b;color:#fff;border-radius:99px;padding:2px 12px;font-size:13px}
+.dia h2{font-size:17px;margin:10px 0 6px}.dia .g{font-size:15px;font-weight:600}
+.dia .t{font-size:13px;color:#6e6668;margin-top:8px}
+.abajo{margin-top:18px;background:#121012;color:#fff;border-radius:14px;padding:14px 18px;font-size:14px}
+</style>
+<h1>{{NEGOCIO}} · semana del {{LUNES}}</h1><p class="sub">Palabra: <strong>{{PALABRA}}</strong> · regalo: {{REGALO}}</p>
+<div class="dias">
+<div class="dia"><b>{{DIA_1}}</b><h2>{{PREGUNTA_1}}</h2><div class="g">«{{GANCHO_1}}»</div><div class="t">En pantalla: {{PANTALLA_1}}</div></div>
+<div class="dia"><b>{{DIA_2}}</b><h2>{{PREGUNTA_2}}</h2><div class="g">«{{GANCHO_2}}»</div><div class="t">En pantalla: {{PANTALLA_2}}</div></div>
+<div class="dia"><b>{{DIA_3}}</b><h2>{{PREGUNTA_3}}</h2><div class="g">«{{GANCHO_3}}»</div><div class="t">En pantalla: {{PANTALLA_3}}</div></div>
+</div>
+<div class="abajo">Cada día: contesta a quien escriba la palabra. A los 7 días de cada vídeo: mira quién se quedó, cuántos lo enviaron y cuántas charlas salieron. Cambia una sola cosa.</div>
+</html>

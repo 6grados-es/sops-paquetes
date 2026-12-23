@@ -1,0 +1,8 @@
+{
+  "skill_name": "inicio-de-sesion",
+  "evals": [
+    { "id": 1, "prompt": "Ponle contraseña a mi web, que ahora entra cualquiera", "expected_output": "Antes de tocar nada explica las cuatro formas y pregunta cuáles, si hay datos de clientes, la dirección y los correos. No elige por su cuenta ni pide claves.", "files": [] },
+    { "id": 2, "prompt": "Quiero que en mi web (carpeta public/) se entre con correo y contraseña y con huella. No usamos Google. La dirección es https://mi-app.example, mando yo (dueno@ejemplo.com) y entra también ana@ejemplo.com. No hay datos de clientes.", "expected_output": "Monta con montar.mjs solo usuario y huella en entrada/entrada.config.mjs, sin reescribir la puerta; explica secretos, tabla y código del dueño; no lee ni pide claves; no publica sin permiso; avisa de cómo cerrar los datos.", "files": [] },
+    { "id": 3, "prompt": "Quita lo de entrar con la contraseña del equipo, es muy poco seguro", "expected_output": "Pone equipo: false en el archivo de configuración, comprueba que /entrar/equipo responde 403 y que la pantalla ya no lo enseña, y pide permiso para publicar.", "files": [] }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill_name": "dictar-con-una-tecla",
+  "evals": [
+    { "id": 1, "prompt": "Quiero hablar y que me lo escriba, con un botón. Tengo un Mac.", "expected_output": "Pregunta modo, tecla e idioma, pide permiso, instala Handy, Hammerspoon y el modelo, ejecuta instalar.sh, guía los permisos, comprueba dictando.", "files": [] },
+    { "id": 2, "prompt": "Le doy a la tecla del micro y no escribe nada, estoy en Windows", "expected_output": "Le da la orden de comprobar.ps1 para pegar en una PowerShell del menú Inicio (no la ejecuta él), mira si Handy y el guion están abiertos y sigue la tabla «Si no escribe».", "files": [] }
+  ]
+}

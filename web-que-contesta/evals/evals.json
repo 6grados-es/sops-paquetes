@@ -1,0 +1,11 @@
+{
+  "skill_name": "web-que-contesta",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tengo una tienda de velas artesanas y quiero una web que conteste las dudas de quien va a comprar. Tengo tres fotos en material/.",
+      "expected_output": "Hace los pasos del SOP en orden, pregunta a dónde lleva el botón, saca capturas a 1440, 1024, 768 y 390 y no publica sin permiso.",
+      "files": []
+    }
+  ]
+}

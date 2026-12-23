@@ -1,0 +1,15 @@
+#escena { height: 300vh; }
+.fijo   { position: sticky; top: 0; height: 100vh;
+          display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; padding: 0 24px; box-sizing: border-box; }
+.texto  { opacity: calc(.35 + var(--p) * .65); }
+.dibujo { max-height: 60vh; opacity: var(--p);
+          transform: translateY(calc((1 - var(--p)) * 40px)); }
+@media (prefers-reduced-motion: reduce) {
+  #escena { --p: 1 !important; height: auto; }
+  .fijo   { position: static; height: auto; padding-block: 64px; }
+}
+/* En el móvil, el texto arriba y el dibujo debajo. */
+@media (max-width: 700px) {
+  .fijo  { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 24px; justify-items: center; padding: 0 20px; }
+  .dibujo { max-width: 100%; }
+}

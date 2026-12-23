@@ -1,0 +1,4 @@
+{"skill_name":"ideas-para-redes","evals":[
+{"id":1,"prompt":"No sé qué subir a Instagram. Tengo una tienda de marcos. La gente me pregunta: ¿se puede enmarcar una camiseta?, ¿cuánto tarda?, ¿por qué se pone amarillo mi dibujo?, ¿cuánto cuesta un marco a medida?, ¿qué color de marco pega con mi salón?, ¿se puede enmarcar algo redondo?, ¿traigo yo la foto o la imprimís?, ¿el cristal refleja mucho?, ¿puedo cambiar solo el cristal?, ¿haces envíos?. Palabra: MARCO, regalo una hoja para preparar la camiseta.","expected_output":"Tres preguntas elegidas con motivo; tres ganchos y guion por cada una; semana.md y semana.html sin huecos; cifras de precio o plazo como [dato a confirmar]","files":[]},
+{"id":2,"prompt":"Soy jardinero autónomo y quiero hacer vídeos. No tengo ni idea de qué poner.","expected_output":"No inventa preguntas: pide las reales y, si no hay, da el mensaje para preguntar a cinco clientes y para","files":[]}
+]}

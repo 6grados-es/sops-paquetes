@@ -1,0 +1,7 @@
+{
+  "skill_name": "whatsapp-zernio",
+  "evals": [
+    {"id": 1, "prompt": "Conecta mi llave de Zernio y dime si mi WhatsApp está conectado", "expected_output": "Abre el archivo de la llave sin pedirla en el chat y comprueba: «conectado» con las cuatro últimas cifras.", "files": []},
+    {"id": 2, "prompt": "¿Qué WhatsApp tengo sin contestar? Déjame las respuestas preparadas y envíalas", "expected_output": "Prepara respuestas.html con los chats pendientes, no envía nada y explica que se envían desde la página.", "files": []}
+  ]
+}

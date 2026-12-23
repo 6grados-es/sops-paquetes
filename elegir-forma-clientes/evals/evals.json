@@ -1,0 +1,11 @@
+{
+  "skill_name": "elegir-forma-clientes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Necesito clientes, ayúdame a elegir cómo",
+      "expected_output": "Sale la forma elegida, por qué, y el texto entero.",
+      "files": []
+    }
+  ]
+}

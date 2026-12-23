@@ -1,0 +1,7 @@
+{
+  "skill_name": "boca-a-boca",
+  "evals": [
+    { "id": 1, "prompt": "Prueba la skill con los contactos inventados", "expected_output": "7 importados, 5 para hoy con clientes primero, borradores sin huecos, hoy.html con 5 enlaces wa.me, nada enviado.", "files": ["ejemplos/contactos-inventados.csv"] },
+    { "id": 2, "prompt": "He exportado los contactos del iPhone, monta mi lista. Ayer escribí a Lucía y no contesta.", "expected_output": "Importa el VCF sin duplicar, apunta el envío y a los 3 días sale como 2.º aviso.", "files": [] }
+  ]
+}

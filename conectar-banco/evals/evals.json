@@ -1,0 +1,11 @@
+{
+  "skill_name": "conectar-banco",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Conecta mi banco",
+      "expected_output": "«La aplicación dice Active» y las cifras y la fecha del último movimiento cuadran con tu banco.",
+      "files": []
+    }
+  ]
+}

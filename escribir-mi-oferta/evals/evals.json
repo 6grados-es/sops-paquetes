@@ -1,0 +1,11 @@
+{
+  "skill_name": "escribir-mi-oferta",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Ayúdame a escribir mi oferta",
+      "expected_output": "Sale mi-oferta.md con las seis líneas y el precio por debajo de la suma.",
+      "files": []
+    }
+  ]
+}

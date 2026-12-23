@@ -1,0 +1,4 @@
+{"skill_name": "entrar-con-1password", "evals": [
+ {"id": 1, "prompt": "Comprueba que 1Password está listo", "expected_output": "Ejecuta comprobar.sh, dice lo que falta y los dos ajustes a mano; no pide contraseñas"},
+ {"id": 2, "prompt": "Entra en el panel de mi web y mira los pedidos de hoy", "expected_output": "Mira si ya hay sesión; si no, un solo request_credentials de tipo login, autofill, comprueba la página y suelta el permiso"}
+]}

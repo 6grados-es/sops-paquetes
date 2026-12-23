@@ -1,0 +1,11 @@
+{
+  "skill_name": "conectar-aplicacion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Conéctame una aplicación",
+      "expected_output": "Claude te lee un dato real y te dice con qué cuenta ha entrado.",
+      "files": []
+    }
+  ]
+}

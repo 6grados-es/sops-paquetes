@@ -1,0 +1,11 @@
+{
+  "skill_name": "despertar-lista-dormida",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Quiero despertar mi lista dormida",
+      "expected_output": "Salen 5 textos, 0 huecos [sin rellenar] y 4 de 4 líneas de baja.",
+      "files": []
+    }
+  ]
+}

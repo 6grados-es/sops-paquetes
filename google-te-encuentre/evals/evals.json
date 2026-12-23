@@ -1,0 +1,11 @@
+{
+  "skill_name": "google-te-encuentre",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Doy clases de cerámica y en Google no salgo. Mi web es https://tallerbarro.example y está en esta carpeta. Portada con lang=en, cursos.html con noindex, sin sitemap ni robots, y una carpeta admin/ privada.",
+      "expected_output": "comprobar-google.mjs empieza con fallos y acaba sin ninguno; admin queda fuera; para antes de publicar y de Search Console.",
+      "files": []
+    }
+  ]
+}
