@@ -30,7 +30,10 @@ function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
     Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · la acción exacta de la tarea de arranque deja la web en marcha" -Espera 20
     Write-Host "lo que dice:"; Write-Host (Leer $p.errores); Comprueba "$etiqueta · la acción de la tarea no escupe errores" { $e = (Leer $p.errores) + (Leer $p.salida); $e; $e -notmatch 'Start-Process|Exception|CategoryInfo' }
     Parar $p; Apagar
-    Orden "Register-ScheduledTask -Force -TaskName 'Prueba arreglo' -Action (New-ScheduledTaskAction -Execute 'conhost.exe' -Argument '--headless `"C:\Program Files\nodejs\node.exe`" `"$pla\servidor.mjs`"' -WorkingDirectory '$pla') -Trigger (New-ScheduledTaskTrigger -AtLogOn -User `$env:USERNAME) | Out-Null" -Titulo "$etiqueta · (comprobar arreglo) crear la tarea con Register-ScheduledTask" -En $pla
+    # Arreglo propuesto: la misma orden de PowerShell, apuntada con Register-ScheduledTask (no cambia las comillas ni corta en 261)
+    $arg = "-NoProfile -WindowStyle Hidden -Command `"Start-Process -WindowStyle Hidden -FilePath 'C:\Program Files\nodejs\node.exe' -ArgumentList '\`"$pla\servidor.mjs\`"' -WorkingDirectory '$pla'`""
+    [IO.File]::WriteAllText((Join-Path $T 'arg.txt'), $arg)
+    Orden "Register-ScheduledTask -Force -TaskName 'Prueba arreglo' -Action (New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ([IO.File]::ReadAllText('$T\arg.txt'))) -Trigger (New-ScheduledTaskTrigger -AtLogOn -User `$env:USERNAME) | Out-Null" -Titulo "$etiqueta · (comprobar arreglo) crear la tarea con Register-ScheduledTask" -En $pla
     $b = (Get-ScheduledTask -TaskName 'Prueba arreglo' -ErrorAction SilentlyContinue).Actions[0]
     if ($b) { $p = Fondo $b.Execute $b.Arguments $pla; Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · (comprobar arreglo) su acción sí deja la web en marcha" -Espera 20; Parar $p; Apagar }
     Unregister-ScheduledTask -TaskName 'Prueba arreglo' -Confirm:$false -ErrorAction SilentlyContinue
