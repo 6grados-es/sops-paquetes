@@ -19,8 +19,8 @@ export const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL = [".claude", ".codex"].map((x) => join(homedir(), x, "skills", "manual-crear")).find(existsSync);
 const PY = process.platform === "win32" ? "python" : "python3";
 const json = (f) => { try { return JSON.parse(readFileSync(f, "utf8").replace(/^\uFEFF/, "")); } catch (x) { throw new Error(`${f}: ${x.message}`); } };
-const corre = (orden, args) => {
-  try { return execFileSync(orden, args, { encoding: "utf8", env: { ...process.env, MANUALES_CASA: RAIZ }, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 << 20 }); }
+const corre = (orden, args, cwd) => {
+  try { return execFileSync(orden, args, { cwd, encoding: "utf8", env: { ...process.env, MANUALES_CASA: RAIZ }, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 << 20 }); }
   catch (x) { throw new Error(x.code === "ENOENT" ? `falta el programa «${orden}»: vuelve a pasar el instalador` : `${x.stdout || ""}${x.stderr || ""}`.trim().slice(-900) || x.message); }
 };
 const guion = (n) => join(SKILL, "scripts", n);
@@ -104,9 +104,12 @@ function leadPdf(tmp, marca, f, pdfManual, destino) {
   }
   const n = Number(/Pages:\s+(\d+)/.exec(corre("pdfinfo", [pdfManual]))[1]);
   for (const x of readdirSync(tmp)) if (/^s-\d+\.pdf$/.test(x)) rmSync(join(tmp, x));
-  corre("pdfseparate", [pdfManual, join(tmp, "s-%d.pdf")]);
-  const s = Array.from({ length: n }, (_, i) => join(tmp, `s-${i + 1}.pdf`));
-  corre("pdfunite", [s[0], hecho.delante, ...s.slice(1), hecho.detras, destino]);
+  // Dentro de tmp y con nombres sueltos: pdfseparate y pdfunite en Windows no abren rutas con tildes o ñ.
+  copyFileSync(pdfManual, join(tmp, "manual.pdf"));
+  corre("pdfseparate", ["manual.pdf", "s-%d.pdf"], tmp);
+  const s = Array.from({ length: n }, (_, i) => `s-${i + 1}.pdf`);
+  corre("pdfunite", [s[0], "delante.pdf", ...s.slice(1), "detras.pdf", "lead.pdf"], tmp);
+  copyFileSync(join(tmp, "lead.pdf"), destino);
 }
 
 export async function generar() {

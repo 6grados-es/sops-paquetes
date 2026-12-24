@@ -22,6 +22,12 @@ const casa = join(homedir(), "Manuales"), origen = join(aqui, "sistema");
 const hay = (orden, args = ["--version"], bien = [0]) => { const r = spawnSync(orden, args, { stdio: "ignore" }); return !r.error && bien.includes(r.status); };
 const corre = (orden, args) => spawnSync(orden, args, { stdio: "inherit", shell: win }).status === 0;
 
+// En Windows lo que acaba de instalar winget no está en el PATH de este proceso: se relee del registro.
+const relee = () => {
+  const r = spawnSync("powershell", ["-NoProfile", "-Command", "[Console]::OutputEncoding=[Text.Encoding]::UTF8; [Environment]::GetEnvironmentVariable('Path','Machine')+';'+[Environment]::GetEnvironmentVariable('Path','User')"], { encoding: "utf8" });
+  if (r.status === 0 && r.stdout.trim()) process.env.PATH = `${r.stdout.trim()};${process.env.PATH}`;
+};
+
 // 1 · Python y poppler (pdftotext y compañía)
 // poppler entero: Git para Windows trae su propio pdftotext sin pdfinfo, pdftoppm, pdfseparate ni pdfunite
 const poppler = () => ["pdftotext", "pdfinfo", "pdftoppm", "pdfseparate", "pdfunite"].every((x) => hay(x, ["-v"], [0, 99]));
@@ -30,6 +36,7 @@ if (faltan().length) {
   console.log(`Falta: ${faltan().join(" y ")}. Lo instalo.`);
   if (win) for (const x of faltan()) corre("winget", ["install", "-e", "--id", x === "python" ? "Python.Python.3.13" : "oschwartz10612.Poppler", "--source", "winget"]);
   else if (process.platform === "darwin" && hay("brew")) corre("brew", ["install", ...faltan()]);
+  if (win) relee();
   if (faltan().length) para(`falta ${faltan().join(" y ")}. Instálalo y vuelve a pasar el instalador:\n  Mac: brew install python poppler   (Homebrew: https://brew.sh)\n  Windows: winget install -e --id Python.Python.3.13 --source winget; winget install -e --id oschwartz10612.Poppler --source winget   (y abre otra ventana)\n  Linux: sudo apt install python3 poppler-utils`);
 }
 

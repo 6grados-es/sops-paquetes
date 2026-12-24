@@ -65,7 +65,10 @@ Comprueba 'tras la primera pasada están python, pdftotext, pdfinfo, pdfseparate
   $falta = @('python', 'pdftotext', 'pdfinfo', 'pdfseparate', 'pdfunite', 'pdftoppm' | Where-Object { -not (Get-Command $_ -ErrorAction SilentlyContinue) })
   "faltan: $($falta -join ', ')"; $falta.Count -eq 0
 }
-$tess = "$env:ProgramFiles\Tesseract-OCR\tesseract.exe"
+$donde = @(Get-ChildItem "$env:ProgramFiles", "${env:ProgramFiles(x86)}", "$casa\AppData\Local", "C:\Users\runneradmin\AppData\Local\Programs" -Recurse -Filter tesseract.exe -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+Write-Host "tesseract.exe está en: $($donde -join ' · ')"
+$tess = if ($donde) { $donde[0] } else { "$env:ProgramFiles\Tesseract-OCR\tesseract.exe" }
+if ($donde) { Write-Host "idiomas: $((& $tess --list-langs 2>&1 | Out-String) -replace '\s+', ' ')"; Get-ChildItem (Join-Path (Split-Path $tess) 'tessdata') -Filter *.traineddata | ForEach-Object { Write-Host "  $($_.Name)" } }
 Comprueba 'tras la primera pasada Tesseract lee español e inglés (spa y eng)' {
   if (-not (Test-Path $tess)) { "no está $tess"; return $false }
   $l = (& $tess --list-langs 2>&1 | Out-String); ($l -replace '\s+', ' '); ($l -match '(?m)^spa\r?$') -and ($l -match '(?m)^eng\r?$')

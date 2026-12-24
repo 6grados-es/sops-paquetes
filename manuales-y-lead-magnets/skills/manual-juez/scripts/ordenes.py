@@ -65,6 +65,14 @@ def ordenes(texto):
             r += [(m.group(0).rstrip(".,"), "mención") for m in MENCION.finditer(l) if not any(m.group(0) in x for x in citas)]
     return r
 
+def bash():
+    """El bash con el que se mira la sintaxis. En Windows, «bash» a secas es el de System32 (WSL), que sin Linux instalado
+    da por rota cualquier orden: vale el que trae Git y, si no está, no se comprueba."""
+    if os.name != "nt":
+        return "bash"
+    git = shutil.which("git")
+    return next((str(f) for p in (Path(git).parents if git else []) if (f := p / "bin" / "bash.exe").is_file()), None)
+
 def psintaxis(l):
     """Sintaxis de PowerShell, sin ejecutar: «» bien, el error si está rota, None si no hay pwsh."""
     pw = shutil.which("pwsh")
@@ -126,14 +134,16 @@ def revisar(c):
                     (avisos if e is None else rojo).append(f"{donde}: {'sin pwsh no se comprueba' if e is None else 'sintaxis de PowerShell rota →'} «{l.strip()[:50]}»")
                 vistos.append(l)
                 continue
-            if subprocess.run(["bash", "-n", "-c", re.sub(r"<[^>]*>|\[[^\]]*\]", "X", l)], capture_output=True).returncode:
+            sh = bash()
+            if sh and subprocess.run([sh, "-n", "-c", re.sub(r"<[^>]*>|\[[^\]]*\]", "X", l)], capture_output=True).returncode:
                 rojo.append(f"{donde}: sintaxis rota → «{l.strip()[:50]}»")
             if PAGINA.match(l) and not SIN_PAGINA.search(l):
                 malos.append(f"{donde}: «{l.strip()[:50]}» abre el paginador (less) y se traga la orden pegada detrás: git --no-pager … o un tope (-n 10), y di «si ves «:» abajo, pulsa q» (R02)")
             p = programa(l)
             antes = "\n".join([t for k, t in pags if k < n] + vistos + [txt.split(l)[0] if origen == "guía" else txt])
             comprueba = re.fullmatch(r"\S+\s+(-v|--version|-V|version)\b.*", re.sub(r"^\s*(sudo\s+)?", "", l).strip())
-            fabrica = p not in LANZADORES and (shutil.which(p, path=FABRICA) or p in {"cd", "export", "echo", "printf", "source"})
+            fabrica = p not in LANZADORES and (shutil.which(p, path=FABRICA) or p in {"cd", "export", "echo", "printf", "source"}
+                                               or os.name == "nt" and p in {"mkdir", "ls", "cat", "cp", "mv", "rm", "pwd", "curl", "tar"})   # ya vienen en PowerShell
             if p and not fabrica and not comprueba and not instalado(p, antes) and not re.search(rf"[Ss]i no existe la orden «?{re.escape(p)}\b", txt):
                 que = " (en un Mac nuevo solo abre el instalador de Xcode)" if p in LANZADORES else ""
                 (nuevos if que else rojo).append(f"{donde}: usa «{p}»{que} y nada anterior lo instala → «{l.strip()[:50]}»")
