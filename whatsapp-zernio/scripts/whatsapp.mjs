@@ -1,4 +1,4 @@
-// Lee tu WhatsApp por Zernio y prepara las respuestas. Solo lee: no envía nada.
+// Lee tu WhatsApp por Zernio y prepara las respuestas. Este guion solo lee; se envía con el conector y tu sí (SKILL.md).
 // Uso: node whatsapp.mjs llave | comprobar | pendientes [--dias 7] | pagina <borradores.json>
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -153,7 +153,7 @@ function pagina(rutaBorradores) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Respuestas preparadas</title>
 <style>body{font:16px/1.45 system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#121012}section{border:1px solid #dcd6d7;border-radius:12px;padding:16px;margin:16px 0}h2{font-size:18px;margin:0 0 8px}p{margin:6px 0;padding:8px 10px;border-radius:10px;background:#f3efef;white-space:pre-wrap}p.yo{margin-left:48px;background:#fff;border:1px solid #dcd6d7}small{display:block;color:#6e6668}.duda{background:#fff;border:2px solid #d8121b}textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:8px 0}button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #121012;background:#fff;cursor:pointer}.abrir{background:#121012;color:#fff}</style>
-<h1>Respuestas preparadas</h1><p>No se ha enviado nada. Cambia lo que quieras y envía cada una desde tu WhatsApp.</p>
+<h1>Respuestas preparadas</h1><p>Aún no se ha enviado nada. Dile a Claude cuáles envía, por su número. Si cambias una aquí, envíala tú con su botón.</p>
 ${tarjetas || "<p>No hay chats sin contestar.</p>"}
 <script>
 for (const s of document.querySelectorAll("section")) {
@@ -166,7 +166,7 @@ for (const s of document.querySelectorAll("section")) {
   const salida = join(trabajo, "respuestas.html");
   privado(salida, html);
   console.log(`Página lista: ${salida}`);
-  console.log(`${chats.length} chats, ${con} con respuesta preparada. No se ha enviado nada.`);
+  console.log(`${chats.length} chats, ${con} con respuesta preparada. Aún no se ha enviado nada.`);
 }
 
 const [orden, ...resto] = process.argv.slice(2);
