@@ -22,7 +22,11 @@ Rutas: `<skill>` es la carpeta de este archivo (instalada: `.claude/skills/calen
 ## 1 · Ponlo en su aplicación
 `node --version` (18 o más; si falta o es más antiguo: Mac `brew install node` o el instalador de nodejs.org; Windows `winget install OpenJS.NodeJS.LTS -e --source winget`, y después una terminal nueva).
 
-Antes, pregúntale si esa aplicación se puede abrir desde internet: el guion solo reconoce algunas señales. `node <skill>/scripts/poner.mjs "<carpeta de su aplicación>"`. Sin aplicación, una carpeta nueva: `~/mi-calendario`.
+Antes de cambiar un archivo suyo (su `.html` o su servidor), guarda una copia y dile dónde queda.
+
+Antes, pregúntale si esa aplicación se puede abrir desde internet: el guion solo reconoce algunas señales. `node <skill>/scripts/poner.mjs "<carpeta de su aplicación>"`. La carpeta: la abierta; si está vacía, úsala; si es su carpeta de usuario o no hay en ella ninguna aplicación pero sí otras cosas, crea `mi-calendario` dentro de su carpeta de usuario.
+
+Si el puerto 4710 está ocupado, añade `--puerto 4721` (u otro libre) a `poner.mjs`: así `abrir.command` y `abrir.cmd` lo recuerdan, y la dirección de vuelta lleva ese número.
 
 Según lo que tenga:
 | lo que tiene | qué haces |
@@ -32,7 +36,7 @@ Según lo que tenga:
 | servidor en Node, Express o Vite | monta `calendario.manejar(req, res)` como dice `poner.mjs`, antes del resto de rutas; pon el `<div>` y el `<script>` de la fila de arriba en la página donde quiera verlo y reinicia su aplicación |
 | otra cosa (Python, PHP, Next.js…) | deja la pantalla sola y pon en su aplicación un enlace a `http://localhost:4710` |
 
-Puedes ajustar colores y tamaños en `calendario/pantalla.css` para que case con su aplicación.
+Para que case con su aplicación, cambia en `calendario/pantalla.css` las tres variables de `.cet`: `--cet-t` (texto y botón principal), `--cet-g` (texto gris) y `--cet-l` (líneas). Si vuelves a lanzar `poner.mjs`, el CSS vuelve al original: ponlas otra vez, y repite `--puerto` si lo usaste.
 
 **Si su aplicación está publicada en internet** (`poner.mjs` se para y lo dice): explícale que enseñar ahí su calendario se lo enseña a cualquiera, y que este módulo solo contesta en su ordenador, así que en la web publicada no saldrá. Sigue solo si dice que sí a tenerlo en su ordenador (`--aunque-este-publicada`). No quites ese freno ni montes un túnel o un reenvío para saltártelo.
 
@@ -51,7 +55,7 @@ Enciende antes la aplicación y copia la **dirección de vuelta** que enseña la
 1. **La llave.** Abre https://console.cloud.google.com/auth/overview/personal (modo personal: solo vale para su cuenta, sin revisión de Google y sin caducar a los 7 días; si esa dirección no lleva ahí, búscalo en «Google Auth Platform»). Que elija o cree un proyecto, «Web application», en «Authorized redirect URIs» la dirección de vuelta, acepte las condiciones, «Continue» y **«Download JSON» antes de cerrar** (el secreto no se vuelve a enseñar). La casilla del agente de IA no hace falta.
 2. **El proyecto listo.** Guarda la llave: `node <skill>/scripts/preparar.mjs llave` (la busca en Descargas y la mueve a su carpeta privada; si la guardó en otro sitio, añade la ruta del `client_secret….json`, sin abrirlo). Y en ese mismo proyecto, https://console.cloud.google.com/apis/library/calendar-json.googleapis.com → «Enable» (si ya pone «Manage», está encendida).
 3. **Conectar.** En su aplicación, botón «Conectar»: elige la cuenta del calendario y **deja marcadas las dos casillas de Calendar**.
-4. **Comprobar.** Que cree la cita «Prueba» mañana a las 10:00, la vea en calendar.google.com, le cambie el nombre, la mueva y la borre. Lo nuevo cae en su calendario principal; a los invitados no se les avisa nunca. Mover o renombrar tiene botón «Deshacer»; lo borrado suele quedar 30 días en Google Calendar (rueda de ajustes › «Papelera»). Con «Calendarios» elige cuáles se ven.
+4. **Comprobar.** Con la cita «Prueba» mañana a las 10:00: crearla, verla en calendar.google.com, cambiarle el nombre, moverla y borrarla. Si manejas el navegador, hazlo tú y enséñale la cita en su aplicación y en Google; si no, pídeselo de una en una. Lo nuevo cae en su calendario principal; a los invitados no se les avisa nunca. Mover o renombrar tiene botón «Deshacer»; lo borrado suele quedar 30 días en Google Calendar (rueda de ajustes › «Papelera»). Con «Calendarios» elige cuáles se ven.
 
 ## Al encenderlo tú (caja de seguridad de Claude)
 - El servidor no termina nunca: lánzalo en segundo plano, o que la persona abra `abrir.command` / `abrir.cmd`. En primer plano te quedas esperando.
@@ -74,4 +78,6 @@ Enciende antes la aplicación y copia la **dirección de vuelta** que enseña la
 Cada persona en su ordenador, con su cuenta y **su propia llave** (pasos de arriba). Una sola llave para varias exige proyecto «Externo» con sus correos como usuarios de prueba, y el permiso se corta a los 7 días. El modo de un proyecto no se cambia después. Publicar y verificar una aplicación para terceros queda fuera.
 
 ## Al acabar
-Dile en tres líneas: qué ha quedado puesto, cómo se abre (la aplicación tiene que estar encendida) y que sus claves están en `~/.config/calendario-en-tu-app/`, fuera de la aplicación. Lo que no hayas podido comprobar, dilo. Para quitarlo todo, con su sí: quitar de su aplicación lo que añadiste (`<div>`, `<script>`, `manejar` o el enlace), borrar la carpeta `calendario`, esa carpeta de claves y, en https://myaccount.google.com/connections, el acceso.
+Dile en tres líneas: qué ha quedado puesto, cómo se abre (la aplicación tiene que estar encendida) y que sus claves están en `~/.config/calendario-en-tu-app/`, fuera de la aplicación. Lo que no hayas podido comprobar, dilo. Para quitarlo todo, con su sí: quitar de su aplicación lo que añadiste (`<div>`, `<script>`, `manejar` o el enlace), borrar la carpeta `calendario`, esa carpeta de claves y, en https://myaccount.google.com/connections, el acceso. Además quedan, y se quitan si ella quiere: esta skill (`.claude/skills/calendario-en-tu-app` y `.claude/skills-anteriores`), las carpetas `calendario-anterior-*` de su aplicación, la llave y el proyecto en Google Cloud y, en el camino corto, la dirección secreta se anula con «Restablecer» en Google Calendar.
+
+En Windows, los permisos con que se guardan las claves no las protegen como en Mac: quedan dentro de su carpeta de usuario.

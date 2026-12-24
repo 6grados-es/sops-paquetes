@@ -16,7 +16,7 @@ Un Mac o un Windows, Claude con la pestaña Code (plan de pago) y [Node](https:/
 
 El panel arranca en práctica con 24 personas inventadas: abre la carta de ejemplo y pulsa «Mandármela a mí». Aparece en `mi-carta/datos/buzon-de-pruebas` y no sale ningún correo.
 
-La conexión con Google, el envío, el enlace de baja y la bienvenida todavía no se han probado con una cuenta de verdad. Haz las pruebas con tu propia dirección antes de escribir a nadie.
+Haz las pruebas con tu propia dirección antes de escribir a nadie.
 
 Si ya tenías la skill, la anterior se guarda en `skills-anteriores`; tus datos no se tocan.
 

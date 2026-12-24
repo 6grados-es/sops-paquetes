@@ -276,7 +276,7 @@ function cargar(l) {
 function revisar(l) {
   const { medida, est } = cargar(l);
   const chats = new Map([...medida.chats, ...medida.trabajos_sin_ti].map((c) => [c.id, c]));
-  const top = (est.tareas || []).filter((t) => t.tipo !== 'puesta').sort((a, b) => primera(b) - primera(a)).slice(0, 10);
+  const top = (est.tareas || []).filter((t) => t.tipo !== 'puesta' && primera(t) > 0).sort((a, b) => primera(b) - primera(a)).slice(0, 10);
   guarda(fTrabajo(l, 'ciego.json'), { tareas: top.map((t) => ({ tarea: t.tarea, chats: (t.chats || []).map((id) => { const c = chats.get(id) || {}; return { titulo: c.titulo, archivos: c.archivos, commits: c.commits }; }) })), antes: medida.antes });
   console.log(`${top.length} tareas para la segunda estimación: ${fTrabajo(l, 'ciego.json')}\nEl resultado va en ${fTrabajo(l, 'segunda.json')}: [{"tarea": "...", "min": 0}]`);
 }
@@ -332,7 +332,7 @@ export function calcular(medida, est, segunda, vieja, sinSegunda) {
   const enteros = redondear(rato, Math.max(0, Math.round(rato.reduce((a, b) => a + b, 0) + ya) - medidas.reduce((a, f) => a + f.rato, 0)));
   const otra = new Map((segunda || []).map((x) => [norma(x.tarea), num(x.min)]));
   const primeras = tareas.map(primera);
-  const grandes = new Set(tareas.map((t, i) => i).filter((i) => tareas[i].tipo !== 'puesta').sort((a, b) => primeras[b] - primeras[a]).slice(0, 10));
+  const grandes = new Set(tareas.map((t, i) => i).filter((i) => tareas[i].tipo !== 'puesta' && primeras[i] > 0).sort((a, b) => primeras[b] - primeras[a]).slice(0, 10));
   const sinCifra = [...grandes].filter((i) => !caen.has(tareas[i]) && !otra.has(norma(tareas[i].tarea)));
   if (sinCifra.length && !sinSegunda) throw new Error('No cierro la semana: en segunda.json faltan (con el nombre igual): ' + sinCifra.map((i) => `«${tareas[i].tarea}»`).join(', ') + '.');
   const filas = tareas.map((t, i) => {

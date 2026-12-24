@@ -41,8 +41,9 @@ export function ejemplo() {
   return e;
 }
 function leerPractica() {
-  if (existsSync(DATOS)) return JSON.parse(readFileSync(DATOS, "utf8"));
-  const e = ejemplo(); escribir(DATOS, e); return e;
+  if (!existsSync(DATOS)) { const e = ejemplo(); escribir(DATOS, e); return e; }
+  // La dirección de práctica sigue al puerto de ahora: si se abre en otro, alta y baja no se rompen.
+  const e = JSON.parse(readFileSync(DATOS, "utf8")); e.ajustes.url = `http://127.0.0.1:${PUERTO}/`; return e;
 }
 export function vaciarPractica() {
   let copia = "";

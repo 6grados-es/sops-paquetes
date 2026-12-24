@@ -78,7 +78,7 @@ if [ -z "$carpeta" ]; then
   $d"
   done
   if [ "$n" = 0 ]; then
-    echo "No encuentro tu carpeta Cerebro. Primero hay que crearla (paso 2 del manual)."
+    echo "No encuentro tu carpeta Cerebro. Primero hay que crearla con su instalador (paso B del encargo)."
     echo "Si ya la tienes en otro sitio: sh instalar-mac.sh --conectar --carpeta \"<ruta>\""
     exit 2
   fi

@@ -1,16 +1,8 @@
 // Instala la skill horas-ahorradas en Claude. No toca ninguna otra skill ni tus ajustes.
-import { existsSync, mkdirSync, renameSync, copyFileSync, readdirSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-
-// Copia a mano: cpSync se cae en Windows con Node 22 si la ruta lleva tildes o ñ.
-function copiar(de, a, vale = () => true) {
-  if (!vale(de)) return;
-  if (!statSync(de).isDirectory()) { mkdirSync(dirname(a), { recursive: true }); copyFileSync(de, a); return; }
-  mkdirSync(a, { recursive: true });
-  for (const x of readdirSync(de)) copiar(join(de, x), join(a, x), vale);
-}
 
 if (Number(process.versions.node.split(".")[0]) < 18) { console.error("Hace falta Node 18 o más nuevo: https://nodejs.org"); process.exit(1); }
 const aqui = dirname(fileURLToPath(import.meta.url)), nombre = "horas-ahorradas";
@@ -23,6 +15,12 @@ if (existsSync(skill)) {
   renameSync(skill, vieja);
   console.log(`Ya la tenías: la anterior queda en ${vieja}`);
 }
+// Copia a mano: cpSync falla en algunos Windows con tildes en la ruta.
+const copiar = (de, a) => {
+  mkdirSync(a, { recursive: true });
+  for (const e of readdirSync(de, { withFileTypes: true }))
+    e.isDirectory() ? copiar(join(de, e.name), join(a, e.name)) : copyFileSync(join(de, e.name), join(a, e.name));
+};
 copiar(join(aqui, "skills", nombre), skill);
 console.log(`Instalada: ${skill}`);
 console.log("Abre un chat nuevo en Claude y di: «Cuenta mis horas».");

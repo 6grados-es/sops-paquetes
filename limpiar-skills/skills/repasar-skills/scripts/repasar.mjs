@@ -47,7 +47,7 @@ const sello = () => new Date().toISOString().replace(/[:.]/g, "-");
 const leerJson = (f) => {
   if (!existsSync(f)) return {};
   try { return JSON.parse(readFileSync(f, "utf8").replace(/^\uFEFF/, "") || "{}"); }
-  catch { return morir(`No puedo leer ${corta(f)}: no es un JSON válido. No toco nada hasta que se arregle.`); }
+  catch (e) { return morir(`No puedo leer ${corta(f)}: no es un JSON válido. No toco nada hasta que se arregle.\nLo que dice el lector de JSON: ${e.message}`); }
 };
 // Se escribe al lado y se cambia de golpe: si se corta, queda el archivo de antes, entero.
 function escribir(f, datos) {
@@ -167,7 +167,10 @@ function verInventario() {
   if (!l.length) return console.log(`No encuentro skills en ${RAICES.map((r) => corta(r[1])).join(" ni en ")}. Si las tienes en un proyecto, repite con --proyecto CARPETA.`);
   const suma = (k) => l.reduce((t, s) => t + k(s), 0);
   console.log(`${l.length} skills · ${num(suma((s) => s.caracteres))} caracteres de instrucciones · ${num(suma((s) => s.descripcion.length))} de descripciones`);
-  console.log(`La descripción se lee en cada chat; el resto, solo cuando la skill se usa.\n`);
+  // Las apagadas y las de solo nombre suman arriba, pero su descripción ya no se lee.
+  const enCadaChat = suma((s) => (s.estado === "on" && !s.soloATuMano ? s.descripcion.length : 0));
+  const leidas = enCadaChat === suma((s) => s.descripcion.length) ? "" : ` Ahora se leen ${num(enCadaChat)} caracteres de descripciones.`;
+  console.log(`La descripción se lee en cada chat; el resto, solo cuando la skill se usa.${leidas}\n`);
   [...l].sort((a, b) => b.caracteres - a.caracteres).forEach((s, i) => {
     const notas = [s.donde, s.estado !== "on" ? "ya en " + s.estado : "", s.enlazada ? "enlazada" : "", s.soloATuMano ? "solo la llamas tú" : "", s.archivos ? `${s.archivos} de apoyo` : ""].filter(Boolean);
     console.log(`${String(i + 1).padStart(3)}. ${s.nombre}  ·  ${num(s.caracteres)} car.  ·  descripción ${num(s.descripcion.length)}  ·  ${notas.join(", ")}`);

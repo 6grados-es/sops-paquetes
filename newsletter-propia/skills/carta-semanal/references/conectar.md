@@ -2,7 +2,7 @@
 
 Acompaña paso a paso. **Aceptar permisos, publicar y copiar la clave lo hace la persona**: son llaves de su correo. La clave no se pega en el chat.
 
-1. `node ~/mi-carta/app/carta.mjs google` deja tres archivos en `~/mi-carta/para-google`. Para pasarlos sin romper las tildes, cópialos al portapapeles uno a uno: en Mac `LANG=es_ES.UTF-8 pbcopy < archivo`; en Windows `Get-Content -Raw -Encoding UTF8 archivo | Set-Clipboard`. Si manejas su navegador puedes crear el proyecto y pegarlos tú.
+1. `node "$HOME/mi-carta/app/carta.mjs" google` deja tres archivos en `~/mi-carta/para-google`. Para pasarlos sin romper las tildes, cópialos al portapapeles uno a uno: en Mac `LANG=es_ES.UTF-8 pbcopy < archivo`; en Windows `Get-Content -Raw -Encoding UTF8 archivo | Set-Clipboard`. Si manejas su navegador puedes crear el proyecto y pegarlos tú.
 2. En https://script.google.com, con su cuenta: proyecto nuevo, nombre «Mi carta».
 3. En «Configuración del proyecto», marcar «Mostrar el archivo de manifiesto appsscript.json».
 4. En el editor: `appsscript.json` y `Codigo.gs` con el contenido de los suyos; archivo de secuencia de comandos nuevo «Nucleo» con el de `Nucleo.gs`. Ajusta `timeZone` si no está en España peninsular. Guardar.

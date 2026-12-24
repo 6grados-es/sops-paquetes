@@ -10,7 +10,7 @@ Hablas con un autónomo que no programa: frases cortas, sin jerga, y si usas una
 El problema que arreglas: un chat abierto en otra carpeta no lee el Cerebro y guarda las cosas en la memoria propia de Claude, que es distinta en cada carpeta. Para la persona es como si se borrase todo. Se arregla con un bloque en su archivo general (`CLAUDE.md` de `.claude`, en su carpeta de usuario), que Claude lee en todos los chats.
 
 ## 1. Encuentra la carpeta
-Un Cerebro es una carpeta con `CLAUDE.md`, `INDICE.md` y `fichas/`. Suele llamarse «Cerebro» y estar en su nube o en Documentos. Si no la hay, para: primero hay que crearla (paso 2 del manual). No montes otra estructura por tu cuenta, porque las reglas de apuntar vienen con ella.
+Un Cerebro es una carpeta con `CLAUDE.md`, `INDICE.md` y `fichas/`. Suele llamarse «Cerebro» y estar en su nube o en Documentos. Si no la hay, para: primero hay que crearla con su instalador (el encargo del SOP lo hace en su paso B). No montes otra estructura por tu cuenta, porque las reglas de apuntar vienen con ella.
 
 ## 2. Conecta, con su sí
 Ese archivo manda en todos sus chats, así que antes enséñale el texto que vas a añadir (`bloque-mi-cerebro.md`, con la ruta de su carpeta) y espera su sí. Después, desde la carpeta de esta skill:
@@ -23,6 +23,8 @@ Usa el guion y no lo escribas a mano: guarda una copia, no duplica el bloque y p
 Antes de lanzarlo, mira si ya hay una sección «Mi cerebro»: el guion la sustituye. Apunta las líneas suyas que el bloque nuevo no trae y, después de conectar, pásalas a `fichas/yo.md` y díselo.
 
 ## 3. Rescata lo que ya está en la memoria propia
+Puedes pedir los dos síes a la vez: en el mismo mensaje, el texto del paso 2 y lo que hay en la memoria.
+
 Mira los `.md` de `.claude/projects/*/memory/`. Enséñale una línea por archivo con lo que guarda (sin claves) y, con su sí, pasa lo que siga valiendo a la ficha de su tema, con las reglas del `CLAUDE.md` del Cerebro. No borres esos archivos ni apagues la memoria propia: es su red si algo se ha pasado por alto. Contraseñas, datos de salud, documentos de identidad y cuentas bancarias no se copian.
 
 ## 4. Pruébalo en un chat nuevo

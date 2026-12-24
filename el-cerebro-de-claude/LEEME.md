@@ -4,7 +4,7 @@ Le cuentas algo a Claude en un chat, él lo apunta en una ficha de tu carpeta **
 
 ## Qué necesitas
 - La app de Claude para Mac o Windows, pestaña **Code**, con plan de pago.
-- Tu carpeta **Cerebro** ya creada (paso 2 del manual). Este paquete no la crea.
+- Tu carpeta **Cerebro** ya creada (el encargo del SOP la crea en su paso B). Este paquete no la crea.
 
 ## Instalar
 Descomprime el ZIP y pega esto en Claude (pestaña Code):

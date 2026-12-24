@@ -36,5 +36,8 @@ Di **«Conecta mi cuenta de Google»**. Pegas tres archivos en un proyecto tuyo 
 - A la lista solo sale cuando dices que sí a un número de personas. De 10 en 10, con un tope de 100 al día, sin repetir.
 - Sin seguimiento de aperturas ni de clics.
 
+## Quitarlo
+Cierra el panel y borra dos carpetas de tu usuario: `.claude/skills/carta-semanal` y `mi-carta`. En `mi-carta/datos` está tu práctica: cópiala antes si la quieres. Si conectaste Google, el proyecto «Mi carta» y su hoja siguen en tu cuenta hasta que los borres allí.
+
 ## Lo que no hace
 No hay varias secuencias ni lienzo de flujos, ni «baja de un clic» dentro de Gmail. Las respuestas «baja» las das tú de baja en el panel. No es asesoramiento legal: tu texto de privacidad y a quién puedes escribir son cosa tuya.

@@ -213,6 +213,13 @@ await prueba('abrir.command sirve el panel de páginas sueltas', async () => {
     assert.match(await (await fetch(/Tu calendario: (\S+)/.exec(t)[1].replace('localhost', '127.0.0.1') + '/')).text(), /<title>Mi panel/);
   } finally { p.kill(); }
 });
+await prueba('poner con --puerto lo recuerdan abrir.command y abrir.cmd', async () => {
+  const d = temporal();
+  let r = await correr([path.join(SCRIPTS, 'poner.mjs'), '--puerto', '4721', d]); assert.equal(r.code, 0, r.t);
+  assert.match(fs.readFileSync(path.join(d, 'calendario/abrir.command'), 'utf8'), /servidor\.mjs --puerto 4721 --abrir/);
+  assert.match(fs.readFileSync(path.join(d, 'calendario/abrir.cmd'), 'utf8'), /servidor\.mjs --puerto 4721 --abrir/);
+  r = await correr([path.join(SCRIPTS, 'poner.mjs'), d, '--puerto', 'x']); assert.equal(r.code, 2, r.t);
+});
 await prueba('preparar la dirección y la llave sin enseñarlas, y el estado cuenta las citas', async () => {
   const prep = path.join(SCRIPTS, 'preparar.mjs'), privada = path.join(casa, '.config', 'calendario-en-tu-app');
   let r = await correr([prep, 'direccion']); assert.equal(r.code, 0, r.t); assert.match(r.t, /pegadas: 0/);

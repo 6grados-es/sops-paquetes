@@ -75,7 +75,7 @@ async function preguntar(q) {
   const n = document.createElement('div'); n.className = 'ia'; n.textContent = 'Buscando en los documentos…'; $('#col').append(n); abajo();
   try {
     const r = await api({ r: 'preguntar' }, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pregunta: q, historia }) });
-    if (!r.ok) { if (r.status === 401) salir(); throw new Error((await r.json()).error); }
+    if (!r.ok) { const { error } = await r.json(); if (r.status === 401) salir(error); throw new Error(error); }
     const lector = r.body.getReader(), dec = new TextDecoder();
     let resto = '', vivo = '', acabado = false;
     for (;;) {
@@ -120,7 +120,7 @@ async function abrir(id) {
   } catch { hoja.innerHTML = `<pre>${esc(d.texto)}</pre>`; }
 }
 
-function salir() { codigo = ''; localStorage.removeItem('mi-ia-codigo'); $('#puerta').hidden = false; $('#main').hidden = true; }
+function salir(aviso) { codigo = ''; localStorage.removeItem('mi-ia-codigo'); if (aviso) { const p = $('#puerta p'); p.textContent = aviso; p.className = 'error'; } $('#puerta').hidden = false; $('#main').hidden = true; }
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');

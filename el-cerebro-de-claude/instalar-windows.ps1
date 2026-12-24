@@ -78,7 +78,7 @@ function Es-Cerebro($d) {
 if (-not $Carpeta) {
   $sitios = @($env:OneDrive, $env:OneDriveConsumer, $env:OneDriveCommercial)
   foreach ($letra in 'G', 'H', 'I', 'J', 'K') { foreach ($u in 'Mi unidad', 'My Drive') { $sitios += "${letra}:\$u" } }
-  foreach ($u in 'iCloudDrive', 'Mi unidad', 'My Drive', 'Google Drive', 'Documents', 'Desktop') { $sitios += (Join-Path $casa $u) }
+  foreach ($u in 'iCloudDrive', 'iCloud Drive', 'Mi unidad', 'My Drive', 'Google Drive', 'Documents', 'Desktop') { $sitios += (Join-Path $casa $u) }
   $sitios += [Environment]::GetFolderPath('MyDocuments')
   $sitios += [Environment]::GetFolderPath('Desktop')
   $sitios += $casa
@@ -89,7 +89,7 @@ if (-not $Carpeta) {
     if ((Es-Cerebro $d) -and ($hay -notcontains $d)) { $hay += $d }
   }
   if ($hay.Count -eq 0) {
-    Write-Host 'No encuentro tu carpeta Cerebro. Primero hay que crearla (paso 2 del manual).'
+    Write-Host 'No encuentro tu carpeta Cerebro. Primero hay que crearla con su instalador (paso B del encargo).'
     Write-Host 'Si ya la tienes en otro sitio, repite con: -Conectar -Carpeta "<ruta>"'
     exit 2
   }

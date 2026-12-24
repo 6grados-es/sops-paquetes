@@ -31,7 +31,7 @@ Acaba preguntando qué números apagas y para. Con la respuesta, `apagar a b=nam
 
 Apaga así también las dudosas que ella quiera probar a no tener. Las de complementos se apagan con `/plugin` y las de claude.ai, en claude.ai.
 
-**4. Las que se pisan.** Antes de cambiar ningún texto, escribe las frases de prueba y guárdalas en `frases.json`, en la carpeta `repaso-skills` de donde están las copias: para cada skill encendida, tres peticiones como las diría ella, con las palabras con las que la pide (las de su descripción), y para cada par que se anuncie parecido, una que dude entre las dos. Pide a un subagente que, viendo solo nombres y descripciones (`inventario --json`, sin las apagadas), diga cuál usaría en cada petición, y apunta los aciertos: es el «antes». Donde falle, añade a una de las descripciones cuándo no es ella, o propón apagar una. Los cambios de texto van como en el paso 5.
+**4. Las que se pisan.** Antes de cambiar ningún texto, escribe las frases de prueba y guárdalas en `frases.json`, en la carpeta `repaso-skills` de donde están las copias: para cada skill encendida (en `on`), tres peticiones como las diría ella, con las palabras con las que la pide (las de su descripción; al menos una dicha de otra forma, sin copiar la frase entre comillas), y para cada par que se anuncie parecido, una que dude entre las dos. Formato: `[{"frase": "…", "skill": "…"}]`. Pide a un subagente que, viendo solo nombres y descripciones (`inventario --json`, sin las apagadas), diga cuál usaría en cada petición, y apunta los aciertos: es el «antes». Donde falle, añade a una de las descripciones cuándo no es ella, o propón apagar una. Los cambios de texto van como en el paso 5.
 
 **5. Recortar.** Dos cosas, en este orden.
 
@@ -41,7 +41,7 @@ Apaga así también las dudosas que ella quiera probar a no tener. Las de comple
 
 `frenos a b c` enseña antes y después, los frenos y las palabras que se caen: míralos uno a uno y devuelve lo que sea un freno o una forma de pedirla. Después repite **las mismas frases** de `frases.json` con `inventario --json --con-copias`. Donde acierte menos que antes, devuelve palabras a esa descripción y repite. Enséñale por cada skill el antes y el después, cuánto baja y los aciertos de antes y de ahora. Solo con su sí, `aplicar a b c --si`: un `deshacer` las devuelve todas. El sí es el que da **después** de ver el antes y el después: que pidiera acortarlas, tenga prisa o no pueda contestar no lo es. Entonces acaba tu turno con las copias hechas y sin aplicar.
 
-*El cuerpo después*, solo de las que pesan y se usan. `preparar nombre --de-nuevo` (así la copia no arrastra una descripción que no aceptó; la anterior se guarda) y trabaja en ella. A cada línea, cinco preguntas:
+*El cuerpo después*, solo de las que pesan y se usan, y solo cuando las descripciones ya están aplicadas o descartadas: con ellas sin contestar, un sí posterior aplicaría el recorte sin probar. `preparar nombre --de-nuevo` (así la copia no arrastra una descripción que no aceptó; la anterior se guarda) y trabaja en ella. A cada línea, cinco preguntas:
 
 | Pregunta | Si es que sí |
 |---|---|
@@ -57,14 +57,14 @@ Después `frenos nombre`: compara las frases de «no», «nunca» y «antes de»
 
 **6. Probar** el recorte del cuerpo. Antes de lanzar nada, escribe tres a cinco cosas que demuestran que la tarea sale bien, sacadas de lo que la skill pide. Elige una petición real con datos inventados. Lanza dos subagentes: uno lee la skill de verdad y otro la copia; que no envíen, paguen ni borren nada, solo escriban lo que harían. Repite al menos dos veces y pide a un tercero que puntúe sin saber cuál es cuál. Enseña las notas y el antes y después.
 
-Si la copia va igual o mejor, con su sí: `aplicar nombre --si`. Si avisa de que la skill ha cambiado mientras tanto, `preparar nombre --de-nuevo` y recorta sobre lo nuevo. Si va peor, devuelve la línea del criterio que falló y vuelve a probar. Sin subagentes, haz las dos pruebas en dos chats nuevos con ella. Es una prueba pequeña: dile que demuestra «no he visto que empeore», no más.
+Si la copia va igual o mejor, con su sí: `aplicar nombre --si`. Si avisa de que la skill ha cambiado mientras tanto, `preparar nombre --de-nuevo` y recorta sobre lo nuevo. Si va peor, devuelve la línea del criterio que falló y vuelve a probar. Guarda las cosas a comprobar en `repaso-skills/criterios.md`. Sin subagentes no recortes texto (las descripciones se quedan sin probar, y sin ellas resueltas el cuerpo no se toca): dale las peticiones para pegarlas en chats nuevos. Es una prueba pequeña: dile que demuestra «no he visto que empeore», no más.
 
 ## Que no vuelva a crecer
 
 Cierra proponiendo estas cuatro reglas y, con su sí, `tope fijar`:
 
 1. **Cada fallo tiene cuatro salidas**: se edita una regla, se quita una, nace una nueva (solo si ninguna lo cubre) o se descarta. Apúntalo en el archivo de tropiezos que crea `tope fijar`.
-2. **Un tope que mide una máquina**: `tope` avisa de la que se pasa. Para meter algo, se saca o se junta algo.
+2. **Un tope que mide una máquina**: `tope` avisa de la que se pasa; míralo en cada repaso, que solo no se lanza. Para meter algo, se saca o se junta algo.
 3. **Lo que no admite excepciones, a un guion o gancho**, y deja de explicarse en la skill.
 4. **Con cada modelo nuevo, otro repaso** con prueba. Solo vuelve lo que haga falta.
 
@@ -72,4 +72,4 @@ Cierra proponiendo estas cuatro reglas y, con su sí, `tope fijar`:
 
 ## Volver atrás
 
-`deshacer` revierte el último `apagar` o `aplicar`; repetido, los anteriores. Si la skill se tocó después, no cambia nada y lo dice: con su sí, `deshacer --si`. Las copias quedan en `~/.claude/repaso-skills/copias/`.
+`deshacer` revierte el último `apagar` o `aplicar`; repetido, los anteriores. Ante «deshaz el repaso», cuenta en `repaso-skills/cambios.json` los cambios de ese repaso (por la fecha) y repite `deshacer` esas veces. Los topes no cambian ninguna skill y se quedan. Si la skill se tocó después, no cambia nada y lo dice: con su sí, `deshacer --si`. Las copias quedan en `~/.claude/repaso-skills/copias/`.
