@@ -24,14 +24,14 @@ function Vuelta([string]$dir, [string]$etiqueta) {
   $cop = Get-ChildItem (Join-Path $env:USERPROFILE '.claude\repaso-skills') -Recurse -Filter SKILL.md | Where-Object { $_.FullName -notmatch '\\copias\\' -and $_.FullName -match 'presupuestos' } | Select-Object -First 1
   Comprueba "$etiqueta · preparar deja una copia de trabajo" { "$($cop.FullName)"; [bool]$cop }
   if ($cop) {
-    $t = Leer $cop.FullName
-    $t = $t -replace '(?m)^description: .*$', 'description: Presupuestos de reforma. «hazme el presupuesto», «cuánto cuesta el baño», «prepara la oferta». Nunca lo envíes sin mi sí.'
-    [IO.File]::WriteAllText($cop.FullName, $t)
+    $txt = Leer $cop.FullName
+    $txt = $txt -replace '(?m)^description: .*$', 'description: Presupuestos de reforma. «hazme el presupuesto», «cuánto cuesta el baño», «prepara la oferta». Nunca lo envíes sin mi sí.'
+    [IO.File]::WriteAllText($cop.FullName, $txt)
   }
   Orden "node $g frenos presupuestos" -En $proy
   Orden "node $g inventario --json --con-copias" -En $proy -Contiene 'Presupuestos de reforma'
   Orden "node $g aplicar presupuestos --si" -En $proy
-  Comprueba "$etiqueta · la descripción nueva queda con tildes bien" { $t = Leer (Join-Path $env:USERPROFILE '.claude\skills\presupuestos\SKILL.md'); ($t -split "`n")[2]; $t.Contains('cuánto cuesta el baño') -and $t.Contains('Nunca lo envíes') }
+  Comprueba "$etiqueta · la descripción nueva queda con tildes bien" { $txt = Leer (Join-Path $env:USERPROFILE '.claude\skills\presupuestos\SKILL.md'); ($txt -split "`n")[2]; $txt.Contains('cuánto cuesta el baño') -and $txt.Contains('Nunca lo envíes') }
   Orden "node $g tope fijar" -En $proy
   Orden "node $g tope" -En $proy -Espera 0, 1
   Orden "node $g deshacer" -En $proy

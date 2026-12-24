@@ -47,7 +47,7 @@ function Vuelta([string]$dir, [string]$etiqueta, [int]$puerto) {
   Orden "$c enviar $id --si $num --sello $sello" -Contiene 'Práctica'
   Orden "$c baja nueva@ejemplo.com" -Contiene 'De baja'
   Orden "$c volver nueva@ejemplo.com `"lo pidió por teléfono`"" -Contiene 'Sin permiso'
-  Orden "$c parar $id"
+  Orden "$c parar $id" -Titulo "$c parar (una que ya salió: lo dice y sale con 1)" -Espera 1 -Contiene 'no está saliendo'
   Web "$u/api/hacer" -Metodo POST -Cuerpo '{"accion":"panel","datos":{}}' -Contiene 'Begoña Muñoz', 'Núria' -Titulo "$etiqueta · el panel enseña Begoña Muñoz y Núria bien escritas"
   Orden "$c estado" -Contiene 'Carta'
   Orden "$c google" -Contiene 'Nucleo.gs'

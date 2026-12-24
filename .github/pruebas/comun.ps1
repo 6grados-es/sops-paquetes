@@ -6,6 +6,7 @@ $script:n = 0
 $script:filas = New-Object System.Collections.Generic.List[string]
 $script:fallos = New-Object System.Collections.Generic.List[string]
 $T = Join-Path $env:RUNNER_TEMP 'prueba'
+Set-Variable -Name T -Option ReadOnly
 $Raro = Join-Path $T 'Carpeta de José Muñoz'
 $Des = Join-Path $T 'descargas'
 foreach ($d in $T, $Raro, $Des) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
@@ -59,7 +60,7 @@ function Fondo([string]$exe, [string]$argumentos, [string]$en = $Des) {
 function Parar($p) { if ($p) { & taskkill.exe /T /F /PID $p.Id 2>$null | Out-Null; Start-Sleep -Milliseconds 700 } }
 # Pide una página local: responde, declara utf-8, contiene los textos y no trae letras rotas.
 function Web {
-  param([string]$Url, [string[]]$Contiene = @(), [string]$Titulo, [string]$Metodo = 'GET', [string]$Cuerpo, [hashtable]$Cabeceras, [int]$Espera = 25, [switch]$SinCharset)
+  param([string]$Url, [string[]]$Contiene = @(), [string]$Titulo, [string]$Metodo = 'GET', [string]$Cuerpo, [hashtable]$Cabeceras, [int]$Espera = 25, [switch]$SinCharset, [switch]$Binario)
   if (-not $Titulo) { $Titulo = "$Metodo $Url" }
   $limite = (Get-Date).AddSeconds($Espera); $r = $null; $err = ''
   do {
@@ -76,9 +77,9 @@ function Web {
   $tipo = "$($r.Headers['Content-Type'])"
   $mal = @()
   if (-not $SinCharset -and $tipo -notmatch 'utf-8') { $mal += 'no declara utf-8' }
-  if ($txt.Contains([string][char]0xFFFD) -or $txt -cmatch 'Ã[¡©­³º±]') { $mal += 'letras rotas' }
+  if (-not $Binario -and ($txt.Contains([string][char]0xFFFD) -or $txt -cmatch 'Ã[¡©­³º±]')) { $mal += 'letras rotas' }
   foreach ($c in $Contiene) { if (-not $txt.Contains($c)) { $mal += "falta «$c»" } }
-  $muestra = @([regex]::Matches($txt, '[^<>"''\r\n]{0,30}[áéíóúñÁÉÍÓÚÑ¿][^<>"''\r\n]{0,30}') | Select-Object -First 2 | ForEach-Object { $_.Value.Trim() }) -join ' · '
+  $muestra = if ($Binario) { $txt.Substring(0, [Math]::Min(8, $txt.Length)) } else { @([regex]::Matches($txt, '[^<>"''\r\n]{0,30}[áéíóúñÁÉÍÓÚÑ¿][^<>"''\r\n]{0,30}') | Select-Object -First 2 | ForEach-Object { $_.Value.Trim() }) -join ' · ' }
   Anotar $Titulo "$($r.StatusCode) $tipo · $($txt.Length) letras · $muestra $(if ($mal) { '· ' + ($mal -join '; ') })" ($mal.Count -eq 0) "$($r.StatusCode)"
 }
 function Cabecera {

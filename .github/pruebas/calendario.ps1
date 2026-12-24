@@ -24,7 +24,7 @@ function Vuelta([string]$dir, [string]$etiqueta, [int]$puerto) {
   # abrir.cmd tal como lo deja poner.mjs
   $p = Fondo 'cmd.exe' "/c `"`"$app\calendario\abrir.cmd`"`"" $app
   Web "http://localhost:4710/" @('Panel de Begoña, año nuevo') -Titulo "$etiqueta · abrir.cmd: la página de mi aplicación"
-  Web "http://localhost:4710/calendario" @('Panel de Begoña') -Titulo "$etiqueta · /calendario (sirve la web)" -Espera 5 -SinCharset
+  Web "http://localhost:4710/calendario" @('<title>Mi calendario</title>') -Titulo "$etiqueta · /calendario (la pantalla del módulo)" -Espera 5
   Web "http://localhost:4710/api/calendario/pantalla.js" @('Conectar') -Titulo "$etiqueta · pantalla.js"
   Web "http://localhost:4710/api/calendario" -Titulo "$etiqueta · /api/calendario con la llave sin conectar"
   Orden 'node calendario/servidor.mjs --web . ' -En $app -Titulo "$etiqueta · encenderlo dos veces avisa de puerto ocupado" -Espera 1 -Contiene 'ocupado' -Segundos 30

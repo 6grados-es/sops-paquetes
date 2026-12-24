@@ -1,6 +1,8 @@
 ﻿. "$PSScriptRoot\comun.ps1"
 Cabecera
 $zip = 'https://github.com/6grados-es/plataforma/archive/refs/heads/main.zip'
+# Node donde lo deja su instalador en un ordenador normal (la ruta cuenta: schtasks admite 261 letras)
+$env:Path = 'C:\Program Files\nodejs;' + $env:Path
 $hoy = (Get-Date).ToString('yyyy-MM-dd'); $man = (Get-Date).AddDays(1).ToString('yyyy-MM-dd')
 
 function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
@@ -30,26 +32,26 @@ function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
   $md = (Leer "$PSScriptRoot\tareas-SKILL.md").Replace('RUTA_SKILL', $sk).Replace('WEB', $u)
   [IO.File]::WriteAllText("$sk\SKILL.md", $md); [IO.File]::WriteAllText("$sk\plataforma.txt", $pla)
   Copy-Item -LiteralPath "$PSScriptRoot\tareas-tarea.mjs" -Destination "$sk\tarea.mjs" -Force
-  $t = "node `"$sk/tarea.mjs`""
-  Orden "$t ver" -En $dir -Contiene 'HOY ES'
-  Orden "$t nueva 'Yo · Llamar a la gestoría por el «IVA» de Begoña · 5 min' $man" -En $dir -Contiene 'gestoría'
+  $tar = "node `"$sk/tarea.mjs`""
+  Orden "$tar ver" -En $dir -Contiene 'HOY ES'
+  Orden "$tar nueva 'Yo · Llamar a la gestoría por el «IVA» de Begoña · 5 min' $man" -En $dir -Contiene 'gestoría'
   $id = [regex]::Match($script:ultima, '[0-9a-f]{8}-[0-9a-f-]{27}').Value
-  Orden "$t nueva 'Prueba · 5 min'" -En $dir -Contiene 'Apuntada'
+  Orden "$tar nueva 'Prueba · 5 min'" -En $dir -Contiene 'Apuntada'
   $id2 = [regex]::Match($script:ultima, '[0-9a-f]{8}-[0-9a-f-]{27}').Value
   Web "$u/api/tareas" @('Prueba · 5 min') -Titulo "$etiqueta · la web ve la tarea de hoy"
   Web "$u/api/tareas/proximos" @('gestoría por el «IVA» de Begoña') -Titulo "$etiqueta · la web ve la de mañana, con tildes"
-  Orden "$t fecha $id sin" -En $dir
-  Orden "$t nombre $id 'Espero de Iñaki · respuesta · 5 min'" -En $dir
-  Orden "$t fecha $id $hoy" -En $dir
-  Orden "$t hecha $id" -En $dir
-  Orden "$t reabrir $id" -En $dir
+  Orden "$tar fecha $id sin" -En $dir
+  Orden "$tar nombre $id 'Espero de Iñaki · respuesta · 5 min'" -En $dir
+  Orden "$tar fecha $id $hoy" -En $dir
+  Orden "$tar hecha $id" -En $dir
+  Orden "$tar reabrir $id" -En $dir
   Web "$u/api/tareas" @('Espero de Iñaki') -Titulo "$etiqueta · tras renombrar y reabrir"
-  Orden "$t quitar $id2" -En $dir
-  Orden "$t recuperar $id2" -En $dir
-  Orden "$t quitar $id2" -En $dir
-  Orden "$t ver" -En $dir -Contiene 'QUITADAS'
+  Orden "$tar quitar $id2" -En $dir
+  Orden "$tar recuperar $id2" -En $dir
+  Orden "$tar quitar $id2" -En $dir
+  Orden "$tar ver" -En $dir -Contiene 'QUITADAS'
   Parar $p
-  Orden "$t nueva 'Con la web apagada · 5 min' $man" -Titulo "$etiqueta · apuntar con la web apagada" -En $dir -Contiene 'Apuntada'
+  Orden "$tar nueva 'Con la web apagada · 5 min' $man" -Titulo "$etiqueta · apuntar con la web apagada" -En $dir -Contiene 'Apuntada'
   # El doble clic de «Abrir plataforma»
   $p = Fondo 'cmd.exe' "/c `"`"$pla\Abrir plataforma.bat`"`"" $pla
   Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · doble clic en «Abrir plataforma.bat»"
@@ -66,5 +68,13 @@ $casa = $env:USERPROFILE
 Vuelta $Des 'vuelta 1' 'Plataforma'
 Usuario (Join-Path $Raro 'usuario María Ibáñez'); Vuelta $Raro 'vuelta 2 (espacios y tildes)' 'Plataforma-tareas'
 Usuario $casa
+# Hasta qué largo de nombre de usuario cabe el arranque en el /TR de schtasks, con la orden tal como la escribe servidor.mjs
+Comprueba 'arranque: nombre de usuario más largo que cabe en schtasks (261 letras) con Plataforma en su carpeta' {
+  $node = 'C:\Program Files\nodejs\node.exe'
+  $caben = 0
+  foreach ($n in 1..30) { $dir = 'C:\Users\' + ('a' * $n) + '\Plataforma'; $o = "powershell -NoProfile -WindowStyle Hidden -Command `"Start-Process -WindowStyle Hidden -FilePath '$node' -ArgumentList '\`"$dir\servidor.mjs\`"' -WorkingDirectory '$dir'`""; if ($o.Length -le 261) { $caben = $n } }
+  "caben hasta $caben letras de nombre de usuario"
+  $caben -ge 20
+}
 Prueba-Winget 'winget install OpenJS.NodeJS.LTS --source winget --accept-source-agreements --accept-package-agreements'
 Fin

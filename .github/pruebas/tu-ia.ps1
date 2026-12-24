@@ -3,9 +3,10 @@ Cabecera
 $zip = 'https://github.com/6grados-es/sops-paquetes/raw/main/zip/tu-ia.zip'
 # Claude Code como lo instala quien no lo tiene (sin entrar en ninguna cuenta)
 Orden 'irm https://claude.ai/install.ps1 | iex' -Titulo 'instalar Claude Code: irm https://claude.ai/install.ps1 | iex' -Segundos 300
-$env:Path += ";$env:USERPROFILE\.local\bin"
 Orden '$env:Path = [Environment]::GetEnvironmentVariable(''Path'',''Machine'') + '';'' + [Environment]::GetEnvironmentVariable(''Path'',''User''); claude --version' -Titulo 'recargar el PATH como dice el encargo y claude --version'
-Orden 'claude --version'
+Orden '$env:Path += ";$env:USERPROFILE\.local\bin"; claude --version' -Titulo 'añadir .local\bin al PATH (apartado «Si algo no sale») y claude --version' -Contiene 'Claude Code'
+
+$env:Path += ";$env:USERPROFILE\.local\bin"
 
 function Vuelta([string]$dir, [string]$etiqueta, [int]$puerto) {
   Write-Host "######## $etiqueta · descarga en $dir · usuario $env:USERPROFILE"
@@ -32,7 +33,7 @@ function Vuelta([string]$dir, [string]$etiqueta, [int]$puerto) {
   $j = $null; try { $j = Get-Content -Raw -Encoding UTF8 "$ia\corpus\indice.json" | ConvertFrom-Json } catch {}
   $d = $j.docs | Where-Object { $_.titulo -like '*riego*' } | Select-Object -First 1
   Web "$u/api/ia?r=trozo&id=$([uri]::EscapeDataString($d.id))" @('riego') -Titulo "$etiqueta · la cita abre su página ($($d.id))"
-  Web "$u/api/ia?r=trozo&id=$([uri]::EscapeDataString($d.id))&pdf=1" @('%PDF') -Titulo "$etiqueta · la página suelta en PDF" -SinCharset
+  Web "$u/api/ia?r=trozo&id=$([uri]::EscapeDataString($d.id))&pdf=1" @('%PDF') -Titulo "$etiqueta · la página suelta en PDF" -SinCharset -Binario
   Web "$u/pdfjs/pdf.min.mjs" -Titulo "$etiqueta · pdfjs" -SinCharset
   Parar $p; $env:PUERTO = $null
   Orden 'node ia.mjs preguntar "¿Cada cuánto riego la lavanda?"' -Titulo "$etiqueta · preguntar sin sesión de Claude: avisa y se entiende" -En $ia -Espera 1
@@ -52,7 +53,7 @@ $casa = $env:USERPROFILE
 Usuario (Join-Path $T 'u'); Vuelta $Des 'vuelta 1' 4812
 Usuario (Join-Path $Raro 'usuario María Ibáñez'); Vuelta $Raro 'vuelta 2 (espacios y tildes)' 4813
 Usuario $casa
-Orden 'npx --version' -Titulo 'npx con la política de un Windows recién puesto (Restricted)' -Restringida
+Orden 'npx --version' -Titulo 'npx con la política de un Windows recién puesto (Restricted): falla, por eso el encargo dice npx.cmd' -Restringida -Espera 1
 Orden 'npx.cmd --version' -Titulo 'npx.cmd con la política Restricted' -Restringida
 Instalar-Combinaciones 'tu-ia' @((Get-Command node).Source, $env:NODE_PREVIO)
 Probar-Arreglo 'tu-ia'
