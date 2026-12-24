@@ -33,8 +33,13 @@ if ($esc -eq 'node22-limpio') {
   $quitar = @($todas | Where-Object { $_ -match $patron } | ForEach-Object { $_.TrimEnd('\') } | Select-Object -Unique)
 }
 # PATH como lo vería una aplicación recién abierta: máquina + usuario, sin lo que GitHub traía y un PC limpio no.
+# El PATH de usuario guarda %USERPROFILE%: se lee sin expandir y se resuelve con el perfil de verdad y con el de la prueba.
+$perfil = $env:USERPROFILE
 function Nuevo-Path {
-  $p = @((Split-Path $script:nodo)) + ([Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User') -split ';')
+  $k = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment')
+  $u = "$($k.GetValue('Path', '', 'DoNotExpandEnvironmentNames'))"; $k.Close()
+  $usuario = @($u -replace '(?i)%USERPROFILE%', $perfil) + @([Environment]::ExpandEnvironmentVariables($u)) -join ';'
+  $p = @((Split-Path $script:nodo)) + ([Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + $usuario -split ';')
   ($p | Where-Object { $_ -and ($quitar -notcontains $_.TrimEnd('\')) } | Select-Object -Unique) -join ';'
 }
 if ($esc -eq 'node22-limpio') {
@@ -112,6 +117,15 @@ Orden 'node motor/manual.mjs panel' -Titulo 'segundo panel con el puerto ocupado
 $p2 = Fondo 'node' 'motor/manual.mjs panel 4801' $M
 Web 'http://127.0.0.1:4801/' -Contiene 'encargo' -Titulo 'node motor/manual.mjs panel 4801'
 Parar $p2
+
+# --- ordenes.py con un manual que sí trae órdenes (el del ejemplo no trae ninguna)
+$ow = Join-Path $tmp 'ordenes-win'; New-Item -ItemType Directory -Force $ow | Out-Null
+$sin = New-Object Text.UTF8Encoding($false)
+[IO.File]::WriteAllText("$ow\web.json", '{"id":"ordenes-win","pdf":"ordenes-win.pdf"}', $sin)
+[IO.File]::WriteAllText("$ow\afirmaciones.json", '[]', $sin)
+[IO.File]::WriteAllText("$ow\ordenes-win.md", "## Página 1`nEn Windows abre PowerShell desde el menú Inicio. Instala Node:`n``````powershell`nwinget install -e --id OpenJS.NodeJS.LTS --source winget`n```````n## Página 2`nComprueba:`n``````powershell`nnode --version`nmkdir mi-carpeta`ncd mi-carpeta`n```````n", $sin)
+Orden "python `"$SK\manual-juez\scripts\ordenes.py`" `"$ow`"" -Titulo 'python ordenes.py sobre un manual con winget, node --version, mkdir y cd' -En $M -Espera 0, 1
+Comprueba 'ordenes.py no inventa fallos en órdenes buenas de Windows' { $o = $script:ultima; (($o -split "`n") | Where-Object { $_.Trim() } | Select-Object -First 4) -join ' / '; ($o -match '\d+ órdenes revisadas: 0') }
 
 # --- los guiones de manual-crear, sobre un manual nuevo con tildes
 $C = "$SK\manual-crear"; $J = "$SK\manual-juez"

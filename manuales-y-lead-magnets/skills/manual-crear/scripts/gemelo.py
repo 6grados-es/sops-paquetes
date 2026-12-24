@@ -8,6 +8,7 @@ El texto de los dibujos sale como [Dibujo: …]; el pie de página no sale; los 
 import argparse, re, sys
 from html.parser import HTMLParser
 from pathlib import Path
+[s.reconfigure(encoding="utf-8") for s in (sys.stdout, sys.stderr)]  # Windows: cp1252
 
 import marca
 

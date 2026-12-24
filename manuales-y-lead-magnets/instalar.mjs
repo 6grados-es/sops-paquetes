@@ -23,12 +23,14 @@ const hay = (orden, args = ["--version"], bien = [0]) => { const r = spawnSync(o
 const corre = (orden, args) => spawnSync(orden, args, { stdio: "inherit", shell: win }).status === 0;
 
 // 1 · Python y poppler (pdftotext y compañía)
-const faltan = () => [!hay(win ? "python" : "python3") && "python", !hay("pdftotext", ["-v"], [0, 99]) && "poppler"].filter(Boolean);
+// poppler entero: Git para Windows trae su propio pdftotext sin pdfinfo, pdftoppm, pdfseparate ni pdfunite
+const poppler = () => ["pdftotext", "pdfinfo", "pdftoppm", "pdfseparate", "pdfunite"].every((x) => hay(x, ["-v"], [0, 99]));
+const faltan = () => [!hay(win ? "python" : "python3") && "python", !poppler() && "poppler"].filter(Boolean);
 if (faltan().length) {
   console.log(`Falta: ${faltan().join(" y ")}. Lo instalo.`);
-  if (win) for (const x of faltan()) corre("winget", ["install", "-e", "--id", x === "python" ? "Python.Python.3.13" : "oschwartz10612.Poppler"]);
+  if (win) for (const x of faltan()) corre("winget", ["install", "-e", "--id", x === "python" ? "Python.Python.3.13" : "oschwartz10612.Poppler", "--source", "winget"]);
   else if (process.platform === "darwin" && hay("brew")) corre("brew", ["install", ...faltan()]);
-  if (faltan().length) para(`falta ${faltan().join(" y ")}. Instálalo y vuelve a pasar el instalador:\n  Mac: brew install python poppler   (Homebrew: https://brew.sh)\n  Windows: winget install -e --id Python.Python.3.13; winget install -e --id oschwartz10612.Poppler   (y abre otra ventana)\n  Linux: sudo apt install python3 poppler-utils`);
+  if (faltan().length) para(`falta ${faltan().join(" y ")}. Instálalo y vuelve a pasar el instalador:\n  Mac: brew install python poppler   (Homebrew: https://brew.sh)\n  Windows: winget install -e --id Python.Python.3.13 --source winget; winget install -e --id oschwartz10612.Poppler --source winget   (y abre otra ventana)\n  Linux: sudo apt install python3 poppler-utils`);
 }
 
 // 1 bis · tesseract con español e inglés: lee lo que hay dentro de las capturas para que no se cuele un dato privado
@@ -40,9 +42,9 @@ const tess = () => {
 };
 if (!tess()) {
   console.log("Falta Tesseract (con español). Lo instalo.");
-  if (win) corre("winget", ["install", "-e", "--id", "UB-Mannheim.TesseractOCR"]);
+  if (win) corre("winget", ["install", "-e", "--id", "UB-Mannheim.TesseractOCR", "--source", "winget"]);
   else if (process.platform === "darwin" && hay("brew")) corre("brew", ["install", "tesseract", "tesseract-lang"]);
-  if (!tess()) console.log("AVISO: sin Tesseract con spa y eng, el juez no aprobará un manual con capturas.\n  Mac: brew install tesseract tesseract-lang\n  Windows: winget install -e --id UB-Mannheim.TesseractOCR (marca «Spanish»)\n  Linux: sudo apt install tesseract-ocr tesseract-ocr-spa");
+  if (!tess()) console.log("AVISO: sin Tesseract con spa y eng, el juez no aprobará un manual con capturas.\n  Mac: brew install tesseract tesseract-lang\n  Windows: winget install -e --id UB-Mannheim.TesseractOCR --source winget (marca «Spanish»)\n  Linux: sudo apt install tesseract-ocr tesseract-ocr-spa");
 }
 
 // 2 · las skills y el agente

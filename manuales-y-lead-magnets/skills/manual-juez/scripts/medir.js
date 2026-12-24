@@ -201,7 +201,7 @@ function contenidoPagina(ch) {
   try { sh('pdftoppm', ['-r', '150', '-png', pdf, path.join(tmp, 'p')]); // también en las vueltas web: una captura privada no llega a versiones/
     if (hayT) ocr = fs.readdirSync(tmp).filter(f => f.endsWith('.png')).sort().map(f => sh(TESS, [path.join(tmp, f), '-', '-l', 'spa+eng']));
     else if (/<img\b|<image\b|background(-image)?\s*:[^;"}]*url\(/i.test(fs.readFileSync(html, 'utf8'))) throw new Error('sin Tesseract');
-  } catch { falla(true, 'I', 'capturas sin comprobar: falta Tesseract con spa y eng (Mac: brew install tesseract tesseract-lang · Windows: winget install -e --id UB-Mannheim.TesseractOCR, marcando «Spanish»)'); }
+  } catch { falla(true, 'I', 'capturas sin comprobar: falta Tesseract con spa y eng (Mac: brew install tesseract tesseract-lang · Windows: winget install -e --id UB-Mannheim.TesseractOCR --source winget, marcando «Spanish»)'); }
 
   // J · acabado
   m.forEach(pg => {

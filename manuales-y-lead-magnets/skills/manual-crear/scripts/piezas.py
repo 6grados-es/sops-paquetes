@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """piezas.py lista | piezas.py iguales <html>. Dice qué piezas hay y cuáles de un manual siguen como la original (salvo huecos)."""
 import json, pathlib, re, sys
+[s.reconfigure(encoding="utf-8") for s in (sys.stdout, sys.stderr)]  # Windows: cp1252
 
 PIEZAS = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'piezas'
 BLOQUE = re.compile(r'<!-- pieza:([\w-]+) -->(.*?)<!-- /pieza:\1 -->', re.S)
