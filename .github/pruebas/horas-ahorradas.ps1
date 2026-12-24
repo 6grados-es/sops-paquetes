@@ -9,6 +9,7 @@ function Vuelta([string]$dir, [string]$etiqueta) {
   Orden "curl.exe -fL -o horas-ahorradas.zip $zip" -En $dir
   Orden 'Expand-Archive -LiteralPath horas-ahorradas.zip -DestinationPath . -Force' -En $dir
   Orden 'node horas-ahorradas/instalar.mjs' -En $dir -Contiene 'Instalada:'
+  Si-No-Instalo (Join-Path $dir 'horas-ahorradas\skills\horas-ahorradas') (Join-Path $env:USERPROFILE '.claude\skills\horas-ahorradas')
   Orden "node $g demo" -En $dir -Contiene '20 h 20'
   $ej = Join-Path $env:USERPROFILE 'mis-horas-ahorradas\ejemplo\mis-horas.html'
   Comprueba "$etiqueta · la página del ejemplo existe, declara utf-8 y se lee con tildes" { $t = Leer $ej; "$ej · $($t.Length) letras"; ($t -match '(?i)charset=.?utf-8') -and ($t -match '[áéíóúñ]') -and -not ($t -cmatch 'Ã[¡©³º±]') -and $t.Contains('20 h 20') }
@@ -36,12 +37,14 @@ function Vuelta([string]$dir, [string]$etiqueta) {
   Comprueba "$etiqueta · quitada la skill, las semanas siguen" { (-not (Test-Path -LiteralPath (Join-Path $env:USERPROFILE '.claude\skills\horas-ahorradas'))) -and (Test-Path -LiteralPath (Join-Path $env:USERPROFILE 'mis-horas-ahorradas')) }
 }
 $casa = $env:USERPROFILE
-$env:USERPROFILE = Join-Path $T 'u'; New-Item -ItemType Directory -Force $env:USERPROFILE | Out-Null
+Usuario (Join-Path $T 'u') 
 Vuelta $Des 'vuelta 1'
-$env:USERPROFILE = Join-Path $Raro 'usuario María Ibáñez'; New-Item -ItemType Directory -Force $env:USERPROFILE | Out-Null
+Usuario (Join-Path $Raro 'usuario María Ibáñez') 
 Vuelta $Raro 'vuelta 2 (espacios y tildes)'
-$env:USERPROFILE = $casa
+Usuario $casa
+Instalar-Combinaciones 'horas-ahorradas' @((Get-Command node).Source, $env:NODE_PREVIO)
+Probar-Arreglo 'horas-ahorradas'
 Orden 'node -v' -Titulo 'powershell con la política de un Windows recién puesto (Restricted): node -v' -Restringida
 Orden 'Expand-Archive -LiteralPath horas-ahorradas.zip -DestinationPath con-restricted -Force' -Titulo 'Expand-Archive con la política Restricted' -Restringida
-Winget 'winget install OpenJS.NodeJS.LTS'
+Prueba-Winget 'winget install OpenJS.NodeJS.LTS'
 Fin

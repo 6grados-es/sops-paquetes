@@ -14,8 +14,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tema: [horas-ahorradas, canario]
+        tema: [cerebro, calendario, horas-ahorradas, limpiar-skills, newsletter, tu-ia, tareas]
     steps:
       - uses: actions/checkout@v4
+      # El Node que un ordenador limpio instala hoy es el LTS actual; se guarda el que trae GitHub para comparar.
+      - shell: powershell
+        run: '"NODE_PREVIO=$((Get-Command node).Source)" | Out-File -Append -Encoding ascii $env:GITHUB_ENV'
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
       - shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File .github\pruebas\${{ matrix.tema }}.ps1

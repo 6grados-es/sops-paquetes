@@ -85,15 +85,66 @@ function Cabecera {
   $os = Get-CimInstance Win32_OperatingSystem
   Write-Host "Windows: $($os.Caption) $($os.Version)"
   Write-Host "PowerShell: $($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition))"
-  foreach ($c in 'node', 'npm.cmd', 'git', 'python', 'python3', 'py', 'winget', 'curl.exe', 'tar.exe', 'claude') {
+  foreach ($c in 'node', 'npm.cmd', 'git', 'python', 'python3', 'py', 'winget.exe', 'curl.exe', 'tar.exe', 'claude') {
     $g = Get-Command $c -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($g) { $v = try { (& $c --version 2>&1 | Select-Object -First 1) } catch { "$_" }; Write-Host "$c : $v  [$($g.Source)]" } else { Write-Host "$c : no está" }
   }
   Write-Host "Política de ejecución:"; Get-ExecutionPolicy -List | Out-String | Write-Host
 }
-function Winget([string]$cmd) {
-  if (Get-Command winget -ErrorAction SilentlyContinue) { Orden $cmd -Espera 0, -1978335189, -1978335135 -Segundos 300 }
+function Prueba-Winget([string]$cmd) {
+  if (Get-Command winget.exe -ErrorAction SilentlyContinue) { Orden $cmd -Espera 0, -1978335189, -1978335135 -Segundos 300 }
   else { Write-Host ">>> $cmd  -> NO PROBADO: este Windows de GitHub no trae winget" }
+}
+function Usuario([string]$dir) {
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  $env:USERPROFILE = $dir; $env:HOMEDRIVE = $dir.Substring(0, 2); $env:HOMEPATH = $dir.Substring(2)
+}
+function Bajar([string]$url, [string]$archivo, [string]$dir) {
+  Orden "curl.exe -fL -o $archivo $url" -En $dir
+  Orden "Expand-Archive -LiteralPath $archivo -DestinationPath . -Force" -En $dir
+}
+# El instalador desde carpeta y usuario con y sin tildes, con el Node que se pone hoy y con el 22.
+function Instalar-Combinaciones([string]$paquete, [string[]]$nodos) {
+  $u = $env:USERPROFILE; $hd = $env:HOMEDRIVE; $hp = $env:HOMEPATH
+  foreach ($node in $nodos) {
+    $v = & $node --version
+    Comprueba "node $paquete/instalar.mjs con Node $v, carpeta y usuario con y sin tildes" {
+      $todo = $true; $i = 0
+      foreach ($o in @(@('origen llano', 'c\o'), @('origen con tildes', 'c\Descargas de Íñigo'))) {
+        foreach ($d in @(@('usuario llano', 'c\u'), @('usuario con tildes', 'c\María'))) {
+          $i++
+          $org = Join-Path $T "$($o[1])\$i-$($v)"; New-Item -ItemType Directory -Force $org | Out-Null
+          Copy-Item -LiteralPath (Join-Path $Des $paquete) -Destination $org -Recurse -Force
+          Usuario (Join-Path $T "$($d[1])\$i-$v")
+          Push-Location -LiteralPath $org
+          $s = & $node "$paquete/instalar.mjs" 2>&1 | Out-String
+          $c = $LASTEXITCODE; Pop-Location
+          "$($o[0]) + $($d[0]): codigo $c"
+          if ($c -ne 0) { $todo = $false }
+        }
+      }
+      $todo
+    }
+  }
+  $env:USERPROFILE = $u; $env:HOMEDRIVE = $hd; $env:HOMEPATH = $hp
+}
+# Comprueba aparte el arreglo propuesto (copiar archivo a archivo) sobre una COPIA del instalador. El paquete no se toca.
+function Probar-Arreglo([string]$paquete) {
+  $u = $env:USERPROFILE; $hd = $env:HOMEDRIVE; $hp = $env:HOMEPATH
+  $org = Join-Path $T 'Arreglo de Íñigo'; New-Item -ItemType Directory -Force $org | Out-Null
+  Copy-Item -LiteralPath (Join-Path $Des $paquete) -Destination $org -Recurse -Force
+  & node "$PSScriptRoot\arreglo.mjs" (Join-Path $org "$paquete\instalar.mjs")
+  Usuario (Join-Path $T 'arreglo\María')
+  Orden "node $paquete/instalar.mjs" -Titulo "(comprobar arreglo, copia del instalador sin cpSync) carpeta y usuario con tildes" -En $org
+  $env:USERPROFILE = $u; $env:HOMEDRIVE = $hd; $env:HOMEPATH = $hp
+}
+# Si el instalador se cae con tildes, se copia a mano para poder probar lo demás en esa carpeta.
+function Si-No-Instalo([string]$origen, [string]$destino) {
+  if (-not (Test-Path -LiteralPath (Join-Path $destino 'SKILL.md'))) {
+    Write-Host "(prueba) el instalador no dejó la skill; se copia a mano para seguir probando"
+    New-Item -ItemType Directory -Force $destino | Out-Null
+    Copy-Item -Path (Join-Path $origen '*') -Destination $destino -Recurse -Force
+  }
 }
 function Fin {
   Write-Host ""; Write-Host "=====TABLA====="
