@@ -1,0 +1,21 @@
+# Prueba en un Windows de verdad los paquetes de los SOPs. No publica nada.
+name: Paquetes en Windows
+on:
+  push:
+    branches: [devel]
+    paths: ['.github/**']
+permissions:
+  contents: read
+jobs:
+  probar:
+    name: ${{ matrix.tema }}
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        tema: [horas-ahorradas, canario]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .github\pruebas\${{ matrix.tema }}.ps1
