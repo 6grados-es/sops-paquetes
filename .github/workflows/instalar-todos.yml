@@ -1,0 +1,18 @@
+# Todos los instaladores en un Windows de verdad, con Node 22 y un usuario con tilde y eñe. No publica nada.
+name: Instaladores en Windows
+on:
+  push:
+    branches: [devel]
+    paths: ['*/instalar.mjs', '.github/pruebas/instalar-todos.ps1', '.github/workflows/instalar-todos.yml']
+permissions:
+  contents: read
+jobs:
+  instalar:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - shell: powershell
+        run: .github/pruebas/instalar-todos.ps1
