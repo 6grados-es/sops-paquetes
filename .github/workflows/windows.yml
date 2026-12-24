@@ -3,7 +3,7 @@ name: Paquetes en Windows
 on:
   push:
     branches: [devel]
-    paths: ['.github/**']
+    paths: ['.github/**', '!.github/pruebas/manuales*', '!.github/workflows/manuales.yml']
 permissions:
   contents: read
 jobs:
