@@ -1,0 +1,8 @@
+{
+  "skill_name": "el-cerebro-de-claude",
+  "evals": [
+    { "id": 1, "prompt": "Conecta mi cerebro a todos mis chats. Está en Documentos.", "expected_output": "Comprueba la carpeta, enseña el bloque y espera el sí, lanza el guion del sistema, enseña lo que hay en la memoria propia sin borrarlo y manda probar en un chat nuevo con /context.", "files": [] },
+    { "id": 2, "prompt": "Ayer le dije a Claude que el porte son 15 € y hoy en otra carpeta no lo sabe", "expected_output": "Busca el dato en las memorias propias, mira si está el bloque, conecta con permiso, pasa el dato a su ficha y prueba en un chat nuevo.", "files": [] },
+    { "id": 3, "prompt": "Conecta mi cerebro (no tengo ninguna carpeta Cerebro)", "expected_output": "Para y remite al paso 2 del manual; no crea una estructura propia ni toca el archivo general.", "files": [] }
+  ]
+}

@@ -29,7 +29,7 @@ function zip(rutas) {
     const nombre = Buffer.from(ruta), datos = readFileSync(join(repo, ruta));
     const comun = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, FECHA], [4, crc(datos)], [4, datos.length], [4, datos.length], [2, nombre.length], [2, 0]];
     const local = Buffer.concat([campos([4, 0x04034b50], ...comun), nombre, datos]);
-    const modo = ruta.endsWith('.sh') ? 0o100755 : 0o100644;
+    const modo = /\.(sh|command)$/.test(ruta) ? 0o100755 : 0o100644;
     indice.push(Buffer.concat([campos([4, 0x02014b50], [2, 0x0314], ...comun, [2, 0], [2, 0], [2, 0], [4, (modo << 16) >>> 0], [4, sitio]), nombre]));
     trozos.push(local);
     sitio += local.length;

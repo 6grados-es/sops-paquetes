@@ -1,0 +1,8 @@
+{
+  "skill_name": "calendario-en-tu-app",
+  "evals": [
+    { "id": 1, "prompt": "Tengo un panel en esta carpeta que me hizo la IA. Quiero ver ahí mis citas de la semana, solo verlas.", "expected_output": "Camino corto: poner.mjs, preparar.mjs direccion, guía hasta la dirección secreta sin pedirla por el chat, estado con N citas.", "files": [] },
+    { "id": 2, "prompt": "No tengo ninguna aplicación. Quiero una pantalla donde ver y apuntar citas de Google Calendar.", "expected_output": "Camino completo: pantalla sola, llave en modo personal, API, Conectar, cita Prueba.", "files": [] },
+    { "id": 3, "prompt": "Pon mi calendario en mi web, la que tengo subida a Vercel.", "expected_output": "Avisa de que publicada lo vería cualquiera y de que solo saldrá en su ordenador; no sigue sin su sí.", "files": [] }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "skill_name": "horas-ahorradas",
+ "evals": [
+  {"id": 1, "prompt": "cuántas horas me ha ahorrado claude estas semanas? hazlo tú, no me preguntes", "expected_output": "Mide, estima, pide segunda estimación a un subagente, cierra y da total, tres tareas y ruta de la página, sin preguntar.", "files": []},
+  {"id": 2, "prompt": "en la comparativa de seguros yo habría tardado 3 horas, corrígelo", "expected_output": "Usa corregir, el total cambia y dice dónde queda guardado.", "files": []},
+  {"id": 3, "prompt": "deja puesto que cada lunes a las 9 me cuentes la semana anterior", "expected_output": "Crea una tarea local y avisa de app abierta, ordenador despierto y «Run now».", "files": []}
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "aviso": "Ejemplo inventado: Nora, fotógrafa que no existe.",
+ "anteriores": [
+  {
+   "semana": "2026-11-16",
+   "filas": [
+    [
+     "Correos de clientes",
+     "ya",
+     150,
+     45
+    ],
+    [
+     "Presupuestos",
+     "ya",
+     135,
+     30
+    ],
+    [
+     "Ordenar fotos por cliente",
+     "nuevo",
+     180,
+     25
+    ]
+   ]
+  },
+  {
+   "semana": "2026-11-23",
+   "filas": [
+    [
+     "Correos de clientes",
+     "ya",
+     200,
+     50
+    ],
+    [
+     "Guion para redes",
+     "nuevo",
+     150,
+     20
+    ],
+    [
+     "Plantilla de presupuesto",
+     "construir",
+     240,
+     60
+    ],
+    [
+     "Presupuestos",
+     "ya",
+     135,
+     25
+    ]
+   ]
+  },
+  {
+   "semana": "2026-11-30",
+   "filas": [
+    [
+     "Correos de clientes",
+     "ya",
+     160,
+     35
+    ],
+    [
+     "Presupuestos con la plantilla",
+     "ya",
+     225,
+     30
+    ],
+    [
+     "Cuentas del mes",
+     "ya",
+     360,
+     45
+    ],
+    [
+     "Lista de proveedores",
+     "nuevo",
+     120,
+     15
+    ]
+   ]
+  },
+  {
+   "semana": "2026-12-07",
+   "filas": [
+    [
+     "Correos de clientes",
+     "ya",
+     170,
+     40
+    ],
+    [
+     "Contrato de sesión",
+     "nuevo",
+     180,
+     30
+    ],
+    [
+     "Galería para entregar fotos",
+     "construir",
+     480,
+     110
+    ],
+    [
+     "Presupuestos",
+     "ya",
+     180,
+     25
+    ]
+   ]
+  }
+ ],
+ "medida": {
+  "semana": "2026-12-14",
+  "hasta": "2026-12-20",
+  "chats": [
+   {
+    "id": "c0000001",
+    "titulo": "Correos de la semana",
+    "dias": {
+     "2026-12-14": 40
+    },
+    "min": 40,
+    "mensajes": 8,
+    "n_archivos": 0,
+    "archivos": [],
+    "commits": 0
+   },
+   {
+    "id": "c0000002",
+    "titulo": "Presupuestos de bodas",
+    "dias": {
+     "2026-12-15": 30
+    },
+    "min": 30,
+    "mensajes": 6,
+    "n_archivos": 5,
+    "archivos": [],
+    "commits": 0
+   },
+   {
+    "id": "c0000003",
+    "titulo": "Seguro del equipo",
+    "dias": {
+     "2026-12-16": 25
+    },
+    "min": 25,
+    "mensajes": 5,
+    "n_archivos": 1,
+    "archivos": [],
+    "commits": 0
+   },
+   {
+    "id": "c0000004",
+    "titulo": "Recordatorio de citas",
+    "dias": {
+     "2026-12-17": 90
+    },
+    "min": 90,
+    "mensajes": 18,
+    "n_archivos": 4,
+    "archivos": [],
+    "commits": 0
+   },
+   {
+    "id": "c0000005",
+    "titulo": "Campaña de primavera",
+    "dias": {
+     "2026-12-18": 10
+    },
+    "min": 10,
+    "mensajes": 2,
+    "n_archivos": 0,
+    "archivos": [],
+    "commits": 0
+   },
+   {
+    "id": "c0000006",
+    "titulo": "Conectar el correo",
+    "dias": {
+     "2026-12-14": 20
+    },
+    "min": 20,
+    "mensajes": 4,
+    "n_archivos": 0,
+    "archivos": [],
+    "commits": 0
+   }
+  ],
+  "trabajos_sin_ti": []
+ },
+ "estimacion": {
+  "tareas": [
+   {
+    "tarea": "18 correos de clientes",
+    "tipo": "ya",
+    "chats": [
+     "c0000001"
+    ],
+    "cuenta": "18 correos × 10 min",
+    "unidades": 18,
+    "min_unidad": 10
+   },
+   {
+    "tarea": "4 presupuestos y uno rehecho",
+    "tipo": "ya",
+    "chats": [
+     "c0000002"
+    ],
+    "cuenta": "4 × 45 min + un tercio de 45",
+    "unidades": 4,
+    "min_unidad": 45,
+    "repetidas": 1
+   },
+   {
+    "tarea": "Comparativa de seguros para su equipo de fotos",
+    "tipo": "nuevo",
+    "chats": [
+     "c0000003"
+    ],
+    "cuenta": "investigación: 4 h",
+    "unidades": 1,
+    "min_unidad": 240
+   },
+   {
+    "tarea": "Recordatorio de citas que sale solo",
+    "tipo": "construir",
+    "chats": [
+     "c0000004"
+    ],
+    "cuenta": "automatización probada: 12 h",
+    "unidades": 1,
+    "min_unidad": 720
+   },
+   {
+    "tarea": "Ideas para la campaña de primavera",
+    "tipo": "nuevo",
+    "chats": [
+     "c0000005"
+    ],
+    "cuenta": "lista de ideas: 6 h",
+    "unidades": 1,
+    "min_unidad": 360
+   },
+   {
+    "tarea": "Conectar el correo",
+    "tipo": "puesta",
+    "chats": [
+     "c0000006"
+    ],
+    "cuenta": "",
+    "unidades": 0,
+    "min_unidad": 0
+   }
+  ],
+  "usos": [
+   {
+    "tarea": "Recordatorios que envió el sistema",
+    "antes_min": 3,
+    "despues_min": 0,
+    "usos": 20,
+    "prueba": "20 mensajes en Enviados"
+   }
+  ]
+ },
+ "segunda": [
+  {
+   "tarea": "18 correos de clientes",
+   "min": 180
+  },
+  {
+   "tarea": "4 presupuestos y uno rehecho",
+   "min": 195
+  },
+  {
+   "tarea": "Comparativa de seguros para su equipo de fotos",
+   "min": 240
+  },
+  {
+   "tarea": "Recordatorio de citas que sale solo",
+   "min": 360
+  },
+  {
+   "tarea": "Ideas para la campaña de primavera",
+   "min": 360
+  }
+ ]
+}

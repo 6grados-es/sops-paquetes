@@ -1,0 +1,35 @@
+.cet { --cet-t: #1d1d1f; --cet-g: #6b6b70; --cet-l: #e3e3e6; color: var(--cet-t); background: #fff; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 12px; border-radius: 10px; }
+.cet *, .cet *::before { box-sizing: border-box; }
+.cet button, .cet a.cet-si { font: inherit; color: var(--cet-t); background: #fff; border: 1px solid var(--cet-l); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+.cet button.cet-si, .cet a.cet-si { background: var(--cet-t); border-color: var(--cet-t); color: #fff; }
+.cet button.cet-borrar { color: #b3261e; }
+.cet button:disabled { opacity: .5; }
+.cet h2 { font-size: 18px; margin: 0 auto 0 6px; }
+.cet h4 { margin: 0 0 6px; font-size: 12px; text-transform: capitalize; color: var(--cet-g); }
+.cet .cet-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+.cet .cet-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--cet-l); }
+.cet .cet-dia { min-width: 0; padding: 8px 4px; border-right: 1px solid var(--cet-l); min-height: 140px; }
+.cet .cet-dia:last-child { border-right: 0; }
+.cet .cet-hoy h4 { color: #1a73e8; font-weight: 700; }
+.cet .cet-cita { display: block; width: 100%; text-align: left; background: #f5f5f7; border: 0; border-left: 4px solid #039be5; border-radius: 6px; padding: 6px 7px; margin: 0 0 5px; overflow-wrap: anywhere; }
+.cet .cet-cita span { display: block; }
+.cet .cet-hora { font-size: 11.5px; color: var(--cet-g); }
+.cet .cet-tit { font-weight: 600; font-size: 13px; }
+.cet .cet-lugar, .cet .cet-nota, .cet .cet-nada { font-size: 12px; color: var(--cet-g); }
+.cet .cet-mal, .cet .cet-aviso { padding: 10px 12px; border-radius: 8px; margin: 0 0 10px; }
+.cet .cet-mal { background: #fdecea; color: #8c1d18; }
+.cet .cet-aviso { background: #fff4d6; color: #5c4400; }
+.cet .cet-conectar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border: 1px solid var(--cet-l); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.cet .cet-ficha { border: 1px solid var(--cet-t); border-radius: 10px; padding: 14px; margin-bottom: 12px; display: grid; gap: 10px; }
+.cet .cet-ficha label { display: grid; gap: 3px; font-size: 12px; color: var(--cet-g); }
+.cet .cet-ficha label.cet-casilla { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--cet-t); }
+.cet input[type=text], .cet input[type=date], .cet input[type=time] { font: inherit; font-size: 16px; color: var(--cet-t); background: #fff; padding: 7px 9px; border: 1px solid var(--cet-l); border-radius: 8px; min-width: 0; width: 100%; }
+.cet .cet-cuando { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.cet .cet-botones { display: flex; flex-wrap: wrap; gap: 6px; }
+.cet .cet-vacio { max-width: 560px; margin: 20px auto; }
+.cet code { overflow-wrap: anywhere; background: #f5f5f7; padding: 1px 4px; border-radius: 4px; }
+@media (max-width: 800px) {
+  .cet .cet-semana { grid-template-columns: minmax(0, 1fr); }
+  .cet .cet-dia { min-height: 0; border-right: 0; border-bottom: 1px solid var(--cet-l); }
+  .cet h2 { width: 100%; order: -1; margin: 0 0 4px; }
+}
