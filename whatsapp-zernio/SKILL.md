@@ -43,7 +43,7 @@ Con el sí («envía la 1 y la 3»), y solo esas:
 1. Si ha cambiado el texto, enséñalo otra vez y espera el sí a ese. Lo que cambie en la página tú no lo ves. Si estás en un chat nuevo, los números pueden haber cambiado: enseña la lista antes.
 2. Con el conector, busca la conversación de esa persona y comprueba que coinciden el nombre y el teléfono de `pendientes.json`. Si hay dos parecidas, pregunta.
 3. Relee sus últimos mensajes. Si ya se le ha contestado o ha escrito algo nuevo, no envíes: dilo y prepara la respuesta de nuevo.
-4. Mira la hora de su último mensaje. Con más de 24 horas, WhatsApp no deja a un programa escribir texto libre: déjala para el botón «Abrir en mi WhatsApp».
+4. Mira la hora de su último mensaje. Con más de 24 horas, o si escribió antes de conectar el número a Zernio, WhatsApp no deja a un programa escribir texto libre, aunque el envío responda «success»: déjala para el botón «Abrir en mi WhatsApp».
 5. Envíala una sola vez. Espera unos segundos y mira su estado de entrega: «delivered» o «read» es que ha llegado; «sent», que ha salido. Con «failed» no repitas: di el motivo y déjala para el botón. El error 131047 es el de las 24 horas. Si solo dice «success» y no hay estado, di que no puedes confirmar que ha llegado y no la repitas.
 6. Di cuáles han llegado, cuáles solo han salido y cuáles quedan para el botón.
 
