@@ -42,6 +42,7 @@ function Vuelta([string]$dir, [string]$etiqueta, [int]$puerto) {
   Orden 'node ia.mjs cliente "José Muñoz"' -En $ia -Contiene 'josé-muñoz.txt'
   Orden 'node ia.mjs publicar' -En $ia -Contiene 'Web montada'
   Comprueba "$etiqueta · web/ lleva páginas, pdfjs y la api" { (Test-Path -LiteralPath "$ia\web\api\ia.js") -and (Test-Path -LiteralPath "$ia\web\public\pdfjs\pdf.min.mjs") -and @(Get-ChildItem "$ia\web\datos\paginas" -Recurse -Filter *.pdf).Count -gt 0 }
+  Orden '& $env:NODE_PREVIO ia.mjs publicar' -Titulo "$etiqueta · node ia.mjs publicar con Node 22" -En $ia -Contiene 'Web montada'
   Orden 'node ia.mjs baja "José Muñoz"' -En $ia -Contiene 'dado de baja'
   Add-Content -LiteralPath "$ia\privados.txt" -Value 'Begona'
   Orden 'node instalar.mjs' -Titulo "$etiqueta · instalar encima" -En (Join-Path $dir 'tu-ia') -Contiene 'Ya la tenías' -Segundos 300

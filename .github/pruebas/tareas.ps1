@@ -5,6 +5,7 @@ $zip = 'https://github.com/6grados-es/plataforma/archive/refs/heads/main.zip'
 $env:Path = 'C:\Program Files\nodejs;' + $env:Path
 $hoy = (Get-Date).ToString('yyyy-MM-dd'); $man = (Get-Date).AddDays(1).ToString('yyyy-MM-dd')
 
+function Apagar { Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object CommandLine -like '*servidor.mjs*' | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; Start-Sleep 1 }
 function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
   Write-Host "######## $etiqueta · descarga en $dir · usuario $env:USERPROFILE"
   $pla = Join-Path $env:USERPROFILE $nombre
@@ -20,11 +21,21 @@ function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
   Orden 'node servidor.mjs arranque' -En $pla -Contiene 'Arranca sola'
   Orden 'schtasks /Query /TN "Plataforma 6 Grados" /V /FO LIST' -Titulo "$etiqueta · la tarea creada apunta a la carpeta" -En $pla -Contiene 'servidor.mjs'
   Comprueba "$etiqueta · la tarea de Windows lleva la ruta con sus tildes bien" { $x = (Get-ScheduledTask -TaskName 'Plataforma 6 Grados').Actions[0]; "$($x.Execute) $($x.Arguments)"; "$($x.Arguments)".Contains($pla) }
-  Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · tras «arranque», la web contesta sola" -Espera 25
-  # Si el arranque no la deja en marcha, segundo plano como dice el encargo
-  $p = $null
-  try { $null = Invoke-WebRequest "$u/api/estado" -UseBasicParsing -TimeoutSec 5 } catch { $p = Fondo 'node' 'servidor.mjs' $pla }
-  if (-not $p) { & schtasks.exe /End /TN 'Plataforma 6 Grados' 2>$null | Out-Null; Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object CommandLine -like '*servidor.mjs*' | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep 1; $p = Fondo 'node' 'servidor.mjs' $pla }
+  # La tarea es «solo con sesión abierta» y GitHub no tiene ninguna: se lanza a mano su misma acción, letra por letra
+  & schtasks.exe /End /TN 'Plataforma 6 Grados' 2>$null | Out-Null; Apagar
+  $tarea = Get-ScheduledTask -TaskName 'Plataforma 6 Grados' -ErrorAction SilentlyContinue
+  if ($tarea) {
+    $a = $tarea.Actions[0]
+    $p = Fondo $a.Execute $a.Arguments $pla
+    Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · la acción exacta de la tarea de arranque deja la web en marcha" -Espera 20
+    Write-Host "lo que dice:"; Write-Host (Leer $p.errores); Comprueba "$etiqueta · la acción de la tarea no escupe errores" { $e = (Leer $p.errores) + (Leer $p.salida); $e; $e -notmatch 'Start-Process|Exception|CategoryInfo' }
+    Parar $p; Apagar
+    Orden "Register-ScheduledTask -Force -TaskName 'Prueba arreglo' -Action (New-ScheduledTaskAction -Execute 'conhost.exe' -Argument '--headless `"C:\Program Files\nodejs\node.exe`" `"$pla\servidor.mjs`"' -WorkingDirectory '$pla') -Trigger (New-ScheduledTaskTrigger -AtLogOn -User `$env:USERNAME) | Out-Null" -Titulo "$etiqueta · (comprobar arreglo) crear la tarea con Register-ScheduledTask" -En $pla
+    $b = (Get-ScheduledTask -TaskName 'Prueba arreglo' -ErrorAction SilentlyContinue).Actions[0]
+    if ($b) { $p = Fondo $b.Execute $b.Arguments $pla; Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · (comprobar arreglo) su acción sí deja la web en marcha" -Espera 20; Parar $p; Apagar }
+    Unregister-ScheduledTask -TaskName 'Prueba arreglo' -Confirm:$false -ErrorAction SilentlyContinue
+  }
+  $p = Fondo 'node' 'servidor.mjs' $pla
   Web "$u/" @('Tareas') -Titulo "$etiqueta · la página"
   Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · /api/estado"
   $cfg = Join-Path $env:USERPROFILE '.config\plataforma'
@@ -66,7 +77,11 @@ function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
 }
 $casa = $env:USERPROFILE
 Vuelta $Des 'vuelta 1' 'Plataforma'
-Usuario (Join-Path $Raro 'usuario María Ibáñez'); Vuelta $Raro 'vuelta 2 (espacios y tildes)' 'Plataforma-tareas'
+# Vuelta 2: descarga en la carpeta rara y un usuario corto con espacio y tildes, como «C:\Users\María José»
+Usuario 'C:\Users\María José'; Vuelta $Raro 'vuelta 2 (espacios y tildes)' 'Plataforma'
+$larga = 'C:\Users\María José\Plataforma-tareas'; Copy-Item -LiteralPath 'C:\Users\María José\Plataforma' -Destination $larga -Recurse -Force
+Orden 'node servidor.mjs arranque' -Titulo 'arranque desde «Plataforma-tareas» (el otro nombre que usa el encargo), usuario de 10 letras' -En $larga -Contiene 'Arranca sola'
+& schtasks.exe /End /TN 'Plataforma 6 Grados' 2>$null | Out-Null; & schtasks.exe /Delete /F /TN 'Plataforma 6 Grados' 2>$null | Out-Null; Apagar
 Usuario $casa
 # Hasta qué largo de nombre de usuario cabe el arranque en el /TR de schtasks, con la orden tal como la escribe servidor.mjs
 Comprueba 'arranque: nombre de usuario más largo que cabe en schtasks (261 letras) con Plataforma en su carpeta' {

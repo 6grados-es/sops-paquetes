@@ -136,7 +136,7 @@ function Probar-Arreglo([string]$paquete) {
   Copy-Item -LiteralPath (Join-Path $Des $paquete) -Destination $org -Recurse -Force
   & node "$PSScriptRoot\arreglo.mjs" (Join-Path $org "$paquete\instalar.mjs")
   Usuario (Join-Path $T 'arreglo\María')
-  Orden "node $paquete/instalar.mjs" -Titulo "(comprobar arreglo, copia del instalador sin cpSync) carpeta y usuario con tildes" -En $org
+  Orden "& `"$env:NODE_PREVIO`" $paquete/instalar.mjs" -Titulo "(comprobar arreglo con Node 22, copia del instalador sin cpSync) carpeta y usuario con tildes" -En $org
   $env:USERPROFILE = $u; $env:HOMEDRIVE = $hd; $env:HOMEPATH = $hp
 }
 # Si el instalador se cae con tildes, se copia a mano para poder probar lo demás en esa carpeta.
