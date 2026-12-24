@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Asistente</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#111;background:#fff;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:2px solid #111}header b{flex:1}
+button{font:inherit;cursor:pointer;background:#fff;color:#111;border:1px solid #999;border-radius:8px;padding:5px 11px}
+main{flex:1;display:flex;min-height:0}
+#chat{flex:1;display:flex;flex-direction:column;min-width:0}
+#hilo{flex:1;overflow:auto;padding:20px 16px}#col{max-width:680px;margin:auto}
+h1{font-size:26px;line-height:1.2}
+.ej{display:block;width:100%;text-align:left;margin:8px 0}
+.tu{margin:16px 0 8px auto;width:fit-content;max-width:85%;background:#111;color:#fff;border-radius:14px;padding:8px 14px;overflow-wrap:anywhere}
+.ia{margin:8px 0;overflow-wrap:anywhere}.ia p{margin:8px 0}.ia p.punto{margin:4px 0 4px 18px;text-indent:-13px}.punto::before{content:'• '}.punto button{text-indent:0}
+.nosabe{border-left:5px solid #d22;padding-left:12px}.error{color:#b00}
+.cita{display:inline;font-size:13px;padding:0 7px;border:1px solid #d22;color:#b00;border-radius:20px;margin:0 2px}
+.cita.on{background:#d22;color:#fff}.mala{font-size:13px;text-decoration:line-through;color:#888}
+form{max-width:712px;width:100%;margin:auto;padding:8px 16px 0;display:flex;gap:8px}
+textarea,input{flex:1;font:inherit;border:2px solid #111;border-radius:10px;padding:8px 12px;resize:none;min-width:0}
+#env{background:#d22;border-color:#d22;color:#fff}#env:disabled{opacity:.5}
+.aviso{text-align:center;font-size:12.5px;color:#555;margin:6px 16px 10px}
+aside{width:46%;max-width:620px;border-left:2px solid #111;display:flex;flex-direction:column;min-height:0;background:#eef8fc}
+aside header{border-bottom:1px solid #bbb}aside header b{font-size:14px}
+#hoja{flex:1;overflow:auto;padding:14px}#hoja canvas{width:100%;height:auto;background:#fff;box-shadow:0 1px 8px #0003;display:block}
+#hoja pre{white-space:pre-wrap;font:inherit;background:#fff;border-radius:8px;padding:12px;font-size:14px}
+summary{cursor:pointer;margin-top:10px;font-size:14px}
+#puerta{max-width:420px;margin:40px auto;padding:0 16px}#puerta form{padding:0}
+@media(max-width:760px){aside{position:fixed;inset:0;width:100%;max-width:none;border:0;z-index:2}}
+</style>
+</head>
+<body>
+<header><b id="nombre">Asistente</b><span id="quedan"></span><button id="nueva">Nueva</button></header>
+<section id="puerta" hidden><h1>Escribe tu código</h1><p>Te lo ha dado quien te ha invitado.</p><form id="fcod"><input id="cod" autocomplete="off" aria-label="Código" required><button>Entrar</button></form></section>
+<main id="main">
+  <div id="chat">
+    <div id="hilo"><div id="col"></div></div>
+    <form id="form"><textarea id="q" rows="1" maxlength="600" placeholder="Pregunta lo que quieras" aria-label="Pregunta"></textarea><button id="env">Preguntar</button></form>
+    <p class="aviso">Soy un asistente de inteligencia artificial y puedo equivocarme. Pulsa la cita y compruébalo.</p>
+  </div>
+  <aside id="panel" hidden><header><b id="pt"></b><button id="cerrar">Cerrar</button></header><div id="hoja"></div></aside>
+</main>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let info = { ejemplos: [] }, hilo = [], ocupada = false, codigo = localStorage.getItem('mi-ia-codigo') || '';
+const cab = () => (codigo ? { 'x-codigo': codigo } : {});
+const api = (q, opciones = {}) => fetch(`/api/ia?${new URLSearchParams(q)}`, { ...opciones, headers: { ...cab(), ...opciones.headers } });
+
+function linea(t, citas) {
+  let h = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  for (const c of citas) h = h.split(esc(c.cita)).join(c.existe ? `<button class="cita" data-id="${esc(c.id)}">${esc(c.cita.slice(1, -1))}</button>` : `<span class="mala" title="Esa página no existe">${esc(c.cita)}</span>`);
+  return h;
+}
+const pintar = (t, citas = []) => t.split('\n').filter((l) => l.trim()).map((l) => (/^\s*[-*] /.test(l) ? `<p class="punto">${linea(l.replace(/^\s*[-*] /, ''), citas)}</p>` : `<p>${linea(l, citas)}</p>`)).join('');
+
+function dibujar() {
+  const c = $('#col');
+  if (!hilo.length) {
+    c.innerHTML = `<h1>Pregunta a ${esc(info.de || 'los documentos')}</h1><p>Contesto solo con ${info.documentos ? `estos ${info.documentos} documentos` : 'sus documentos'}, te enseño la página y te digo cuando no lo sé.</p>${info.ejemplos.map((e) => `<button class="ej">${esc(e)}</button>`).join('')}`;
+    return;
+  }
+  c.innerHTML = hilo.map((m) => (m.de === 'tu' ? `<div class="tu">${esc(m.texto)}</div>` : `<div class="ia ${m.error ? 'error' : ''} ${m.texto.startsWith('No lo sé') ? 'nosabe' : ''}">${pintar(m.texto, m.citas)}</div>`)).join('');
+}
+const abajo = () => { $('#hilo').scrollTop = $('#hilo').scrollHeight; };
+
+async function preguntar(q) {
+  q = q.trim();
+  if (!q || ocupada) return;
+  ocupada = true; $('#env').disabled = true;
+  const historia = hilo.filter((m) => !m.error).slice(-4);
+  hilo.push({ de: 'tu', texto: q }); dibujar();
+  const n = document.createElement('div'); n.className = 'ia'; n.textContent = 'Buscando en los documentos…'; $('#col').append(n); abajo();
+  try {
+    const r = await api({ r: 'preguntar' }, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pregunta: q, historia }) });
+    if (!r.ok) { if (r.status === 401) salir(); throw new Error((await r.json()).error); }
+    const lector = r.body.getReader(), dec = new TextDecoder();
+    let resto = '', vivo = '', acabado = false;
+    for (;;) {
+      const { done, value } = await lector.read();
+      if (done) break;
+      resto += dec.decode(value, { stream: true });
+      const lineas = resto.split('\n'); resto = lineas.pop();
+      for (const l of lineas) {
+        const e = JSON.parse(l);
+        if (e.tipo === 'busca') { vivo = ''; n.textContent = 'Mirando más páginas…'; }
+        if (e.tipo === 'texto') { vivo += e.trozo; n.innerHTML = pintar(vivo); abajo(); }
+        if (e.tipo === 'error') throw new Error(e.error);
+        if (e.tipo === 'fin') { acabado = true; hilo.push({ de: 'ia', texto: e.texto, citas: e.citas }); if (e.quedan != null) $('#quedan').textContent = `Te quedan ${e.quedan}`; }
+      }
+    }
+    if (!acabado) throw new Error('La respuesta se ha cortado. Vuelve a preguntar.');
+  } catch (e) { hilo.push({ de: 'ia', error: true, texto: e.message }); }
+  ocupada = false; $('#env').disabled = false; dibujar(); abajo();
+}
+
+let pdfjs, turno = 0;
+async function abrir(id) {
+  const mio = ++turno, hoja = $('#hoja');
+  const r = await api({ r: 'trozo', id });
+  if (!r.ok) return;
+  const d = await r.json();
+  $('#panel').hidden = false; $('#pt').textContent = d.cab; hoja.scrollTop = 0;
+  if (d.tipo === 'clase') { hoja.innerHTML = `<pre>${esc(d.texto)}</pre>`; return; }
+  hoja.innerHTML = '<p>Abriendo la página…</p>';
+  try {
+    pdfjs ||= await import('/pdfjs/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.mjs';
+    const datos = await (await api({ r: 'trozo', id, pdf: 1 })).arrayBuffer();
+    const pagina = await (await pdfjs.getDocument({ data: datos }).promise).getPage(1);
+    const v = pagina.getViewport({ scale: 2 }), lienzo = document.createElement('canvas');
+    lienzo.width = v.width; lienzo.height = v.height;
+    await pagina.render({ canvasContext: lienzo.getContext('2d'), viewport: v }).promise;
+    if (mio !== turno) return;
+    hoja.replaceChildren(lienzo);
+    hoja.insertAdjacentHTML('beforeend', `<details><summary>Ver el texto de la página</summary><pre>${esc(d.texto)}</pre></details>`);
+    lienzo.dataset.listo = '1';
+  } catch { hoja.innerHTML = `<pre>${esc(d.texto)}</pre>`; }
+}
+
+function salir() { codigo = ''; localStorage.removeItem('mi-ia-codigo'); $('#puerta').hidden = false; $('#main').hidden = true; }
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.classList.contains('ej')) preguntar(b.textContent);
+  if (b.classList.contains('cita')) { document.querySelectorAll('.cita.on').forEach((x) => x.classList.remove('on')); b.classList.add('on'); abrir(b.dataset.id); }
+});
+$('#cerrar').onclick = () => { $('#panel').hidden = true; };
+$('#nueva').onclick = () => { hilo = []; $('#panel').hidden = true; dibujar(); };
+$('#form').onsubmit = (e) => { e.preventDefault(); if (ocupada) return; const t = $('#q').value; $('#q').value = ''; preguntar(t); };
+$('#q').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#form').requestSubmit(); } };
+$('#fcod').onsubmit = (e) => { e.preventDefault(); codigo = $('#cod').value.trim(); localStorage.setItem('mi-ia-codigo', codigo); $('#puerta').hidden = true; $('#main').hidden = false; };
+
+info = await (await fetch('/api/ia?r=inicio')).json();
+$('#nombre').textContent = info.nombre; document.title = info.nombre;
+dibujar();
+if (info.pideCodigo && !codigo) salir();
+</script>
+</body>
+</html>

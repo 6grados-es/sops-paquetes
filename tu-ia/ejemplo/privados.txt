@@ -1,0 +1,1 @@
+# Una palabra o un nombre por línea: clientes, empleados, proveedores, direcciones. Lo que no quieras que lean tus clientes.
