@@ -100,7 +100,7 @@ async function enAplicacion() {
   if (otra && lee(otra) !== null && /medidor-uso\/servidor/.test(lee(otra))) { rmSync(join(web, otra)); cambios.push("Quitado: " + otra); }
   // que no haya ya un /api/uso de otra cosa
   for (const [f, t] of Object.entries(m.nuevos)) if (t && lee(f) !== null && !/medidor-uso\/|Medidor de uso/.test(lee(f))) para(`La aplicación ya tiene ${f} y no es de esta medición. No he tocado nada.`);
-  if (lee("medidor-uso/mapa.mjs") === null && existsSync(join(web, "medidor-uso"))) para("Ya hay una carpeta «medidor-uso» que no es de esta medición. No he tocado nada.");
+  if (lee("medidor-uso/mapa.mjs") === null && lee("medidor-uso/nombres.mjs") === null && existsSync(join(web, "medidor-uso"))) para("Ya hay una carpeta «medidor-uso» que no es de esta medición. No he tocado nada.");
   for (const [f, t] of Object.entries(carpeta(aqui, a))) escribe(f, t);
   for (const [f, t] of Object.entries(m.nuevos)) escribe(f, t ?? readFileSync(join(aqui, "web", "uso-medir.js"), "utf8"));
   for (const [f, t] of m.cambios) escribe(f, t, /medidor-uso\//.test(t) ? "Puerta /api/uso puesta en " : "Medición puesta en ");
@@ -136,6 +136,7 @@ async function enAplicacion() {
   for (const t of m.avisos) OJO(t);
   if (encendida?.error) OJO(encendida.error);
   if (!mapa.partes.bloques.length) OJO(`falta saber qué partes tiene la portada. ${existsSync(join(web, "node_modules")) ? "" : "Instala antes sus piezas (npm install). "}Arranca la aplicación (${orden(web, a, 3000) || "como siempre"}) y vuelve a lanzar esto con --url y su dirección`);
+  for (const [n] of nuevo ? mapa.botones : []) if (/\d/.test(n)) OJO(`el botón «${n}» lleva un número: si es de los que cambian, ponle en el mapa un nombre sin él`);
   if (vista) {
     const hay = portada(web, app).bloques, codigos = new Set(nombres(web, app).nombres), k = (l) => l.map((b) => b[0]);
     const faltan = hay.filter((b) => !k(mapa.partes.bloques).includes(b[0])), sobran = mapa.partes.bloques.filter((b) => !k(hay).includes(b[0]));

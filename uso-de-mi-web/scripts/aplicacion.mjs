@@ -35,7 +35,7 @@ export function reconoce(web, donde) {
   if (hay("@react-router/dev") || Object.keys(deps).some((d) => d.startsWith("@remix-run/")) || hay("@tanstack/react-start")) return { id: "otra", nombre: hay("@tanstack/react-start") ? "TanStack Start" : "React Router / Remix", conf: "" };
   if (servidor) return { id: "express", nombre: "Express", fichero: servidor, conf: lee(servidor) };
   const suelto = primero(web, ["index.html", "public/index.html", "src/index.html"]);
-  if (suelto && ["vite", "react-scripts", "@vue/cli-service", "@angular/core", "parcel", "webpack"].some(hay)) return { id: "una-pagina", nombre: hay("@angular/core") ? "Angular" : hay("vue") ? "Vue" : hay("react") ? "React" : hay("svelte") ? "Svelte" : "Vite", fichero: suelto, nube, conf: "" };
+  if (suelto && ["vite", "react-scripts", "@vue/cli-service", "@angular/core", "parcel", "webpack"].some(hay)) return { id: "una-pagina", nombre: hay("@angular/core") ? "Angular" : hay("vue") ? "Vue" : hay("react") ? "React" : hay("svelte") ? "Svelte" : "Vite", fichero: suelto, nube, supuesta, conf: "" };
   for (const [d, n] of [["hono", "Hono"], ["fastify", "Fastify"], ["koa", "Koa"], ["express", "Express"], ["@nestjs/core", "NestJS"], ["gatsby", "Gatsby"], ["solid-start", "SolidStart"], ["@11ty/eleventy", "Eleventy"]]) if (hay(d)) return { id: "otra", nombre: n, conf: "" };
   return null;
 }
