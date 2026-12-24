@@ -154,6 +154,7 @@ Comprueba 'medir.js llega al final y no dice que falte Tesseract' { $o = $script
 
 # --- la cadena del juez, con partes inventadas en lugar de los jueces
 Orden "python `"$J\scripts\vuelta.py`" `"$q`" --vara" -Titulo 'python vuelta.py <carpeta> --vara' -En $M
+Orden "python `"$PSScriptRoot\manuales-datos.py`" ficha `"$q`"" -Titulo '(prueba) ficha.md con el tamaño y las casillas, como la deja manual-crear' -En $M
 Orden "python `"$J\scripts\ordenes.py`" `"$q`"" -Titulo 'python ordenes.py <carpeta> (sin pwsh ni git-bash en el escenario limpio)' -En $M -Espera 0, 1
 Comprueba 'ordenes.py no da por rotas las órdenes del ejemplo' { $o = $script:ultima; (($o -split "`n") | Select-Object -Last 4) -join ' / '; ($o -match 'órdenes') -and ($o -notmatch 'Traceback|sintaxis rota') }
 Orden "python `"$J\scripts\ordenes.py`" `"$q`" --probar" -Titulo 'python ordenes.py <carpeta> --probar' -En $M -Espera 0, 1
