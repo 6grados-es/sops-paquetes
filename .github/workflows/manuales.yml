@@ -1,0 +1,27 @@
+# El paquete manuales-y-lead-magnets en un Windows de verdad. No publica nada.
+name: Manuales en Windows
+on:
+  push:
+    branches: [devel]
+    paths: ['manuales-y-lead-magnets/**', '.github/pruebas/manuales*', '.github/workflows/manuales.yml']
+permissions:
+  contents: read
+jobs:
+  probar:
+    name: ${{ matrix.escenario }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        escenario: [node22-limpio, solo-edge]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: '"NODE_PREVIO=$((Get-Command node).Source)" | Out-File -Append -Encoding ascii $env:GITHUB_ENV'
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - shell: powershell
+        env:
+          ESCENARIO: ${{ matrix.escenario }}
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .github\pruebas\manuales.ps1

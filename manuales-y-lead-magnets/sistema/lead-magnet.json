@@ -1,0 +1,28 @@
+{
+  "delante": {
+    "antetitulo": "Antes de empezar",
+    "titulo": "Quién te manda esta guía",
+    "texto": "En {marca} ayudamos a negocios pequeños a poner por escrito lo que ya hacen bien, para que no dependa de la memoria de una sola persona.",
+    "puntos": ["Léela entera una vez: son pocas páginas.", "Haz el primer paso hoy, aunque sea a medias.", "Si te atascas, al final tienes cómo hablar con nosotros."]
+  },
+  "detras": [
+    {
+      "antetitulo": "Ahora te toca",
+      "titulo": "Tu primera semana con esta guía",
+      "texto": "Una guía que no se usa no cambia nada. Esto es lo mínimo para notarlo.",
+      "puntos": ["Lunes: úsala con un caso real.", "Miércoles: apunta dónde te has parado.", "Viernes: quita o cambia un paso y vuelve a imprimirla."]
+    },
+    {
+      "antetitulo": "Quiénes somos",
+      "titulo": "Cómo trabajamos en {marca}",
+      "texto": "Primero miramos cómo lo haces tú. Después lo escribimos contigo y lo probamos con un caso de verdad.",
+      "puntos": ["Sin palabras raras.", "Con ejemplos de tu propio negocio.", "Lo que escribimos es tuyo."]
+    },
+    {
+      "antetitulo": "Siguiente paso",
+      "titulo": "¿Lo vemos con tu caso?",
+      "texto": "Cuéntanos qué tarea te come más tiempo y salimos de la llamada sabiendo por dónde empezar.",
+      "puntos": ["20 minutos.", "Sin compromiso."]
+    }
+  ]
+}

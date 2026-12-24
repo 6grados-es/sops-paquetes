@@ -1,0 +1,252 @@
+[
+ {
+  "clase": "cifra",
+  "pagina": 5,
+  "texto": "20 $ al mes",
+  "fuente": "precios.md",
+  "literal": "The Pro plan costs $20 per month if billed monthly",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "absoluto",
+  "pagina": 5,
+  "texto": "modo Manual, Claude propone cada cambio y espera",
+  "fuente": "precios.md",
+  "literal": "Manual: Claude proposes each change and waits for your approval before applying it",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "absoluto",
+  "pagina": 4,
+  "texto": "encargo que no está en la hoja, no existe",
+  "fuente": "encargo.txt",
+  "literal": "apunta una línea",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "absoluto",
+  "pagina": 8,
+  "texto": "encargo que no está en la hoja, no existe",
+  "fuente": "encargo.txt",
+  "literal": "apunta una línea",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 1,
+  "texto": "10:00",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 1,
+  "texto": "12:00",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 1,
+  "texto": "17:30",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 3,
+  "texto": "10 €",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 3,
+  "texto": "18 €",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 3,
+  "texto": "25 €",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 3,
+  "texto": "28 €",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 3,
+  "texto": "61 €",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 3,
+  "texto": "10:00",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 3,
+  "texto": "12:00",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 3,
+  "texto": "17:30",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 5,
+  "texto": "«crea los dos archivos en la carpeta abierta»",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 5,
+  "texto": "«recogida en mi casa»",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 5,
+  "texto": "«tartas por encargo»",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 6,
+  "texto": "«apúntalo en encargos.csv y enséñame la línea»",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 7,
+  "texto": "15 €",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 7,
+  "texto": "18 €",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 7,
+  "texto": "28 €",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 7,
+  "texto": "61 €",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 7,
+  "texto": "10:00",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 7,
+  "texto": "12:00",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 7,
+  "texto": "17:30",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 8,
+  "texto": "«enséñame la línea de marta y cambia su estado»",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 9,
+  "texto": "«sábado 15 de mayo»",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 9,
+  "texto": "«command not found»",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 9,
+  "texto": "«no se reconoce»",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {
+  "clase": "ejemplo",
+  "pagina": 9,
+  "texto": "«¿qué hago ahora?»",
+  "fuente": "",
+  "literal": "",
+  "fecha": "2026-12-24"
+ },
+ {"clase": "ejemplo", "pagina": 5, "texto": "«Permitir una vez»", "fuente": "", "literal": "", "fecha": "2026-12-24"},
+ {"clase": "ejemplo", "pagina": 9, "texto": "«instala lo que falta y repite»", "fuente": "", "literal": "", "fecha": "2026-12-24"}
+]

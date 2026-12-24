@@ -1,0 +1,14 @@
+<!-- pieza:caja-del-prompt -->
+<!-- para: el encargo para copiar, con huecos [ASÍ] y un ejemplo relleno -->
+<style>
+.pz-prompt{break-inside:avoid;page-break-inside:avoid;margin:4mm 0;border:2px solid var(--tinta);border-radius:3mm;overflow:hidden}
+.pz-prompt .donde{background:var(--tinta);color:var(--papel);padding:2.5mm 4mm;font-family:var(--f-tit)}
+.pz-prompt .hueco{background:var(--suave);padding:2.5mm 4mm}
+.pz-prompt pre{font:8pt/1.45 var(--f-cod);padding:3mm 4mm;white-space:pre-wrap}
+</style>
+<div class="pz-prompt" data-pieza="codigo">
+<div class="donde">Cópialo entero y pégalo en {{DONDE}}</div>
+<div class="hueco">Cambia solo lo que va [ENTRE CORCHETES]. Ejemplo: {{HUECO}} → «{{EJEMPLO}}».</div>
+<pre class="prompt">{{ENCARGO}}</pre>
+</div>
+<!-- /pieza:caja-del-prompt -->

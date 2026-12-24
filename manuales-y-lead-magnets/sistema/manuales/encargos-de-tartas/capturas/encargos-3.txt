@@ -1,0 +1,4 @@
+﻿día de entrega,hora,nombre,teléfono,qué lleva,precio,pagado,estado
+sábado 15/05/2027,12:00,Marta,,tarta de queso grande,28€,no,entregado
+sábado 15/05/2027,10:00,Luis,,dos docenas de magdalenas,18€,no,apuntado
+sábado 15/05/2027,17:30,Rosa,,tarta de zanahoria,25€,10€,apuntado

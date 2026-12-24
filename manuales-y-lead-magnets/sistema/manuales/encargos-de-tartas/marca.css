@@ -1,0 +1,20 @@
+/* Lo único que comparten los manuales: la marca (la pone marca.py desde marca.json) y el papel A4.
+   Cada manual trae su propia hoja con su forma. */
+@font-face{font-family:"Inter";src:url(fuentes-tipo/Inter.ttf);font-weight:100 900}
+@font-face{font-family:"Caveat";src:url(fuentes-tipo/Caveat.ttf);font-weight:400 700}
+@font-face{font-family:"Fraunces";src:url(fuentes-tipo/Fraunces.ttf);font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url(fuentes-tipo/JetBrainsMono.ttf);font-weight:100 800}
+:root{
+  --tinta:#1c2430; --papel:#ffffff; --acento:#0f6b6b; --gris:#646b75;
+  --suave:#eef4f3; --linea:#d9e0e2;
+  --f-tit:"Fraunces",serif; --f-txt:"Inter",sans-serif;
+  --f-mano:"Caveat",cursive; --f-cod:"JetBrains Mono",monospace; --f-libro:"Fraunces",serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#848b92}
+body{font-family:var(--f-txt);color:var(--tinta);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:10.5pt;line-height:1.5;font-feature-settings:"ss01","cv11"}
+.pag{width:210mm;height:297mm;background:var(--papel);position:relative;overflow:hidden;margin:0 auto 6mm;page-break-after:always;break-after:page}
+@media print{html,body{background:none}.pag{margin:0}}
+:root{--tinta:#1c2430;--papel:#ffffff;--acento:#0f6b6b;--suave:#eef4f3;--f-tit:"Fraunces",serif;--f-txt:"Inter",sans-serif}
+.pag::after{content:"";position:absolute;z-index:5;top:7mm;right:13mm;width:34mm;height:7mm;background:url("logo-marca.svg") right center/contain no-repeat}

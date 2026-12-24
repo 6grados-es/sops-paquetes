@@ -1,4 +1,4 @@
-# Instala cada paquete con Node 22 en una carpeta de usuario con tilde y eñe, como la de muchos ordenadores en España.
+﻿# Instala cada paquete con Node 22 en una carpeta de usuario con tilde y eñe, como la de muchos ordenadores en España.
 $ErrorActionPreference = 'Continue'
 $mal = @(); $bien = 0
 foreach ($p in Get-ChildItem -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'instalar.mjs') }) {

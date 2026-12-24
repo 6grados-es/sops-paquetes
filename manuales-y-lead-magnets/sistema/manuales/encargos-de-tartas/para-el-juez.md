@@ -1,0 +1,2 @@
+Fuentes: `prueba-real.md` (lo que hizo Claude con el encargo el 24-dic-2026, en una carpeta vacía), `precios.md` (páginas oficiales consultadas ese día) y `encargo.txt`.
+Decidido por el dueño: el negocio, los clientes, las fechas y las cifras son un ejemplo inventado y va dicho en el pie de cada página. No lleva paquete descargable. La app de Claude no se puede capturar sin la cuenta del lector: sus pantallas van dibujadas y rotuladas.

@@ -1,0 +1,385 @@
+{
+ "caminos": {
+  "entradas": [
+   [
+    "Web",
+    "rellena el formulario"
+   ],
+   [
+    "Teléfono",
+    "llama y pregunta"
+   ],
+   [
+    "WhatsApp",
+    "escribe un mensaje"
+   ]
+  ],
+  "centro": "Tu lista de clientes",
+  "sub": "un solo sitio",
+  "paradas": [
+   [
+    1,
+    "Presupuesto",
+    ""
+   ],
+   [
+    2,
+    "Visita",
+    "falta"
+   ],
+   [
+    3,
+    "Obra",
+    "clave"
+   ],
+   [
+    4,
+    "Factura",
+    ""
+   ]
+  ]
+ },
+ "curva": {
+  "puntos": [
+   [
+    "Pide cita",
+    0.2,
+    "Le contestan rápido",
+    ""
+   ],
+   [
+    "Espera",
+    -0.5,
+    "Nadie le dice nada",
+    "mal"
+   ],
+   [
+    "Visita",
+    0.5,
+    "Le explican todo",
+    ""
+   ],
+   [
+    "Presupuesto",
+    -0.75,
+    "Tarda nueve días",
+    "mal"
+   ],
+   [
+    "Trabajo hecho",
+    0.9,
+    "Queda como quería",
+    ""
+   ],
+   [
+    "Recomienda",
+    0.6,
+    "",
+    "supuesto"
+   ]
+  ]
+ },
+ "plano": {
+  "etapas": [
+   "Pide",
+   "Presupuesto",
+   "*Trabajo",
+   "Cobro"
+  ],
+  "filas": [
+   [
+    "El cliente",
+    [
+     "Escribe por WhatsApp",
+     "Lo lee y dice que sí",
+     "Ve cómo avanza",
+     "Paga con un enlace"
+    ]
+   ],
+   [
+    "Lo que recibe",
+    [
+     "Respuesta en el día",
+     "Un PDF con su precio",
+     "Una foto al acabar",
+     "La factura"
+    ]
+   ],
+   [
+    "Por dentro",
+    [
+     "Se apunta en la lista",
+     "Claude hace el borrador",
+     "Se marca cada paso",
+     "Se revisa el banco"
+    ]
+   ]
+  ],
+  "corte": [
+   2,
+   "lo que ve el cliente"
+  ]
+ },
+ "paralelo": {
+  "arriba": "Tú",
+  "abajo": "Tu Claude",
+  "pasos": [
+   "Pegas el encargo",
+   "Contestas tres preguntas",
+   "Desayunas",
+   "Dices que sí"
+  ],
+  "mientras": [
+   [
+    "Lee tu carpeta y prepara las preguntas",
+    1,
+    2
+   ],
+   [
+    "Monta la web y la prueba",
+    3,
+    4
+   ]
+  ],
+  "une": [
+   1,
+   3
+  ]
+ },
+ "horas": {
+  "desde": 8,
+  "hasta": 20,
+  "bloques": [
+   [
+    8,
+    10,
+    "Correo",
+    ""
+   ],
+   [
+    10,
+    13,
+    "Presupuestos",
+    ""
+   ],
+   [
+    12,
+    15,
+    "Facturas",
+    ""
+   ],
+   [
+    17,
+    19.5,
+    "Resumen del día",
+    ""
+   ]
+  ],
+  "pie": "Se lanzan solos y tú das el visto bueno"
+ },
+ "roturas": {
+  "pasos": [
+   "Llega el pedido",
+   "Se cobra",
+   "Sale el paquete",
+   "Llega a casa"
+  ],
+  "malas": [
+   [
+    1,
+    "Se pierde el correo"
+   ],
+   [
+    3,
+    "Dirección mal"
+   ],
+   [
+    3,
+    "Nadie avisa"
+   ]
+  ]
+ },
+ "iceberg": {
+  "arriba": [
+   "El botón de comprar"
+  ],
+  "abajo": [
+   "Guardar el pedido",
+   "Cobrar una sola vez",
+   "Avisar por correo",
+   "Descontar existencias"
+  ]
+ },
+ "embudo": {
+  "tramos": [
+   [
+    "200",
+    "personas ven tu página"
+   ],
+   [
+    "40",
+    "te escriben"
+   ],
+   [
+    "12",
+    "piden presupuesto"
+   ],
+   [
+    "5",
+    "te compran"
+   ]
+  ]
+ },
+ "puente": {
+  "antes": [
+   "Todo en tu cabeza",
+   "Si faltas, se para"
+  ],
+  "despues": [
+   "Tu proceso, escrito",
+   "Lo sigue cualquiera"
+  ],
+  "tablas": [
+   "Lo cuentas",
+   "Se parte en pasos",
+   "Se prueba con un caso"
+  ]
+ },
+ "escalera": {
+  "peldanos": [
+   [
+    "Qué es",
+    "en palabras de la calle"
+   ],
+   [
+    "Para qué sirve",
+    "el problema que quita"
+   ],
+   [
+    "Cómo funciona",
+    "con tu ejemplo"
+   ],
+   [
+    "Hazlo tú",
+    "el encargo"
+   ]
+  ]
+ },
+ "balanza": {
+  "poco": [
+   "A mano",
+   [
+    "40 minutos al día",
+    "Se te olvida uno"
+   ]
+  ],
+  "mucho": [
+   "Con tu Claude",
+   [
+    "5 minutos al día",
+    "Ninguno se pierde",
+    "Queda escrito"
+   ]
+  ]
+ },
+ "rueda": {
+  "pasos": [
+   "Lo haces",
+   "Lo revisa el juez",
+   "Se arregla",
+   "Se apunta la regla"
+  ],
+  "centro": "Cada vuelta sale mejor"
+ },
+ "carretera": {
+  "paradas": [
+   [
+    "dudas",
+    "Sabes qué te preguntan",
+    "pág. 6"
+   ],
+   [
+    "boceto",
+    "Tienes el texto escrito",
+    "pág. 8"
+   ],
+   [
+    "portatil",
+    "Lo ves en tu ordenador",
+    "pág. 10"
+   ],
+   [
+    "pantallas",
+    "Se ve bien en el móvil",
+    "pág. 12"
+   ],
+   [
+    "subir",
+    "Está en internet",
+    "pág. 14"
+   ],
+   [
+    "meta",
+    "Te escribe el primero",
+    "pág. 16"
+   ]
+  ]
+ },
+ "secuencia": {
+  "quien": [
+   [
+    "El cliente",
+    "persona"
+   ],
+   [
+    "Tu web",
+    "pantallas"
+   ],
+   [
+    "Tu Claude",
+    "orden"
+   ],
+   [
+    "Tú",
+    "persona"
+   ]
+  ],
+  "mensajes": [
+   [
+    0,
+    1,
+    "Rellena el formulario"
+   ],
+   [
+    1,
+    2,
+    "Le pasa los datos",
+    ""
+   ],
+   [
+    2,
+    2,
+    "Prepara el presupuesto"
+   ],
+   [
+    2,
+    3,
+    "¿Te vale?",
+    "vuelta"
+   ],
+   [
+    3,
+    0,
+    "Se lo mandas tú",
+    "clave"
+   ]
+  ],
+  "zonas": [
+   [
+    1,
+    2,
+    "pasa solo"
+   ]
+  ]
+ }
+}

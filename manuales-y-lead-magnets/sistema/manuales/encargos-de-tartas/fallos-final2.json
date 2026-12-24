@@ -1,0 +1,102 @@
+{
+ "manual": "encargos-de-tartas",
+ "vuelta": 2,
+ "veredicto": "ARREGLAR",
+ "fallos": [
+  {
+   "id": "V1-F3",
+   "casilla": "F1",
+   "paginas": [
+    4
+   ],
+   "fallo": "El rótulo del paso 2 queda tapado por la curva de la carretera.",
+   "causa": "Rótulo de un diagrama cortado o tapado por otro elemento del dibujo",
+   "arreglo": "Desplazar los rótulos de los pasos 2 y 3 fuera de la curva o ensanchar el margen derecho.",
+   "rojo": true
+  },
+  {
+   "id": "V1-F11",
+   "casilla": "E2a",
+   "paginas": [
+    5,
+    9,
+    10
+   ],
+   "fallo": "Copiar y pegar sin tecla por sistema; encargo sin probar en la app, en Windows ni con archivos ya existentes; prueba-ordenes.md sin filas; errores de terminal de la pág. 9 sin prueba",
+   "causa": "Lo que se copia y los pasos se apoyan en una prueba que no es el camino del lector, y no dan la forma de cada sistema",
+   "arreglo": "Poner «⌘C / ⌘V en Mac, Ctrl+C / Ctrl+V en Windows»; probar el encargo en la pestaña Code, en Windows y con encargos.csv y CLAUDE.md ya creados, y anotar el resultado; quitar o justificar los dos mensajes de terminal de la pág. 9",
+   "rojo": true
+  },
+  {
+   "id": "V1-F14",
+   "casilla": "B1a",
+   "paginas": [
+    5
+   ],
+   "fallo": "Nombres de modo, botones y dirección de la app («modo Manual», «Permitir una vez», «Open folder…», «claude.com/download») que no constan en la investigación.",
+   "causa": "pieza:antes-del-encargo: nombre de botón, modo o dirección de una herramienta ajena que no consta en la investigación",
+   "arreglo": "Quitar los nombres no investigados: «el modo de permisos» sin nombre, «acepta» en vez de «Permitir una vez», «Abre la carpeta» en el dibujo, y la dirección que cite la documentación consultada (code.claude.com/docs/en/desktop-quickstart).",
+   "rojo": true
+  },
+  {
+   "id": "V1-F22",
+   "casilla": "B2",
+   "paginas": [
+    5
+   ],
+   "fallo": "Da por visto el recorrido en la pestaña Code (modo de permisos, aceptar el permiso) y vale sin distinguir Mac y Windows; notas-para-el-dueno.md lo lista como sin probar.",
+   "causa": "pieza:antes-del-encargo: pasos de la app y sistemas operativos dados por vistos sin prueba ni documentación oficial",
+   "arreglo": "Limitarse a lo que dice la documentación oficial (pestaña Code, carpeta local, plan de pago) y no describir clics ni el aviso de permiso.",
+   "rojo": true
+  },
+  {
+   "id": "V2-F1",
+   "casilla": "D1",
+   "paginas": [
+    5
+   ],
+   "fallo": "«Crea en Documentos una llamada encargos»: falta la palabra «carpeta»; solo se deduce de la frase anterior.",
+   "causa": "Frase de un paso con el sustantivo omitido, que obliga a deducir qué se crea",
+   "arreglo": "Escribir «Crea en Documentos una carpeta llamada encargos».",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V2-F2",
+   "casilla": "D1",
+   "paginas": [
+    9
+   ],
+   "fallo": "En «Si algo falla, sigue la flecha», dos entradas empiezan con «te pide…» sin decir quién pide (la app).",
+   "causa": "Entrada de una lista sin sujeto",
+   "arreglo": "Poner el sujeto: «La app te pide mejorar de plan» y «La app te pide iniciar sesión en internet».",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V2-F3",
+   "casilla": "C2",
+   "paginas": [
+    9
+   ],
+   "fallo": "El título promete «cómo lo arreglas», pero de los tres sitios donde se pierde un encargo (queda para luego, sin día ni hora, no lo tachas) la página no da el arreglo; las flechas solo tratan avisos de la app.",
+   "causa": "Título que promete un arreglo que la página solo cumple en parte",
+   "arreglo": "Una línea bajo cada hueco del dibujo: «Apúntalo ya», «Claude te pregunta el dato que falta», «Escribe entregado y el nombre».",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V2-F4",
+   "casilla": "G2",
+   "paginas": [
+    6,
+    9
+   ],
+   "fallo": "Rótulos del diagrama a 9,4 pt (pág. 6) y a 8,0–8,7 pt (pág. 9: «Queda para luego», «Sin día ni hora», «Te lo piden»…), difíciles de leer impresos.",
+   "causa": "Letra de menos de 10 pt en rótulos de un dibujo",
+   "arreglo": "Subir esos rótulos a 10 pt o más y ensanchar las cajas.",
+   "leve": true,
+   "rojo": false
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "manual": "encargos-de-tartas",
+ "vuelta": 1,
+ "veredicto": "ARREGLAR",
+ "fallos": [
+  {
+   "id": "V1-F1",
+   "casilla": "G3",
+   "paginas": [
+    3,
+    5,
+    6,
+    7,
+    9
+   ],
+   "fallo": "Las piezas con marcas solo usan letras; las ventanas no llevan ninguna marca.",
+   "causa": "Cada pieza con marcas usa una sola clase de marca",
+   "arreglo": "Añadir un recuadro o una flecha al dato clave (p. ej. «61 €» en pág. 7, el botón «Open folder» en pág. 5).",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V1-F2",
+   "casilla": "G4",
+   "paginas": [
+    5,
+    6,
+    7,
+    9
+   ],
+   "fallo": "Las ventanas no dicen qué mirar ni señalan nada.",
+   "causa": "Pantalla sin frase que diga qué mirar ni marca que lo señale",
+   "arreglo": "Una frase por pantalla («mira la línea con la hora») y una marca en ese punto.",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V1-F3",
+   "casilla": "F1",
+   "paginas": [
+    4
+   ],
+   "fallo": "El rótulo del paso 2 queda tapado por la curva de la carretera.",
+   "causa": "Rótulo de un diagrama cortado o tapado por otro elemento del dibujo",
+   "arreglo": "Desplazar los rótulos de los pasos 2 y 3 fuera de la curva o ensanchar el margen derecho.",
+   "rojo": true
+  },
+  {
+   "id": "V1-F4",
+   "casilla": "F1",
+   "paginas": [
+    5,
+    6,
+    7,
+    9
+   ],
+   "fallo": "Claude aparece como burbuja genérica o sin logotipo; Luis y Tú comparten icono.",
+   "causa": "App o actor sin su icono real, o dos actores con el mismo símbolo",
+   "arreglo": "Poner el icono real de Claude en las ventanas y en el diagrama de la pág. 6, y distinguir el de Luis del de Tú.",
+   "rojo": true
+  },
+  {
+   "id": "V1-F5",
+   "casilla": "F2",
+   "paginas": [
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "fallo": "Ningún paso lleva captura real.",
+   "causa": "Pasos con resultado capturable (archivo, carpeta, línea apuntada) dibujados en vez de capturados",
+   "arreglo": "Capturar de la prueba con datos inventados el encargos.csv, la carpeta con los dos archivos y la línea antes/después de «entregado».",
+   "rojo": true
+  },
+  {
+   "id": "V1-F6",
+   "casilla": "F6",
+   "paginas": [
+    5,
+    6,
+    7,
+    9
+   ],
+   "fallo": "La misma ventana dibujada se repite en cuatro páginas, tres de ellas seguidas.",
+   "causa": "La misma ventana dibujada repetida en varias páginas",
+   "arreglo": "Sustituir al menos las págs. 5 y 7 por capturas reales o por otra pieza (p. ej. la lista del csv).",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V1-F7",
+   "casilla": "A1",
+   "paginas": [
+    10
+   ],
+   "fallo": "El título de la pág. 10 es media frase del encargo, cortada, y no dice qué haces con la página",
+   "causa": "Un título copiado del texto del encargo, partido a mitad de frase, en vez de una acción y un objeto para el lector",
+   "arreglo": "Título: «Copia este encargo y pégaselo a Claude»; el encargo empieza debajo con su primera frase entera",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V1-F8",
+   "casilla": "C1",
+   "paginas": [
+    1,
+    2,
+    3,
+    5,
+    9
+   ],
+   "fallo": "No se dice para quién es, y csv, CLAUDE.md, pestaña Code, modo de permisos, modo Manual y Claude Code se usan sin explicar con palabras llanas ni para qué sirven",
+   "causa": "Términos técnicos usados antes de explicarlos, y quién es el lector sin decirlo en las págs. 1-2",
+   "arreglo": "En la pág. 2 una frase de para quién (quien vende por encargo y apunta por chat, teléfono y mostrador); en la 3 «csv: una hoja de cálculo en texto simple que abres con Excel»; en la 5 una línea por término: CLAUDE.md = nota de Claude con tus reglas, pestaña Code = donde Claude trabaja con tus archivos, modo Manual = pide permiso antes de cambiar nada; y para qué se crea la carpeta",
+   "rojo": true
+  },
+  {
+   "id": "V1-F9",
+   "casilla": "C2",
+   "paginas": [
+    5,
+    9,
+    10
+   ],
+   "fallo": "Se manda pegar el encargo sin decir que hay que rellenar los corchetes antes, ni con qué ejemplo; el aviso está en la pág. 9",
+   "causa": "Un dato necesario para el primer paso aparece después del paso y sin ejemplo",
+   "arreglo": "En la pág. 5, antes de «Pega el encargo»: «Cambia lo que va entre corchetes: [QUÉ VENDES] → tartas por encargo; [DÓNDE ENTREGAS] → recogida en mi casa»; y repetir el ejemplo junto al encargo en la pág. 10",
+   "rojo": true
+  },
+  {
+   "id": "V1-F10",
+   "casilla": "C3",
+   "paginas": [
+    4,
+    8,
+    9,
+    10
+   ],
+   "fallo": "La idea con nombre «La regla de la casa» solo sale en la pág. 4",
+   "causa": "La idea central con nombre no vuelve en el cierre",
+   "arreglo": "Cerrar la pág. 8 (y la 10) con «La regla de la casa: encargo que no está en la hoja, no existe»",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V1-F11",
+   "casilla": "E2a",
+   "paginas": [
+    5,
+    9,
+    10
+   ],
+   "fallo": "Copiar y pegar sin tecla por sistema; encargo sin probar en la app, en Windows ni con archivos ya existentes; prueba-ordenes.md sin filas; errores de terminal de la pág. 9 sin prueba",
+   "causa": "Lo que se copia y los pasos se apoyan en una prueba que no es el camino del lector, y no dan la forma de cada sistema",
+   "arreglo": "Poner «⌘C / ⌘V en Mac, Ctrl+C / Ctrl+V en Windows»; probar el encargo en la pestaña Code, en Windows y con encargos.csv y CLAUDE.md ya creados, y anotar el resultado; quitar o justificar los dos mensajes de terminal de la pág. 9",
+   "rojo": true
+  },
+  {
+   "id": "V1-F12",
+   "casilla": "E2b",
+   "paginas": [
+    1,
+    10
+   ],
+   "fallo": "El atajo a la pág. 10 salta lo necesario de la pág. 5; el encargo no dice qué Claude, en qué carpeta ni con qué plan, ni qué pedirá el primer arranque",
+   "causa": "El atajo al encargo no lleva consigo lo que el encargo necesita antes de pegarse",
+   "arreglo": "Encima del encargo (pág. 10) y en el atajo de la portada: «Necesitas: la app de Claude con plan de pago, la pestaña Code y la carpeta encargos abierta (pág. 5); inicia sesión si te lo pide»",
+   "rojo": true
+  },
+  {
+   "id": "V1-F13",
+   "casilla": "J2",
+   "paginas": [
+    3,
+    7,
+    9
+   ],
+   "fallo": "Rosa figura con 25 € en la pág. 3 y con 15 € en la pág. 7, sin rótulo de columna; «la app de Claude» y «Claude Code» sin identificar como lo mismo",
+   "causa": "Una misma cifra dicha distinta en dos páginas y un mismo programa con dos nombres",
+   "arreglo": "En la pág. 7 rotular la columna «Falta por cobrar» (o poner 25 € con «pagado 10 €»); en la 5 decir «la app de Claude (incluye Claude Code, pestaña Code)» y usar un solo nombre",
+   "rojo": true
+  },
+  {
+   "id": "V1-F14",
+   "casilla": "B1a",
+   "paginas": [
+    5
+   ],
+   "fallo": "Nombres de modo, botones y dirección de la app («modo Manual», «Permitir una vez», «Open folder…», «claude.com/download») que no constan en la investigación.",
+   "causa": "pieza:antes-del-encargo: nombre de botón, modo o dirección de una herramienta ajena que no consta en la investigación",
+   "arreglo": "Quitar los nombres no investigados: «el modo de permisos» sin nombre, «acepta» en vez de «Permitir una vez», «Abre la carpeta» en el dibujo, y la dirección que cite la documentación consultada (code.claude.com/docs/en/desktop-quickstart).",
+   "rojo": true
+  },
+  {
+   "id": "V1-F15",
+   "casilla": "B1a",
+   "paginas": [
+    3,
+    7
+   ],
+   "fallo": "Rosa figura con 25 € en la pág. 3 y con 15 € sin rótulo en la pág. 7.",
+   "causa": "Una cifra del mismo ejemplo cambia de una página a otra sin rótulo",
+   "arreglo": "En la pág. 7, rotular la columna «falta» o poner «25 € (10 € pagados)».",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V1-F16",
+   "casilla": "B1b",
+   "paginas": [
+    1
+   ],
+   "fallo": "«la tarde de antes te dice qué preparar» promete un aviso automático; el paso 3 exige escribir «mañana».",
+   "causa": "Promesa de portada de que algo ocurre solo cuando el lector tiene que pedirlo",
+   "arreglo": "«la tarde de antes escribes «mañana» y te dice qué preparar».",
+   "rojo": true
+  },
+  {
+   "id": "V1-F17",
+   "casilla": "B1b",
+   "paginas": [
+    3
+   ],
+   "fallo": "Dice que las líneas del archivo están ordenadas por hora; el encargo solo ordena la lista de «mañana».",
+   "causa": "Se atribuye a un archivo o paso un comportamiento que el encargo no pide",
+   "arreglo": "«Una línea por encargo en encargos.csv; al escribir «mañana», Claude te las enseña ordenadas por hora».",
+   "rojo": true
+  },
+  {
+   "id": "V1-F18",
+   "casilla": "B1b",
+   "paginas": [
+    1,
+    4
+   ],
+   "fallo": "«ningún encargo» y «ninguno pide saber de informática» son absolutos sin fuente; la pág. 9 ya trae errores de terminal.",
+   "causa": "Absoluto («ningún», «ninguno») sin búsqueda ni fuente",
+   "arreglo": "«para que no se te pase un encargo» y «Cuatro pasos, sin saber de informática».",
+   "rojo": true
+  },
+  {
+   "id": "V1-F19",
+   "casilla": "B1b",
+   "paginas": [
+    5
+   ],
+   "fallo": "«Programas: ninguno más que la app. Si falta alguno, lo instala tu Claude» no está probado ni documentado.",
+   "causa": "pieza:antes-del-encargo: promesa de instalación o ausencia de requisitos sin prueba",
+   "arreglo": "«Programas: la app; si pide algo más, díselo a Claude (pág. 9)» sin afirmar que lo instala.",
+   "rojo": true
+  },
+  {
+   "id": "V1-F20",
+   "casilla": "B1b",
+   "paginas": [
+    9
+   ],
+   "fallo": "«Casi siempre falla antes de apuntar» (frecuencia) y «instala lo que falta y repite» (sin probar) no tienen fuente.",
+   "causa": "pieza:si-algo-falla: frecuencia o remedio sin fuente ni prueba",
+   "arreglo": "Quitar «Casi siempre falla antes de apuntar» y poner «Dile a Claude lo que ves en pantalla y pregunta qué hacer».",
+   "rojo": true
+  },
+  {
+   "id": "V1-F21",
+   "casilla": "B1b",
+   "paginas": [
+    7
+   ],
+   "fallo": "«compras lo que falte» y «Horneas en el orden de recogida» son consejos del autor presentados junto a lo que hace la hoja.",
+   "causa": "Consejo que la fuente no tiene mezclado con lo que hace la herramienta",
+   "arreglo": "Dejar solo lo que hace la hoja: «Escribes «mañana» y ves la lista de lo que preparar» y «Al entregar, ves lo que falta por cobrar».",
+   "leve": true,
+   "rojo": false
+  },
+  {
+   "id": "V1-F22",
+   "casilla": "B2",
+   "paginas": [
+    5
+   ],
+   "fallo": "Da por visto el recorrido en la pestaña Code (modo de permisos, aceptar el permiso) y vale sin distinguir Mac y Windows; notas-para-el-dueno.md lo lista como sin probar.",
+   "causa": "pieza:antes-del-encargo: pasos de la app y sistemas operativos dados por vistos sin prueba ni documentación oficial",
+   "arreglo": "Limitarse a lo que dice la documentación oficial (pestaña Code, carpeta local, plan de pago) y no describir clics ni el aviso de permiso.",
+   "rojo": true
+  }
+ ]
+}

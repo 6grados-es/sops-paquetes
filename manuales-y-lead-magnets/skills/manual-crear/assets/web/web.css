@@ -1,0 +1,207 @@
+/* Capa web de un manual: va después del CSS del propio manual y lo convierte en una sola columna.
+   Todo lo nuestro empieza por w- para no chocar con las clases de cada manual. */
+html,html body{background:#fff;margin:0;scroll-behavior:auto}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:68px}
+html body{font-size:18px;line-height:1.55;counter-reset:none}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+
+.w-arriba{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--linea);min-height:60px}
+.w-arriba .w-nombre{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 16px var(--f-tit)}
+.w-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1.5px solid var(--tinta);border-radius:999px;background:#fff;color:var(--tinta);font:600 16px var(--f-txt);cursor:pointer;white-space:nowrap;text-decoration:none}
+.w-btn:hover{background:var(--suave)}
+.w-btn.w-fuerte{background:var(--tinta);color:#fff}
+.w-btn.w-fuerte:hover{background:#000}
+
+.w-marco{display:block;max-width:1200px;margin:0 auto}
+.w-indice{display:none;background:#fff;padding:8px 12px 16px;border-bottom:1px solid var(--linea)}
+.w-indice.w-abierto{display:block;position:fixed;left:0;right:0;top:61px;bottom:0;overflow:auto;z-index:39}
+.w-indice ol{list-style:none;margin:0;padding:0}
+.w-indice a{display:block;padding:11px 10px;font:500 16px/1.35 var(--f-txt);color:var(--tinta);text-decoration:none;border-left:3px solid transparent}
+.w-indice a[aria-current="true"]{border-left-color:var(--acento);font-weight:700;background:var(--suave)}
+.w-columna{max-width:760px;margin:0 auto;padding:0 18px 80px;background:#fff;min-width:0}
+.w-indice .w-parte>a{font-weight:600}
+.w-indice .w-parte ol{display:none;padding:0 0 6px 14px}
+.w-indice .w-parte.w-activa ol,.w-indice.w-abierto .w-parte.w-activa ol{display:block}
+.w-indice .w-parte ol a{padding:6px 10px;font-size:15px}
+.w-indice .w-parte.w-activa>a{border-left-color:var(--acento);background:var(--suave);font-weight:700}
+/* lo que se descarga con el manual: siempre a la vista al pie de la barra; en el móvil, al final del índice */
+.w-recursos{position:static;display:block;flex:none;margin:12px 0 0;padding:14px;background:#fff;border:1px solid #d9d4d6;border-radius:12px}
+.w-recursos h2{margin:0 0 8px;font:700 13px/1 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta,#1c2430)}
+.w-indice .w-recursos a.w-skill{display:flex;align-items:center;gap:9px;padding:7px 0;border:0;font:600 15px/1.3 var(--f-txt);overflow-wrap:anywhere}
+.w-indice .w-recursos a.w-skill:hover{background:none;color:var(--acento)}
+.w-recursos svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.w-indice .w-recursos a.w-btn{display:flex;gap:8px;margin:6px 0 0;padding:0 14px;border:1.5px solid var(--tinta);border-radius:999px;background:var(--tinta);color:#fff;font:600 15px var(--f-txt)}
+@media (min-width:1000px){
+  /* ocupa la pantalla: los dibujos crecen con ella (web.js) y el texto suelto se queda en un renglón que se lee bien */
+  .w-marco{display:grid;max-width:1640px;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start;padding:0 16px}
+  .w-columna .pag>:is(p,ul,ol,blockquote){max-width:860px}
+  /* la barra es una pieza aparte: su fondo, su borde y su título */
+  .w-indice{display:flex;flex-direction:column;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:hidden;margin:16px 0;padding:0 10px 12px;background:#f3f1f2;border:1px solid #d9d4d6;border-radius:16px}
+  .w-indice>ol{flex:1 1 auto;min-height:120px;overflow:auto;overscroll-behavior:contain}
+  .w-indice::before{content:"Índice";display:block;flex:none;margin:0 -10px 8px;padding:15px 20px 11px;background:#f3f1f2;border-bottom:1px solid #d9d4d6;font:700 13px/1 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta,#1c2430)}
+  .w-indice a{border-radius:9px;border-left:4px solid transparent}
+  .w-indice a:hover{background:#e7e3e5}
+  .w-indice a[aria-current="true"],.w-indice .w-parte.w-activa>a{background:var(--tinta,#1c2430);color:#fff;font-weight:700;border-left-color:var(--acento)}
+  .w-indice .w-parte ol a{color:#3d3739}
+  .w-indice .w-parte ol a[aria-current="true"]{background:#fff;color:var(--tinta,#1c2430);border-left-color:var(--acento);font-weight:700;box-shadow:0 0 0 1px #d9d4d6}
+  .w-btn-indice{display:none}
+  .w-columna{margin:0;width:100%;max-width:none;box-sizing:border-box;padding:0 40px 100px}
+}
+
+@media (min-width:1200px){
+  html body .w-columna .pag.w-port{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:40px;align-items:start}
+  .w-columna .w-port>*{grid-column:1}
+  .w-columna .w-port>.w-port-d{grid-column:2;grid-row:1/span 60;align-self:center}
+}
+
+/* la hoja deja de ser una hoja */
+html body .w-columna .pag{width:auto!important;height:auto!important;min-height:0!important;max-width:100%;overflow:visible!important;margin:0!important;padding:64px 0 0!important;border:0;box-shadow:none;page-break-after:auto;break-after:auto}
+html body .w-columna .pag::before,html body .w-columna .pag::after{content:none!important}
+html body .w-columna .pag:first-child{padding-top:28px!important}
+html body .w-columna .pag.w-sigue{padding-top:18px!important}
+html body .w-columna .pag.w-tinta{padding:32px 22px!important;border-radius:14px;margin:18px 0!important;border:0}
+html body .w-columna .pag:not(.w-tinta){background:transparent!important}
+.w-columna .pag>*{max-width:100%}
+.w-columna .pag :where(div,p,ul,ol,li,h1,h2,h3,blockquote,figure,span,a,b,small,cite,em,strong){min-width:0;overflow-wrap:break-word}
+.w-columna figure{margin-left:0;margin-right:0}
+.w-columna img{max-width:100%;object-fit:contain}
+.w-columna a{color:inherit;text-decoration:none}
+/* un enlace es un botón pequeño, nunca un subrayado */
+.w-columna :not(svg *):is(a.w-rem,p a[href],li a[href]){border:1.5px solid var(--tinta);border-radius:8px;padding:1px 8px;font-weight:600;display:inline-block;box-sizing:border-box;max-width:100%;line-height:1.35;vertical-align:baseline;margin:2px 0}
+.w-columna :not(svg *):is(a.w-rem,p a[href],li a[href]):hover{background:var(--suave)}
+.w-paso{cursor:pointer;min-height:44px}
+.w-paso:hover{background-color:var(--suave)}
+.w-lleno{max-width:100%}
+html body .w-columna .w-sf-before::before,html body .w-columna .w-sf-after::after{content:none!important}
+html body .w-columna .w-cab{display:block;width:100%;margin:0 0 14px}
+html body .w-columna [data-pieza="prompt"] .w-cab{box-sizing:border-box;padding:8px 14px;margin:0}
+
+.w-g{grid-template-columns:var(--w-cols)!important}
+.w-fr>*{min-width:0}
+html body .w-apila{flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;grid-template-columns:minmax(0,1fr)!important}
+html body .w-apila>*{flex:0 0 auto!important;width:auto!important;max-width:100%!important;grid-column:auto!important;grid-row:auto!important}
+.w-para{min-width:0;max-width:100%;flex:1 1 auto}
+.w-fw{flex-wrap:wrap!important}
+.w-fx{flex-wrap:wrap!important}
+.w-fx>*{flex:1 1 240px}
+.w-tabla{width:100%!important;max-width:100%}
+@media (max-width:640px){.w-tabla :is(td,th){overflow-wrap:anywhere;padding-left:4px!important;padding-right:4px!important;min-width:0!important;width:auto!important}}
+
+/* dibujos, capturas y maquetas: a escala, con ampliar */
+.w-fig{position:relative;width:100%;max-width:100%;min-width:0;margin:14px 0;overflow-x:clip;overflow-y:visible;flex:0 1 auto;align-self:stretch}
+.w-fig>*{margin-left:auto!important;margin-right:auto!important}
+.w-fig.w-zoom{cursor:zoom-in}
+/* la lupa va debajo del dibujo, nunca encima: así no tapa nada */
+.w-fig.w-zoom:not(.w-chico)::after{content:"Ampliar";display:block;width:max-content;height:26px;box-sizing:border-box;margin:8px 0 0 auto;padding:0 10px 0 29px;border:1px solid #8f8789;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231c2430' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='6.8' cy='6.8' r='4.8'/%3E%3Cpath d='M10.4 10.4 14.4 14.4M4.8 6.8h4M6.8 4.8v4'/%3E%3C/svg%3E") no-repeat 9px 50%/14px 14px;color:var(--tinta,#1c2430);font:600 13px/24px var(--f-txt);letter-spacing:0;text-transform:none}
+.w-fig.w-zoom.w-mini:not(.w-chico)::after{content:"";width:26px;padding:0;background-position:50% 50%}
+.w-fig svg{overflow:visible}
+/* un svg dentro de otro recorta, como en el PDF: si no, las capturas recortadas se salen y tapan lo de debajo */
+.w-fig svg svg:not([overflow]){overflow:hidden}
+.w-fig.w-desliza{overflow-x:auto;min-width:0;max-width:100%}
+
+/* en el móvil, un dibujo de letra pequeña se ve entero y lleva debajo su botón para verlo grande */
+.w-pista{display:block;margin:-4px auto 18px;padding:9px 16px;border:1px solid var(--tinta);border-radius:999px;background:#fff;color:var(--tinta);font:600 15px/1.2 var(--f-txt);cursor:pointer}
+
+/* el encargo, entero y en un bloque */
+.w-enc-cab h2{margin:0 0 10px;font:700 38px/1.1 var(--f-mano)}
+.w-enc-cab p,.w-enc-fin{margin:0 0 14px;font-size:18px}
+html body .w-columna .prompt-caja:has(>.w-enc-cab){border:0!important;background:none!important;padding:0!important}
+html body .w-columna .w-enc{border:2px solid var(--tinta)!important;border-radius:12px!important;padding:20px!important;background:var(--suave)!important;margin:0!important}
+.w-de-encargo .w-copiar-fila{justify-content:flex-start}
+.w-de-encargo .w-copiar{min-height:48px}
+
+/* órdenes y bloques para pegar */
+html body .w-columna .w-bloque{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;font-size:16px!important;line-height:1.55!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;columns:auto!important}
+html body .w-columna .w-bloque *{font-size:inherit!important}
+.w-copiar-fila{display:flex;justify-content:flex-end;margin:6px 0 10px}
+.w-copiar{min-height:40px}
+
+svg a.w-rem{cursor:pointer}
+.w-casilla{cursor:pointer}
+span.w-casilla,i.w-casilla,u.w-casilla,div.w-casilla,b.w-casilla,em.w-casilla,s.w-casilla{position:relative;text-decoration:none;flex:none}
+.w-casilla:not(g)[aria-checked="true"]{background:var(--tinta)!important;border-color:var(--tinta)!important}
+.w-casilla:not(g)[aria-checked="true"]::after{content:"";position:absolute;left:32%;top:12%;width:26%;height:54%;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.w-casilla:not(g)::before{content:"";position:absolute;inset:-10px}
+.w-casilla .w-ok{fill:none;stroke:var(--acento);stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.w-casilla[aria-checked="true"] .w-ok{visibility:visible}
+
+.w-aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:24px;background:var(--tinta);color:#fff;font:600 16px/1.4 var(--f-txt);z-index:60}
+.w-aviso[hidden]{display:none}
+/* ventana flotante: la página se sigue viendo detrás, oscurecida */
+dialog.w-lupa{width:max-content;height:auto;max-width:min(1500px,90vw);max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;color:var(--tinta);box-shadow:0 24px 70px -12px rgba(0,0,0,.45)}
+dialog.w-lupa::backdrop{background:rgba(0,0,0,.38)}
+html:has(dialog.w-lupa[open]){overflow:hidden}
+dialog.w-lupa[open]{display:flex;flex-direction:column}
+.w-lupa-barra{display:flex;flex:none;gap:12px;padding:10px 12px 10px 22px;border-bottom:1px solid var(--linea)}
+.w-lupa-tit{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px}
+.w-cerrar{flex:none;min-width:56px}
+.w-lupa-hoja{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;background:#fff}
+html body .w-lupa .w-lupa-hoja .w-fig>*{cursor:default}
+.w-lupa-barra{position:relative;z-index:2;background:#fff;align-items:center}
+.w-lupa-nota{font-size:14px;line-height:1.3;color:#5d5557}.w-lupa-nota[hidden]{display:none}
+/* la copia lleva la clase de su página: sin el marco de la hoja */
+html body .w-lupa .pag::before,html body .w-lupa .pag::after{content:none!important}
+
+@media (max-width:640px){
+  dialog.w-lupa{max-width:calc(100vw - 20px)}
+  .w-lupa-barra{padding-left:14px}.w-lupa-tit{font-size:16px}
+  /* en el móvil, un solo botón que acompaña mientras se ve el encargo */
+  .w-de-encargo .w-copiar-fila:first-child{display:none}
+  .w-de-encargo .w-copiar-fila:last-child{position:sticky;bottom:0;z-index:5;margin:0;padding:10px 0 12px;background:#fff}
+  .w-de-encargo .w-copiar{width:100%}
+  /* por encima del botón que lo lanza */
+  .w-aviso{bottom:92px!important}
+  html body .w-columna .pag{padding-top:52px!important}
+  html body .w-columna .pag.w-sigue{padding-top:14px!important}
+  .w-columna{padding:0 18px 90px}
+  .w-arriba .w-nombre{font-size:16px}
+  .w-arriba{gap:6px;padding:8px 8px}
+  .w-arriba .w-btn{padding:0 11px}
+  .w-con-encargo .w-nombre{visibility:hidden}
+  .w-g{grid-template-columns:var(--w-cols-m)!important}
+  .w-g1>*{grid-column:auto!important;grid-row:auto!important}
+  .w-g3>*{grid-row:auto!important}
+  .w-g3>:nth-child(1){grid-column:1!important}.w-g3>:nth-child(2){grid-column:2!important}
+  html body .w-columna .w-g3>:nth-child(3){grid-column:2!important;justify-self:start!important;text-align:left!important}
+  .w-fx{flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important}
+  .w-fx>*{flex:0 0 auto!important;width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+  .w-lleno{width:100%!important}
+  .w-pi{padding-left:18px!important}.w-pd{padding-right:18px!important}.w-pa{padding-top:22px!important}.w-pb{padding-bottom:22px!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.w-arriba,.w-indice,.w-copiar-fila,.w-aviso{display:none!important}.w-fig::after{content:none!important}}
+/* en una fila, lo que solo lleva un dibujo o una captura no se queda sin ancho */
+html body .w-columna :is(.w-fw,.w-fr,.w-fx)>*:has(>.w-fig:only-child){flex:1 1 240px!important;min-width:0}
+html body .w-columna :is(.w-fw,.w-fr,.w-fx)>*>.w-fig:only-child{width:100%}
+html body .w-columna .pag>.w-rotulo{position:static!important;display:inline-block;width:auto;margin:0 0 12px;padding:2px 12px;border:1px solid #8f8789;border-radius:14px;font-size:16px;color:#5d5557;background:#fff}
+
+/* leyendas a, b, c: cada letra con su texto al lado y aire entre una y otra */
+.w-columna .w-ley{display:block;position:relative;padding-left:40px;margin:0 0 10px}
+.w-columna .w-ley>.chip:first-child{position:absolute;left:0;top:0;margin:0 !important}
+/* «¿Quieres ampliarlo?»: la pregunta ocupa lo suyo y el texto, el resto */
+@media (min-width:641px){.w-columna .amplia.w-fx>.q{flex:0 0 auto !important;max-width:32% !important;width:auto !important}.w-columna .amplia.w-fx>:not(.q){flex:1 1 0 !important;width:auto !important}}
+
+.w-junto{white-space:nowrap}.w-junto>a{white-space:normal;max-width:calc(100% - 1ch) !important}
+/* 23-dic: fallos del molde que cada web arreglaba por su cuenta */
+html body .w-columna a.zip,html body .w-columna a.boton{color:#fff}
+html body .w-columna .pag:has(>.billete:empty){display:none!important}
+html body .w-columna .cab>.hilo{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important}
+html body .w-columna .cab>.hilo>.w-fig{pointer-events:none;cursor:default;width:240px!important;margin:0!important;padding:0!important}
+html body .w-columna .cab>.hilo>.w-fig::after,html body .w-columna .cab>.hilo .w-pista{display:none!important}
+html body .w-columna .cab>.hilo em{white-space:nowrap}
+@media(max-width:700px){html body .w-columna .cab:has(>.hilo){flex-wrap:wrap!important;gap:6px 12px!important}html body .w-columna .cab>.hilo>.w-fig{width:190px!important}}
+html body .w-columna .ph>.w-fig:has(>.hilo){pointer-events:none;cursor:default}
+html body .w-columna .ph>.w-fig:has(>.hilo)::after,html body .w-columna .ph>.w-fig:has(>.hilo)+.w-pista{display:none!important}
+@media(max-width:700px){
+  html body .w-columna .pag .ph:has(>.w-fig>.hilo){flex-wrap:wrap!important}
+  html body .w-columna .pag .ph:has(>.w-fig>.hilo)>div:not(.w-fig){flex:1 1 100%!important}
+  html body .w-columna .pag .ph>.w-fig:has(>.hilo){flex:0 0 auto!important;width:240px!important;align-self:flex-start!important}
+  html body .w-columna .ph>.w-fig>.hilo{zoom:1!important}
+  html body .w-columna .w-fr{flex-wrap:wrap!important;gap:4px 16px!important}
+}
+
+/* la caja que trae el encargo no lo pone al lado de su cabecera: el encargo va a todo el ancho */
+html body .w-columna .w-fx:has(>.w-de-encargo){flex-direction:column!important;padding:14px!important;gap:12px!important;align-items:stretch!important;flex-wrap:nowrap!important}
+html body .w-columna .w-fx:has(>.w-de-encargo)>*{flex:0 0 auto!important;width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+/* con una letra ancha en marca.json el botón se salía en el móvil: parte en dos líneas */
+@media (max-width:640px){.w-arriba{gap:6px}.w-arriba .w-btn{padding:0 10px}.w-arriba .w-encargo{white-space:normal;min-width:0;flex:0 1 auto;line-height:1.2;text-align:center;font-size:14px}}

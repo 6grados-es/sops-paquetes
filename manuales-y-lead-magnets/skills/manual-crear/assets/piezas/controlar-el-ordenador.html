@@ -1,0 +1,24 @@
+<!-- pieza:controlar-el-ordenador -->
+<!-- para: activar que Claude maneje el ordenador y qué contestar a sus permisos -->
+<!-- fuente: https://code.claude.com/docs/en/desktop · 24-dic-2026 (Capabilities, «Enable computer use», macOS 14, sus dos permisos, plan de pago) -->
+<!-- fuente: https://code.claude.com/docs/en/permission-modes · 22-dic-2026 -->
+<!-- fuente: https://support.apple.com/es-es/guide/mac-help/mchld6aa7d23/mac · 23-dic-2026 (nombre del panel) -->
+<style>
+.pz-control{break-inside:avoid;margin:4mm 0}
+.pz-control h3{font-family:var(--f-tit);font-size:14pt;margin-bottom:3mm}
+.pz-control ol{list-style:none;counter-reset:c}
+.pz-control li{counter-increment:c;position:relative;padding:0 0 4mm 12mm;break-inside:avoid}
+.pz-control li::before{content:counter(c);position:absolute;left:0;top:0;width:8mm;height:8mm;border-radius:50%;background:var(--acento);color:var(--papel);text-align:center;line-height:8mm;font-family:var(--f-tit)}
+.pz-control li:not(:last-child)::after{content:"";position:absolute;left:4mm;top:9mm;bottom:1mm;border-left:1.5px solid var(--acento)}
+.pz-control h4{font-family:var(--f-tit);font-size:11pt}
+</style>
+<div class="pz-control" data-pieza="linea-tiempo">
+<h3>Deja que Claude maneje tu ordenador</h3>
+<ol>
+<li><h4>Actívalo en la app</h4><p>Ajustes (Settings) › Capacidades (Capabilities) y enciende «Enable computer use» (control del ordenador). Pide un plan de pago.</p></li>
+<li><h4>Solo en Mac: dale paso</h4><p>Con macOS 14 o posterior, en Ajustes del Sistema › Privacidad y seguridad, enciende Claude en «Accesibilidad» y en «Grabación de pantalla y del audio del sistema».</p></li>
+<li><h4>Pídeselo y contesta</h4><p>Escribe: «Controla mi ordenador para {{TAREA}}». Si te pide permiso, lee para qué es: si es lo que has pedido, permítelo; si no, di que no.</p></li>
+</ol>
+<p>Puede preguntarte o no, según tu modo de permisos: míralo antes. Las contraseñas y los pagos los haces tú.</p>
+</div>
+<!-- /pieza:controlar-el-ordenador -->

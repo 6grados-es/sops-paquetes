@@ -1,0 +1,55 @@
+{
+ "manual": "encargos-de-tartas",
+ "vuelta": 3,
+ "veredicto": "ARREGLAR",
+ "fallos": [
+  {
+   "id": "V1-F11",
+   "casilla": "E2a",
+   "paginas": [
+    5,
+    9,
+    10
+   ],
+   "fallo": "Copiar y pegar sin tecla por sistema; encargo sin probar en la app, en Windows ni con archivos ya existentes; prueba-ordenes.md sin filas; errores de terminal de la pág. 9 sin prueba",
+   "causa": "Lo que se copia y los pasos se apoyan en una prueba que no es el camino del lector, y no dan la forma de cada sistema",
+   "arreglo": "Poner «⌘C / ⌘V en Mac, Ctrl+C / Ctrl+V en Windows»; probar el encargo en la pestaña Code, en Windows y con encargos.csv y CLAUDE.md ya creados, y anotar el resultado; quitar o justificar los dos mensajes de terminal de la pág. 9",
+   "rojo": true
+  },
+  {
+   "id": "V1-F22",
+   "casilla": "B2",
+   "paginas": [
+    5
+   ],
+   "fallo": "Da por visto el recorrido en la pestaña Code (modo de permisos, aceptar el permiso) y vale sin distinguir Mac y Windows; notas-para-el-dueno.md lo lista como sin probar.",
+   "causa": "pieza:antes-del-encargo: pasos de la app y sistemas operativos dados por vistos sin prueba ni documentación oficial",
+   "arreglo": "Limitarse a lo que dice la documentación oficial (pestaña Code, carpeta local, plan de pago) y no describir clics ni el aviso de permiso.",
+   "rojo": true
+  },
+  {
+   "id": "V3-F1",
+   "casilla": "B2",
+   "paginas": [
+    5
+   ],
+   "fallo": "La pág. 5 dice «Probado con Claude en un Mac. En Windows y con los clics de la app no lo hemos probado». El PDF habla de sus propias pruebas fuera del encargo y confiesa que el recorrido de la app no está probado.",
+   "causa": "El texto del manual cuenta qué se ha probado o no («probado», «no lo hemos probado») en vez de afirmar solo lo que respalda la documentación oficial o la prueba hecha.",
+   "arreglo": "Quitar la frase de la pág. 5 y dejar los pasos de la app solo con lo que dice la documentación oficial citada (pestaña Code, abrir carpeta, plan de pago); lo no probado va solo en notas-para-el-dueno.md.",
+   "rojo": true
+  },
+  {
+   "id": "V3-F2",
+   "casilla": "G2",
+   "paginas": [
+    6,
+    9
+   ],
+   "fallo": "Rótulos de dibujo a 9,4 pt (Luis, Tú, Claude, La hoja, pág. 6) y a 8,0-8,7 pt (Te lo piden, Queda para luego, Sin día ni hora, pág. 9): se leen justos al imprimir.",
+   "causa": "Letra de menos de 10 pt en los rótulos de un dibujo.",
+   "arreglo": "Subir esos rótulos a 10 pt o más.",
+   "leve": true,
+   "rojo": false
+  }
+ ]
+}

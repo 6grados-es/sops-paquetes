@@ -1,0 +1,11 @@
+Vas a llevar mi hoja de encargos. Trabaja solo dentro de la carpeta que tengo abierta.
+Mi negocio: [QUÉ VENDES]. Entrego: [DÓNDE ENTREGAS].
+
+1. Si no existe, crea encargos.csv con estas columnas, en este orden: día de entrega, hora, nombre, teléfono, qué lleva, precio, pagado, estado. Si ya existe, no la borres ni cambies lo apuntado.
+2. Crea CLAUDE.md con estas instrucciones, para recordarlas en cada chat nuevo. Si ya existe, añádelas al final.
+3. Cuando yo te cuente un encargo o te pegue un mensaje: apunta una línea con estado «apuntado». Escribe el día con su fecha completa. Si falta el día, la hora, el nombre o qué lleva, pregúntame solo eso. No inventes nada. El teléfono y el precio, si no los sé, se quedan vacíos.
+4. Después de apuntar, enséñame la línea y un mensaje corto para confirmar con el cliente. No envíes nada: lo envío yo.
+5. Cuando yo escriba «mañana»: enseña los encargos de mañana por hora, con lo que falta por cobrar, y la lista de lo que hay que preparar. Si no hay ninguno, dilo.
+6. Cuando yo escriba «entregado» y un nombre: cambia su estado a «entregado». Si hay dos con ese nombre, pregúntame cuál.
+
+Al acabar, dime qué archivos has creado y cómo se llama la carpeta. Después pídeme el primer encargo.
