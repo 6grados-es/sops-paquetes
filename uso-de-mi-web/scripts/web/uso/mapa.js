@@ -23,17 +23,18 @@
     const deEntrada = () => (matchMedia('(hover:hover) and (pointer:fine)').matches ? 'ordenador' : 'movil');
     // solo páginas de esta web, y no el propio panel
     function buena(r) { try { const u = new URL(r, location.origin); return u.origin === location.origin && !/^\/(uso|api)(\/|\.html?$|$)/.test(u.pathname) ? u.pathname + u.search : M.abre; } catch (_) { return M.abre; } }
-    const delHash = () => { const m = /^#(mapa|ratones)=(.*)$/.exec(location.hash); if (!m) return null; let ruta = M.abre; try { ruta = buena(decodeURI(m[2])); } catch (_) {} return { ruta, capa: m[1] === 'ratones' ? 'raton' : '' }; };
-    const direccion = (r) => location.pathname + location.search + (r ? (E.capa === 'raton' ? '#ratones=' : '#mapa=') + r : '');
+    const delHash = () => { const m = /^#(mapa|ratones|dedos)=(.*)$/.exec(location.hash); if (!m) return null; let ruta = M.abre; try { ruta = buena(decodeURI(m[2])); } catch (_) {} return { ruta, capa: m[1] === 'mapa' ? '' : 'raton', ap: { ratones: 'ordenador', dedos: 'movil' }[m[1]] }; };
+    const direccion = (r) => location.pathname + location.search + (r ? (E.capa !== 'raton' ? '#mapa=' : E.aparato === 'movil' ? '#dedos=' : '#ratones=') + r : '');
 
     // lo que la web tenga guardado en este navegador (un carrito, un aviso aceptado) se deja como estaba al cerrar; lo del panel («uso-») no se toca
     function guardado() { const g = {}; try { for (const k of Object.keys(localStorage)) if (k.indexOf('uso-') !== 0) g[k] = localStorage.getItem(k); } catch (_) {} return g; }
 
     // ——— abrir y cerrar ———
-    function abre(ruta, sinHistoria, capa) {
+    function abre(ruta, sinHistoria, capa, ap) {
       if (caja) return;
-      E.capa = capa || (E.capa === 'raton' ? 'clic' : E.capa); if (E.capa === 'raton' && api.estado().quien === 'movil') api.quien('ordenador');   // en el móvil no hay ratón
-      const q = E.capa === 'raton' ? 'ordenador' : api.estado().quien;
+      E.capa = capa || (E.capa === 'raton' ? 'clic' : E.capa);
+      if (ap && api.estado().quien !== 'todo' && api.estado().quien !== ap) api.quien(ap);
+      const q = ap || api.estado().quien;
       E.aparato = q === 'todo' ? deEntrada() : q; E.ruta = buena(ruta || M.abre); E.juntas = null; E.fallos = 0;
       deja = guardado(); try { localStorage.setItem('medir-no', '1'); } catch (_) {}   // si está medir-mi-web al lado, tampoco cuenta esto
       caja = document.createElement('div'); caja.className = 'sobre'; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-label', 'La web con los datos encima');
@@ -53,7 +54,7 @@
       if (!sinHistoria) history.replaceState(null, '', direccion(''));
       const b = api.app.querySelector('[data-sobre]'); if (b) b.focus();
     }
-    addEventListener('popstate', () => { const r = delHash(); if (!r) cierra(true); else if (!caja && api.estado().datos) abre(r.ruta, true, r.capa); });
+    addEventListener('popstate', () => { const r = delHash(); if (!r) cierra(true); else if (!caja && api.estado().datos) abre(r.ruta, true, r.capa, r.ap); });
     addEventListener('keydown', (ev) => { if (caja && ev.key === 'Escape') { if (!$('.s-ficha').hidden) suelta(); else if (!ratones.suelta()) cierra(); } });
     addEventListener('resize', () => { if (caja) mide(); });
 
@@ -81,6 +82,7 @@
     // la llama uso-medir.js desde dentro, con los nombres que él usa para contar
     function lista(w, nombres) {
       if (!caja || w !== marco.contentWindow) return;
+      const otraVez = V && V.w === w; if (otraVez) V.host.remove();   // una aplicación ha cambiado de pantalla sin cargar otra
       const d = w.document, host = d.createElement('div'); host.setAttribute('data-mapa', '');
       const s = host.attachShadow({ mode: 'open' });
       s.innerHTML = '<style>' + ESTILO + window.USO_RATONES.ESTILO + '</style><div class="doc"></div><div class="fix"></div>';
@@ -90,10 +92,12 @@
       if (E.aparato === 'movil') d.documentElement.style.scrollbarWidth = 'none';
       for (const e of ['click', 'pointerdown', 'mousedown', 'touchstart']) host.addEventListener(e, (ev) => ev.stopPropagation(), { passive: true });
       const ensucia = () => { if (V && V.w === w) V.sucio = true; };
+      if (!otraVez) {
       w.addEventListener('scroll', ensucia, { passive: true, capture: true }); w.addEventListener('resize', ensucia);
       for (const e of ['wheel', 'touchmove']) w.addEventListener(e, () => ratones.suelta(), { passive: true });   // quien mueve la página deja de seguir a nadie
       new w.MutationObserver(ensucia).observe(d.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'href', 'style', 'aria-hidden'] });
       vigila(w, d);
+      }
       E.ruta = w.location.pathname + w.location.search; E.sinMedir = false; history.replaceState(null, '', direccion(E.ruta));
       avisa(''); suelta(); datos();
     }
@@ -118,7 +122,7 @@
 
     // ——— las cifras de la página y el aparato que se ven ———
     // las páginas de una misma carpeta («carpeta/*» en el mapa de la web) se pueden ver juntas o de una en una
-    const grupo = () => { const g = V && S.paginas.find((x) => x[0].slice(-1) === '*' && U.casa(x[0], V.nombres.pagina)); return g ? g[0] : ''; };
+    const grupo = () => { const g = V && S.paginas.find((x) => x[0].slice(-1) === '*' && (S.rutas || []).indexOf(x[0]) < 0 && U.casa(x[0], V.nombres.pagina)); return g ? g[0] : ''; };
     function datos() {
       const e = api.estado(); if (!caja || !e.datos) return;
       V && V.host.shadowRoot.querySelectorAll('.doc,.fix').forEach((x) => x.classList.remove('trae'));
@@ -133,7 +137,7 @@
         V.ratonesHay = p === S.partes.pagina && e.ratones; if (E.capa === 'raton' && !V.ratonesHay) ponCapa('clic');
         repasa();
       }
-      barra(); if (V && E.capa === 'raton') { ratones.entra(caja); mide(); ratones.datos(V, e); }
+      barra(); if (V && E.capa === 'raton') { ratones.entra(caja); mide(); ratones.datos(V, Object.assign({ mv: E.aparato === 'movil' }, e)); }
       if (V && V.sel) ficha();
     }
     function ponCapa(c) { E.capa = c; if (c !== 'raton' && ratones.dentro()) { ratones.sale(); mide(); } history.replaceState(null, '', direccion(E.ruta)); }
@@ -311,7 +315,7 @@
     // ——— la barra, fuera de la web ———
     function denominador() {
       if (E.sinMedir) return 'Esta página no se mide'; if (!V || !V.R) return 'Cargando…';
-      if (E.capa === 'raton') { const n = ratones.cuantos(); return !n ? 'Todos los ratones a la vez' : num(n) + (n === 1 ? ' visita dejó' : ' visitas dejaron') + ' ver su ratón'; }
+      if (E.capa === 'raton') { const n = ratones.cuantos(); const mv = E.aparato === 'movil'; return !n ? (mv ? 'Todos los dedos a la vez' : 'Todos los ratones a la vez') : num(n) + (n === 1 ? ' visita dejó' : ' visitas dejaron') + (mv ? ' ver su dedo' : ' ver su ratón'); }
       const v = V.R.vista.v; if (!v) return 'Nadie la ha visto en estas fechas';
       const que = V.juntas ? 'estas páginas' : 'esta página';
       return v >= U.POCAS ? 'De las ' + num(v) + ' visitas que vieron ' + que : v === 1 ? '1 visita vio ' + que : num(v) + ' visitas vieron ' + que + ': pocas para dar porcentajes';
@@ -324,7 +328,7 @@
       $('.s-barra').innerHTML = (e.demo ? '<div class="franja demo"><b>Ejemplo.</b> Todas las cifras son inventadas.</div>' : '') +
         '<div class="s-fila"><button type="button" class="pastilla s-cerrar" data-foco="cerrar">' + ico('cerrar') + 'Cerrar</button><div class="s-que"><b>' + esc(nombrePagina()) + '</b><span>' + denominador() + '</span></div>' +
         '<div class="grupo s-ap" role="group" aria-label="Aparato">' + b('ap', 'movil', 'Ver móvil', E.aparato === 'movil', 'movil') + b('ap', 'ordenador', 'Ver ordenador', E.aparato === 'ordenador', 'ordenador') + '</div></div>' +
-        '<div class="s-fila dos"><div class="grupo" role="group" aria-label="Qué se ve">' + b('capa', 'clic', 'Ver qué pulsan', E.capa === 'clic', 'clic') + b('capa', 'tiempo', 'Ver dónde se paran', E.capa === 'tiempo', 'tiempo') + (V && V.ratonesHay ? b('capa', 'raton', 'Ver los ratones', E.capa === 'raton', 'raton') : '') + '</div>' +
+        '<div class="s-fila dos"><div class="grupo" role="group" aria-label="Qué se ve">' + b('capa', 'clic', 'Ver qué pulsan', E.capa === 'clic', 'clic') + b('capa', 'tiempo', 'Ver dónde se paran', E.capa === 'tiempo', 'tiempo') + (V && V.ratonesHay ? (E.aparato === 'movil' ? b('capa', 'raton', 'Ver los dedos', E.capa === 'raton', 'dedo') : b('capa', 'raton', 'Ver los ratones', E.capa === 'raton', 'raton')) : '') + '</div>' +
         '<div class="grupo s-fechas" role="group" aria-label="Fechas">' + [[1, 'Ver hoy'], [7, 'Ver 7 días'], [28, 'Ver 28 días']].map(([n, t]) => b('rango', n, t, e.rango === n)).join('') + b('rango', 'x', 'Elegir fechas', propio) +
         (propio ? '<span class="fechas"><input type="date" data-d aria-label="Desde" value="' + d + '" max="' + e.hoy + '"><input type="date" data-h aria-label="Hasta" value="' + h + '" max="' + e.hoy + '"></span>' : '') + '</div>' +
         (g && E.capa !== 'raton' ? '<div class="grupo" role="group" aria-label="De cuáles">' + b('juntas', '', 'Ver solo esta', !V.juntas) + b('juntas', '1', 'Ver todas: ' + nombrePagina(), V.juntas) + '</div>' : '') + '</div>' +
@@ -333,10 +337,9 @@
       $('.s-cerrar').onclick = () => cierra();
       al('[data-capa]', (x) => {
         const c = x.dataset.capa; if (c === E.capa) return; ponCapa(c); suelta();
-        if (c === 'raton' && E.aparato === 'movil') return cambia('ordenador');
         if (c === 'raton') return datos(); if (V) repasa(); barra();
       });
-      al('[data-ap]', (x) => { if (E.aparato === x.dataset.ap) return; if (E.capa === 'raton') ponCapa('clic'); cambia(x.dataset.ap); });
+      al('[data-ap]', (x) => { if (E.aparato === x.dataset.ap) return; cambia(x.dataset.ap); });
       al('[data-rango]', (x) => api.rango(x.dataset.rango === 'x' ? e.fechas : Number(x.dataset.rango)));
       al('[data-juntas]', (x) => { E.juntas = !!x.dataset.juntas; suelta(); datos(); });
       const i = caja.querySelector('[data-d]'), j = caja.querySelector('[data-h]');
@@ -345,7 +348,7 @@
       const alto = $('.s-escena').clientHeight; if (alto !== E.alto) { E.alto = alto; mide(); }
       otros();
     }
-    function cambia(ap) { E.aparato = ap; suelta(); V = null; mide(); api.quien(ap); barra(); try { marco.contentWindow.location.reload(); } catch (_) { marco.src = E.ruta; } }
+    function cambia(ap) { E.aparato = ap; history.replaceState(null, '', direccion(E.ruta)); suelta(); V = null; mide(); api.quien(ap); barra(); try { marco.contentWindow.location.reload(); } catch (_) { marco.src = E.ruta; } }
     // los clics que no se pueden enseñar encima de nada: nunca se callan ni salen como cero
     function otros() {
       const o = caja && caja.querySelector('.s-otros'); if (!o) return;
@@ -373,6 +376,6 @@
     }
 
     // panel.js: ya hay datos (o han cambiado), se están pidiendo, o ya no hay sesión
-    return { falla, abre: () => abre(), ratones: () => abre(null, false, 'raton'), datos() { if (caja) datos(); else { const r = delHash(); if (r) abre(r.ruta, true, r.capa); } }, espera, cierra: () => cierra(), abierto: () => !!caja };
+    return { falla, abre: () => abre(), ratones: () => abre(null, false, 'raton'), datos() { if (caja) datos(); else { const r = delHash(); if (r) abre(r.ruta, true, r.capa, r.ap); } }, espera, cierra: () => cierra(), abierto: () => !!caja };
   };
 })();

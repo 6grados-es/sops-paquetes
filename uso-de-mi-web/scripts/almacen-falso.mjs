@@ -12,6 +12,7 @@ export function almacenFalso() {
     if (orden === "HINCRBY") { const h = hash(a[0]); h.set(a[1], Number(h.get(a[1]) || 0) + Number(a[2])); return { result: Number(h.get(a[1])) }; }
     if (orden === "HGETALL") return { result: [...(datos.get(a[0]) || [])].flat().map(String) };
     if (orden === "EXPIRE") { if (a[2] === "NX" && plazos.has(a[0])) return { result: 0 }; plazos.set(a[0], Number(a[1])); return { result: 1 }; }
+    if (orden === "EXPIREAT") { plazos.set(a[0], Number(a[1])); return { result: 1 }; }
     if (orden === "RPUSH") { const l = datos.get(a[0]) || (datos.set(a[0], []), datos.get(a[0])); return { result: l.push(String(a[1])) }; }
     if (orden === "LTRIM") { const l = datos.get(a[0]) || []; if (Number(a[1]) < 0) l.splice(0, Math.max(0, l.length + Number(a[1]))); return { result: "OK" }; }
     if (orden === "LRANGE") return { result: [...(datos.get(a[0]) || [])] };

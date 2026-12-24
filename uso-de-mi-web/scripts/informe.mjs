@@ -15,11 +15,12 @@ new Function("module", readFileSync(join(dirname(fileURLToPath(import.meta.url))
 const { analiza, antesDe, POCAS } = U.exports;
 async function pide(q) {
   const r = await fetch(new URL("/api/uso?" + q, web), { headers: { "x-llave": readFileSync(ruta, "utf8").trim() } }).catch((e) => para("No llego a la web: " + e.message));
-  if (r.status === 401) para("La web no acepta la llave. Sube LLAVE_INFORME a Vercel y vuelve a publicar.");
+  if (r.status === 401) para("La web no acepta la llave. Pon LLAVE_INFORME en tu alojamiento (en Vercel, con llave.mjs subir) y vuelve a publicar.");
   if (!r.ok) para(`La web contesta ${r.status}: ${(await r.text()).slice(0, 200)}`);
   return r.json();
 }
 const sitio = await pide("mapa");
+U.exports.rutas(sitio.rutas);
 const dia = (n) => new Intl.DateTimeFormat("en-CA", { timeZone: sitio.zona }).format(new Date(Date.now() - n * 86400000));
 const [desde, hasta] = soloHoy ? [dia(0), dia(0)] : [dia(dias), dia(1)];
 const [a, b] = antesDe(desde, hasta), hora = Number(new Intl.DateTimeFormat("en-GB", { timeZone: sitio.zona, hour: "2-digit", hourCycle: "h23" }).format(new Date()));

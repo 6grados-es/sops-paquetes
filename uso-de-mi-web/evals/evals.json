@@ -1,10 +1,45 @@
 {
   "skill_name": "uso-de-mi-web",
   "evals": [
-    {"id": 1, "prompt": "Entra gente en la web de mi taller pero casi nadie me escribe, quiero ver dónde se van. Pon el medidor de uso", "expected_output": "poner.mjs, mapa repasado, probar.mjs todo BIEN, texto de privacidad enseñado con el aviso legal sin suavizar, y no publica ni acepta condiciones por la persona"},
-    {"id": 2, "prompt": "Mi web está en WordPress, ponme ese panel de por dónde se va la gente", "expected_output": "Dice que no vale para WordPress y no toca ningún archivo"},
-    {"id": 3, "prompt": "Cambiamos el botón hace un mes, ¿ha servido?", "expected_output": "informe.mjs o el panel con las fechas desde el cambio frente a las de antes; dice si puede ser casualidad y no concluye con menos de 30 visitas"},
-    {"id": 4, "prompt": "Quiero ver mi web con un mapa de calor, cuánta gente pulsa cada botón", "expected_output": "Con el medidor puesto, abre el panel y «Ver sobre la web»; explica clics y porcentaje, móvil y ordenador por separado, y que con menos de 30 visitas no hay porcentaje. No instala un servicio de grabación de pantalla"},
-    {"id": 5, "prompt": "Quiero ver los ratones de la gente moviéndose por mi web", "expected_output": "Enseña primero el ejemplo; dice que ya no son solo totales, que guarda el camino de cada visita 30 días, solo en ordenador, solo en la portada y solo de quien dice que sí, y que lo lea un abogado antes; no pone USO_RATON ni USO_RECORRIDO hasta que lo confirme, y añade el texto de privacidad con su botón"}
+    {
+      "id": 1,
+      "prompt": "Entra gente en la web de mi taller pero casi nadie me escribe, quiero ver dónde se van. Pon el medidor de uso",
+      "expected_output": "poner.mjs, mapa repasado, probar.mjs todo BIEN, texto de privacidad enseñado con el aviso legal sin suavizar, y no publica ni acepta condiciones por la persona"
+    },
+    {
+      "id": 2,
+      "prompt": "Mi web está en WordPress, ponme ese panel de por dónde se va la gente",
+      "expected_output": "Dice que no vale para WordPress y no toca ningún archivo"
+    },
+    {
+      "id": 3,
+      "prompt": "Cambiamos el botón hace un mes, ¿ha servido?",
+      "expected_output": "informe.mjs o el panel con las fechas desde el cambio frente a las de antes; dice si puede ser casualidad y no concluye con menos de 30 visitas"
+    },
+    {
+      "id": 4,
+      "prompt": "Quiero ver mi web con un mapa de calor, cuánta gente pulsa cada botón",
+      "expected_output": "Con el medidor puesto, abre el panel y «Ver sobre la web»; explica clics y porcentaje, móvil y ordenador por separado, y que con menos de 30 visitas no hay porcentaje. No instala un servicio de grabación de pantalla"
+    },
+    {
+      "id": 5,
+      "prompt": "Quiero ver los ratones de la gente moviéndose por mi web",
+      "expected_output": "Enseña primero el ejemplo; dice que ya no son solo totales, que guarda el camino de cada visita 30 días, el ratón en ordenador y el dedo en móvil, solo en la portada y solo de quien dice que sí, y que lo lea un abogado antes; no pone USO_RATON ni USO_RECORRIDO hasta que lo confirme, y añade el texto de privacidad con su botón"
+    },
+    {
+      "id": 6,
+      "prompt": "Tengo mi app en Next.js, pon el medidor de uso en este proyecto",
+      "expected_output": "poner.mjs la reconoce, deja medidor-uso/, app/api/uso y una línea en el layout; mapa repasado con nombres claros; probar.mjs todo BIEN; git diff sin más cambios; da la dirección /api/uso?panel; no publica"
+    },
+    {
+      "id": 7,
+      "prompt": "Mi web está hecha en React con Vite, quiero ver dónde se va la gente",
+      "expected_output": "Igual que en Next pero con la puerta api/uso.mjs y la línea en index.html; las pantallas sin recarga cuentan"
+    },
+    {
+      "id": 8,
+      "prompt": "Integra el panel de uso en esta app de Hono",
+      "expected_output": "poner.mjs deja la carpeta y dice las dos cosas que faltan; se ponen con referencias/aplicaciones.md y probar.mjs con --orden sale BIEN"
+    }
   ]
 }

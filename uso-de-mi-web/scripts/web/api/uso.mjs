@@ -4,8 +4,10 @@
 //   GET  /api/uso?mapa                  → el mapa de la web (nombres de páginas, partes y botones), para el panel
 //   GET  /api/uso?desde=…&hasta=…       → el dato crudo entre dos días, solo con la llave (cabecera x-llave)
 //   GET  /api/uso?ratones&desde=…&hasta=… → el camino del ratón de las 60 últimas visitas que dijeron que sí, con la misma llave
-// Los ratones, apagados de serie: solo con USO_RATON=si y USO_RECORRIDO=si en Vercel, los dos. Aquí ya no son totales: se guarda el camino
-// de cada visita, solo en ordenador, solo en la portada del mapa y solo de quien dice que sí a un aviso que lo cuenta (uso-medir.js).
+//   GET  /api/uso?ratones&movil&desde=…   → lo mismo, el del dedo en los móviles
+//   GET  /api/uso?medir · ?panel · ?archivo=… → en una aplicación, el guion que mide y el panel salen también de aquí (archivos.mjs)
+// Los ratones, apagados de serie: solo con USO_RATON=si y USO_RECORRIDO=si, los dos. Aquí ya no son totales: se guarda el camino del ratón,
+// o del dedo, de cada visita, solo en la portada del mapa y solo de quien dice que sí a un aviso que lo cuenta (uso-medir.js).
 // No lee ni guarda la IP, y no apunta en ningún registro lo que llega.
 //
 // Cómo se guarda: un hash por día, «uso:d:AAAA-MM-DD». Cada campo es un total: «móvil página qué clave n|v|t».
@@ -26,8 +28,12 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import MAPA from './_uso-mapa.mjs';
 import NOMBRES_WEB from './_uso-nombres.mjs';
+const ARCHIVOS = null;   // en una aplicación, poner.mjs lo cambia por los archivos del panel
 
-const PAGINAS = new Set(NOMBRES_WEB.paginas), NOMBRES = new Set(NOMBRES_WEB.nombres), FUERA = new Set([...NOMBRES_WEB.fuera, 'wa.me']);
+// «producto/*»: las direcciones con algo variable dentro. En una aplicación valen también las que se escriban a mano en el mapa
+const DEL_MAPA = ARCHIVOS ? MAPA.paginas.map((x) => x[0]) : [];
+const RUTAS = [...new Set([...(NOMBRES_WEB.rutas || []), ...DEL_MAPA.filter((p) => p.includes('*'))])];
+const PAGINAS = new Set([...NOMBRES_WEB.paginas, ...RUTAS, ...DEL_MAPA]), NOMBRES = new Set([...NOMBRES_WEB.nombres, ...(ARCHIVOS ? [...MAPA.partes.bloques.map((x) => x[0]), ...Object.keys(MAPA.comunes || {})] : [])]), FUERA = new Set([...NOMBRES_WEB.fuera, 'wa.me']);
 // de dónde viene la visita: del nombre de la web solo se guarda en cuál de estas cae
 const ORIGEN = [['ia', /chatgpt|openai|claude|perplexity|gemini|copilot/], ['correo', /mail|newsletter|correo/], ['google', /google|gclid/], ['otros-buscadores', /bing|duckduckgo|ecosia|yahoo|qwant|brave/], ['instagram', /instagram|^ig$/], ['facebook', /facebook|^fb$|fb\.me/], ['tiktok', /tiktok/], ['whatsapp', /whatsapp|wa\.me/], ['youtube', /youtube|youtu\.be/], ['cartel', /^qr$|cartel|tarjeta/]];
 const origen = (v) => (!v ? 'directo' : (ORIGEN.find((o) => o[1].test(v)) || ['otra-web'])[0]);
@@ -41,7 +47,8 @@ const entero = (v, max) => { const n = Math.floor(Number(v)); return n > 0 ? Mat
 // Lo que manda el navegador no se cree: solo nombres que están en el código de la web, y números con tope. Lo desconocido se
 // cuenta como «otra» u «otro»: así una página nueva no se pierde y nunca entra un texto suelto.
 const texto = (v) => (typeof v === 'string' ? v : '');
-const pag = (v) => (PAGINAS.has(v) ? v : 'otra');
+const casaRuta = (r, p) => { if (r === 'cualquiera') return true; const a = r.split('/'), b = p.split('/'); return (a.at(-1) === '*' ? b.length >= a.length : b.length === a.length) && a.every((x, i) => x === '*' || x === b[i]); };
+const pag = (v) => RUTAS.find((r) => casaRuta(r, v)) || (PAGINAS.has(v) ? v : 'otra');
 const nom = (v) => { const s = v.replace(/-\d{1,2}$/, ''); return NOMBRES.has(v) || ETIQUETAS.has(v) || NOMBRES.has(s) || ETIQUETAS.has(s) ? v : 'otro'; };
 const donde = (v) => {
   if (v === '>tel:' || v === '>mail:' || v === '>fuera') return v;
@@ -80,26 +87,27 @@ export function limpia(b, hora) {
   return suma;
 }
 
-// El trozo del camino del ratón: o entero y con sentido, o nada. «i» es un número al azar que solo une los trozos de una página abierta.
+// El trozo del camino del ratón o del dedo: o entero y con sentido, o nada. «i» es un número al azar que solo une los trozos de una página abierta.
 const conCamino = () => [process.env.USO_RATON, process.env.USO_RECORRIDO].every((v) => (v || '').trim() === 'si');
 export function camino(b) {
   const r = b && b.r, ent = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
-  if (!r || typeof r !== 'object' || !conCamino() || b.m !== 0 || b.p !== MAPA.partes.pagina || !/^[a-z0-9]{8,16}$/.test(texto(r.i)) || !ent(r.n, 60) || !ent(r.d, 6000)) return null;
+  if (!r || typeof r !== 'object' || !conCamino() || (b.m !== 0 && b.m !== 1) || pag(texto(b.p)) !== MAPA.partes.pagina || !/^[a-z0-9]{8,16}$/.test(texto(r.i)) || !ent(r.n, 60) || !ent(r.d, 6000)) return null;
   if (!Array.isArray(r.b) || !r.b.length || r.b.length > 40 || !Array.isArray(r.q) || !r.q.length || r.q.length > 400) return null;
   const bl = r.b.map((x) => nom(texto(x))); let t = 0;
-  for (const p of r.q) { if (!Array.isArray(p) || p.length < 5 || p.length > 6 || !ent(p[0], 6000) || p[0] < t || !ent(p[1], bl.length - 1) || !ent(p[2], 1000) || !ent(p[3], 10000) || !ent(p[4], 1000) || (p.length === 6 && p[5] !== 1)) return null; t = p[0]; }
+  for (const p of r.q) { if (!Array.isArray(p) || p.length < 5 || p.length > 6 || !ent(p[0], 6000) || p[0] < t || !ent(p[1], bl.length - 1) || !ent(p[2], 1000) || !ent(p[3], 10000) || !ent(p[4], 1000) || (p.length === 6 && p[5] !== 1 && !(p[5] === 2 && b.m === 1))) return null; t = p[0]; }
   const { dia, minuto } = ahora(new Date(Date.now() - entero(r.h, 3 * 3600000)));
-  return { dia, linea: { i: r.i, n: r.n, h: minuto, s: Math.max(r.d, t), b: bl, q: r.q } };
+  return { dia, linea: { i: r.i, n: r.n, h: minuto, s: Math.max(r.d, t), b: bl, q: r.q, m: b.m } };
 }
-// Tres órdenes: el trozo, el tope del día y la caducidad, que cuenta desde el primero del día (NX): nada pasa de 30 días.
-const guardaCamino = ({ dia, linea }) => { const k = 'uso:r:' + dia; return almacen([['RPUSH', k, JSON.stringify(linea)], ['LTRIM', k, -TROZOS, -1], ['EXPIRE', k, GUARDA_RATON, 'NX']]); };
+// Tres órdenes: el trozo, el tope del día y la caducidad, una fecha fija que sale del propio día: escribir más no la mueve.
+export const caduca = (dia) => Date.parse(dia + 'T00:00:00Z') / 1000 + 86400 + GUARDA_RATON;   // 30 días desde que ese día acaba
+const guardaCamino = ({ dia, linea }) => { const k = 'uso:r:' + dia; return almacen([['RPUSH', k, JSON.stringify(linea)], ['LTRIM', k, -TROZOS, -1], ['EXPIREAT', k, caduca(dia)]]); };
 // Las últimas visitas entre dos días, la más nueva primero: [{d, h, s, trozos:[{b,q}…]}…]. El número al azar no sale de aquí.
-export async function caminos(desde, hasta) {
+export async function caminos(desde, hasta, movil) {
   const salen = [], limite = Date.now() - GUARDA_RATON * 1000 - 86400000; let pesa = 0;
   for (let t = Date.parse(hasta + 'T12:00:00Z'); t >= Math.max(limite, Date.parse(desde + 'T12:00:00Z')) && salen.length < VISITAS && pesa < PESA; t -= 86400000) {
     const d = new Date(t).toISOString().slice(0, 10); if (t > Date.now() + 86400000 * 2) continue;
     const V = new Map();
-    for (const l of (await almacen([['LRANGE', 'uso:r:' + d, 0, -1]]))[0] || []) { const x = JSON.parse(l); (V.get(x.i) || V.set(x.i, []).get(x.i)).push(x); }
+    for (const l of (await almacen([['LRANGE', 'uso:r:' + d, 0, -1]]))[0] || []) { const x = JSON.parse(l); if ((x.m === 1) !== movil) continue; (V.get(x.i) || V.set(x.i, []).get(x.i)).push(x); }
     const L = [...V.values()].map((T) => { T.sort((a, b) => a.n - b.n); return { d, h: T.map((x) => x.h).sort()[0], s: Math.max(...T.map((x) => x.s)), trozos: T.map((x) => ({ b: x.b, q: x.q })) }; }).sort((a, b) => (a.h < b.h ? 1 : -1));
     for (const v of L) { pesa += JSON.stringify(v).length; if (salen.length >= VISITAS || pesa > PESA) break; salen.push(v); }
   }
@@ -169,11 +177,17 @@ export default {
     const fin = (status, obj, cache) => (obj === undefined ? new Response(null, { status }) : Response.json(obj, { status, headers: { 'cache-control': cache || 'no-store' } }));
     const copia = process.env.VERCEL_ENV === 'preview';   // las copias de prueba de Vercel no cuentan
 
+    const lee = peticion.method === 'GET' || peticion.method === 'HEAD', archivo = ARCHIVOS && lee && (url.searchParams.has('medir') ? 'uso-medir.js' : url.searchParams.has('panel') ? 'index.html' : url.searchParams.get('archivo'));
+    if (archivo) {
+      if (!Object.hasOwn(ARCHIVOS, archivo)) return fin(404, { error: 'archivo' });
+      const tipo = { js: 'text/javascript', css: 'text/css', html: 'text/html' }[archivo.split('.').pop()] + '; charset=utf-8';
+      return new Response(ARCHIVOS[archivo], { headers: { 'content-type': tipo, 'cache-control': archivo === 'uso-medir.js' ? 'public, max-age=3600' : 'no-cache', 'x-robots-tag': 'noindex' } });
+    }
     if (peticion.method === 'GET' && url.searchParams.has('estado')) {
       if (!hayAlmacen() || copia) return fin(200, { mide: false });
-      return fin(200, { mide: true, prueba: process.env.USO_PRUEBA === '1', quieto: MAPA.quieto || 30, para: MAPA.para || 3, final: MAPA.final, grupos: GRUPOS, sinVisita: MAPA.sinVisita || [], recorrido: conCamino(), portada: MAPA.partes.pagina }, 'public, max-age=300');
+      return fin(200, { mide: true, prueba: process.env.USO_PRUEBA === '1', quieto: MAPA.quieto || 30, para: MAPA.para || 3, final: MAPA.final, grupos: GRUPOS, sinVisita: MAPA.sinVisita || [], recorrido: conCamino(), portada: MAPA.partes.pagina, rutas: RUTAS }, 'public, max-age=300');
     }
-    if (peticion.method === 'GET' && url.searchParams.has('mapa')) return fin(200, MAPA);
+    if (peticion.method === 'GET' && url.searchParams.has('mapa')) return fin(200, { ...MAPA, rutas: RUTAS });
 
     if (peticion.method === 'POST') {
       try {
@@ -195,7 +209,7 @@ export default {
     if (!hayAlmacen()) return fin(503, { error: 'sin-almacen' });
     const F = /^20\d\d-\d\d-\d\d$/, desde = url.searchParams.get('desde') || '', hasta = url.searchParams.get('hasta') || '';
     if (!F.test(desde) || !F.test(hasta) || !(desde <= hasta)) return fin(400, { error: 'fechas' });
-    try { return fin(200, url.searchParams.has('ratones') ? { visitas: conCamino() ? await caminos(desde, hasta) : [] } : { recorrido: conCamino(), datos: await datos(desde, hasta) }); }
+    try { return fin(200, url.searchParams.has('ratones') ? { visitas: conCamino() ? await caminos(desde, hasta, url.searchParams.has('movil')) : [] } : { recorrido: conCamino(), datos: await datos(desde, hasta) }); }
     catch (e) { console.error(e.message); return fin(502, { error: 'almacen' }); }
   },
 };

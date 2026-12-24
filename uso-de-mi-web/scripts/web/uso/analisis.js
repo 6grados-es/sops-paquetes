@@ -15,7 +15,10 @@
     for (const f of datos.filas) if (f.q === q && (movil == null || f.m === movil) && va(k, f.k) && va(p, f.p)) { t.n += N(f.n); t.v += N(f.v); t.s += N(f.t) / 10; }
     return t;
   }
-  const casa = (patron, p) => (patron.slice(-1) === '*' ? p.indexOf(patron.slice(0, -1)) === 0 : p === patron);
+  // «carpeta/*» son todas las de esa carpeta; si la web ya las cuenta juntas con ese nombre (rutas), es solo ella
+  let RUTAS = [];
+  const rutas = (l) => { RUTAS = l || []; };
+  const casa = (patron, p) => p === patron || (patron.slice(-1) === '*' && RUTAS.indexOf(patron) < 0 && p.indexOf(patron.slice(0, -1)) === 0);
   const grupoDe = (sitio, p) => { const g = sitio.paginas.find((x) => casa(x[0], p)); return g ? g[0] : 'otras'; };
   const nombreDe = (sitio, g) => (g === 'otras' ? 'Otras páginas' : (sitio.paginas.find((x) => x[0] === g) || [0, g])[1]);
   const masDias = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
@@ -140,6 +143,6 @@
       raton: suma(datos, movil, 'raton').n, sinGesto: suma(datos, movil, 'sin-gesto').n,
     };
   }
-  const U = { POCAS, analiza, suma, puntos, antesDe, margen, cambia, cuantosDias, unaPagina, casa };
+  const U = { POCAS, analiza, suma, puntos, antesDe, margen, cambia, cuantosDias, unaPagina, casa, rutas };
   if (typeof module === 'object' && module.exports) module.exports = U; else r.USO = U;
 })(this);

@@ -42,9 +42,15 @@
 .s-visita .s-rato{color:var(--suave);font-size:14px;text-align:right}
 .s-visita .s-ahora{grid-column:1/-1;font-size:15px;line-height:1.2}
 .s-visita:hover{background:var(--fondo)}
-.s-visita.ido{color:var(--suave)}
+.s-visita.ido,.s-visita.ido .s-rato{color:var(--rojo)}
 .s-visita[aria-pressed=true]{background:var(--acento);color:#fff}
 .s-visita[aria-pressed=true] span{color:#fff}
+.s-visita.ido[aria-pressed=true],.sobre .s-mando .pastilla.fue[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo)}
+.s-visita.sale{animation:s-sale 1.5s ease-out}
+.s-visita.sale *{animation:s-blanco 1.5s ease-out}
+@keyframes s-sale{0%{background:var(--rojo);transform:none}12%{transform:translateX(12px)}24%{transform:translateX(-5px)}34%{transform:none}60%{background:var(--rojo)}}
+@keyframes s-blanco{0%,60%{color:#fff}}
+@media(prefers-reduced-motion:reduce){.s-visita.sale,.s-visita.sale *{animation:none}}
 .s-mando{grid-area:mando;border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
 .s-mando[hidden]{display:none}
 .s-mando [data-va]{background:var(--tinta);color:#fff;border-color:var(--tinta);min-width:112px;justify-content:center}
