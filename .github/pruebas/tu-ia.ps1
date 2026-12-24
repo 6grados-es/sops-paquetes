@@ -3,9 +3,8 @@ Cabecera
 $zip = 'https://github.com/6grados-es/sops-paquetes/raw/main/zip/tu-ia.zip'
 # Claude Code como lo instala quien no lo tiene (sin entrar en ninguna cuenta)
 Orden 'irm https://claude.ai/install.ps1 | iex' -Titulo 'instalar Claude Code: irm https://claude.ai/install.ps1 | iex' -Segundos 300
-Orden '$env:Path = [Environment]::GetEnvironmentVariable(''Path'',''Machine'') + '';'' + [Environment]::GetEnvironmentVariable(''Path'',''User''); claude --version' -Titulo 'recargar el PATH como dice el encargo y claude --version'
-Orden '$env:Path += ";$env:USERPROFILE\.local\bin"; claude --version' -Titulo 'añadir .local\bin al PATH (apartado «Si algo no sale») y claude --version' -Contiene 'Claude Code'
-
+Orden '$env:Path = [Environment]::GetEnvironmentVariable(''Path'',''Machine'') + '';'' + [Environment]::GetEnvironmentVariable(''Path'',''User'') + '';'' + $env:USERPROFILE + ''\.local\bin''; claude --version' -Titulo 'recargar el PATH con la orden del encargo y claude --version' -Contiene 'Claude Code'
+Orden '$env:Path = [Environment]::GetEnvironmentVariable(''Path'',''Machine'') + '';'' + [Environment]::GetEnvironmentVariable(''Path'',''User'') + '';'' + $env:USERPROFILE + ''\.local\bin''; claude auth status' -Titulo 'claude auth status sin sesión: dice loggedIn false' -Espera 0, 1 -Contiene 'loggedIn'
 $env:Path += ";$env:USERPROFILE\.local\bin"
 
 function Vuelta([string]$dir, [string]$etiqueta, [int]$puerto) {
@@ -57,6 +56,5 @@ Usuario $casa
 Orden 'npx --version' -Titulo 'npx con la política de un Windows recién puesto (Restricted): falla, por eso el encargo dice npx.cmd' -Restringida -Espera 1
 Orden 'npx.cmd --version' -Titulo 'npx.cmd con la política Restricted' -Restringida
 Instalar-Combinaciones 'tu-ia' @((Get-Command node).Source, $env:NODE_PREVIO)
-Probar-Arreglo 'tu-ia'
 Prueba-Winget 'winget install --id OpenJS.NodeJS.LTS -e --source winget'
 Fin

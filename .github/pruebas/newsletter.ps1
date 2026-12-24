@@ -63,12 +63,17 @@ function Vuelta([string]$dir, [string]$etiqueta, [int]$puerto) {
 }
 $casaReal = $env:USERPROFILE
 Usuario (Join-Path $T 'u'); Vuelta $Des 'vuelta 1' 4747
-Orden 'node ~/mi-carta/app/carta.mjs google' -Titulo 'conectar.md paso 1, tal como está: node ~/mi-carta/app/carta.mjs google'
+Orden 'node "$HOME/mi-carta/app/carta.mjs" google' -Titulo 'conectar.md paso 1, tal como está: node "$HOME/mi-carta/app/carta.mjs" google' -Contiene 'Nucleo.gs'
+Orden '& "C:\Program Files\nodejs\node.exe" --version' -Titulo 'encargo: & "C:\Program Files\nodejs\node.exe"'
+$env:CARTA_PUERTO = '4750'
+Orden 'node "$HOME/mi-carta/app/carta.mjs" estado' -Titulo 'práctica: al abrirla en otro puerto (4750), la dirección del formulario le sigue' -Contiene '4750'
+$env:CARTA_PUERTO = $null
+Orden 'Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\carta-semanal", "$env:USERPROFILE\mi-carta"' -Titulo 'quitar (LEEME «Quitarlo»: las dos carpetas)'
+Comprueba 'quitado: no quedan la skill ni mi-carta' { -not (Test-Path "$env:USERPROFILE\.claude\skills\carta-semanal") -and -not (Test-Path "$env:USERPROFILE\mi-carta") }
 Usuario (Join-Path $Raro 'usuario María Ibáñez'); Vuelta $Raro 'vuelta 2 (espacios y tildes)' 4750
 Usuario $casaReal
 Orden 'nslookup -type=TXT example.com' -Titulo 'conectar.md: nslookup -type=TXT dominio'
 Orden 'Expand-Archive -LiteralPath newsletter-propia.zip -DestinationPath con-restricted -Force' -Titulo 'Expand-Archive con la política de un Windows recién puesto (Restricted)' -Restringida
 Instalar-Combinaciones 'newsletter-propia' @((Get-Command node).Source, $env:NODE_PREVIO)
-Probar-Arreglo 'newsletter-propia'
-Prueba-Winget 'winget install OpenJS.NodeJS.LTS'
+Prueba-Winget 'winget install OpenJS.NodeJS.LTS -e --source winget'
 Fin

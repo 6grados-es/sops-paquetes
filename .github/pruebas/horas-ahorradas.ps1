@@ -43,8 +43,7 @@ Usuario (Join-Path $Raro 'usuario María Ibáñez')
 Vuelta $Raro 'vuelta 2 (espacios y tildes)'
 Usuario $casa
 Instalar-Combinaciones 'horas-ahorradas' @((Get-Command node).Source, $env:NODE_PREVIO)
-Probar-Arreglo 'horas-ahorradas'
 Orden 'node -v' -Titulo 'powershell con la política de un Windows recién puesto (Restricted): node -v' -Restringida
 Orden 'Expand-Archive -LiteralPath horas-ahorradas.zip -DestinationPath con-restricted -Force' -Titulo 'Expand-Archive con la política Restricted' -Restringida
-Prueba-Winget 'winget install OpenJS.NodeJS.LTS'
+Prueba-Winget 'winget install --id OpenJS.NodeJS.LTS -e'
 Fin

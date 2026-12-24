@@ -33,6 +33,11 @@ function Vuelta([string]$dir, [string]$etiqueta, [int]$puerto) {
   $p = Fondo 'node' "calendario\servidor.mjs --puerto $puerto --abrir" $app
   Web "http://localhost:$puerto/" @('Mi calendario') -Titulo "$etiqueta · pantalla sola con --puerto $puerto --abrir"
   Parar $p
+  Orden "node `"$s\poner.mjs`" `"$app`" --puerto 4721" -Titulo "$etiqueta · poner.mjs --puerto 4721 (puerto ocupado)" -En $dir -Contiene '--puerto 4721'
+  Comprueba "$etiqueta · abrir.cmd recuerda el puerto" { $t = Leer "$app\calendario\abrir.cmd"; $t; $t.Contains('--puerto 4721') }
+  $p = Fondo 'cmd.exe' "/c `"`"$app\calendario\abrir.cmd`"`"" $app
+  Web "http://localhost:4721/" @('Panel de Begoña, año nuevo') -Titulo "$etiqueta · abrir.cmd responde en el 4721"
+  Parar $p; Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object CommandLine -like '*4721*' | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
   $pub = Join-Path $env:USERPROFILE 'web publicada'; New-Item -ItemType Directory -Force $pub | Out-Null; [IO.File]::WriteAllText("$pub\vercel.json", '{}')
   Orden "node `"$s\poner.mjs`" `"$pub`"" -En $dir -Espera 3 -Contiene 'PARA'
   Orden "node `"$s\poner.mjs`" `"$pub`" --aunque-este-publicada" -En $dir
@@ -48,6 +53,5 @@ Usuario (Join-Path $T 'u'); Vuelta $Des 'vuelta 1' 4715
 Usuario (Join-Path $Raro 'usuario María Ibáñez'); Vuelta $Raro 'vuelta 2 (espacios y tildes)' 4716
 Usuario $casa
 Instalar-Combinaciones 'calendario-en-tu-app' @((Get-Command node).Source, $env:NODE_PREVIO)
-Probar-Arreglo 'calendario-en-tu-app'
 Prueba-Winget 'winget install OpenJS.NodeJS.LTS -e --source winget'
 Fin

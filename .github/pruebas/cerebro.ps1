@@ -49,6 +49,9 @@ Usuario (Join-Path $T 'u'); Vuelta $Des 'vuelta 1'
 Usuario (Join-Path $Raro 'usuario María Ibáñez'); Vuelta $Raro 'vuelta 2 (espacios y tildes)'
 Usuario (Join-Path $T 'sin-cerebro')
 Orden 'powershell -ExecutionPolicy Bypass -File instalar-windows.ps1 -Conectar' -Titulo '-Conectar sin ninguna carpeta Cerebro: avisa y no toca' -En (Join-Path $Des 'el-cerebro-de-claude') -Espera 2 -Contiene 'No encuentro'
+Usuario (Join-Path $T 'icloud'); $ic = "$env:USERPROFILE\iCloud Drive"; New-Item -ItemType Directory -Force $ic, "$env:USERPROFILE\.claude" | Out-Null
+Orden "powershell -ExecutionPolicy Bypass -File instalar-windows.ps1 -Destino `"$ic`"" -Titulo 'cerebro dentro de «iCloud Drive» (instalador)' -En $Des -Contiene 'Cerebro instalado en'
+Orden 'powershell -ExecutionPolicy Bypass -File instalar-windows.ps1 -Conectar' -Titulo '-Conectar sin carpeta lo encuentra en «iCloud Drive»' -En (Join-Path $Des 'el-cerebro-de-claude') -Contiene 'Conectado'
 Usuario $casa
 Orden 'python3 --version' -Titulo 'python3 (así lo escribe la skill instalar-cerebro)'
 Prueba-Winget 'winget install --id Python.Python.3.12 -e --source winget --accept-package-agreements --accept-source-agreements'

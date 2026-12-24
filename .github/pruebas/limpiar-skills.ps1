@@ -38,6 +38,7 @@ function Vuelta([string]$dir, [string]$etiqueta) {
   Comprueba "$etiqueta · deshacer devuelve la descripción original" { (Leer (Join-Path $env:USERPROFILE '.claude\skills\presupuestos\SKILL.md')).Contains('Prepara presupuestos de reforma') }
   Orden "node $g deshacer" -Titulo "$etiqueta · segundo deshacer (vuelve a encender la apagada)" -En $proy
   Comprueba "$etiqueta · la apagada vuelve a estar encendida" { $a = Leer (Join-Path $env:USERPROFILE '.claude\settings.json'); "settings.json: $a"; $a -notmatch 'name-only' }
+  Comprueba "$etiqueta · cambios.json queda en repaso-skills (para «deshaz el repaso»)" { $f = "$env:USERPROFILE\.claude\repaso-skills\cambios.json"; $f; Test-Path -LiteralPath $f }
   Orden "node $g inventario --proyecto `"$proy`"" -En $dir
   Orden 'node limpiar-skills/instalar.mjs' -Titulo "$etiqueta · instalar encima" -En $dir -Contiene 'Ya la tenías'
   Orden 'powershell -ExecutionPolicy Bypass -File instalar.ps1' -En (Join-Path $dir 'limpiar-skills') -Contiene 'Instalada:'
