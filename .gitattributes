@@ -2,3 +2,4 @@
 * text=auto eol=lf
 *.zip binary
 *.png binary
+*.ics -text
