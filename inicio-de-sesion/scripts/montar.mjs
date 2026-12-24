@@ -1,9 +1,17 @@
 // Pone la puerta en una web. Solo copia archivos y escribe tu elección: no pide ni toca ninguna clave.
 //   node montar.mjs <carpeta de la web> --formas usuario,google --url https://mi-app.example --nombre "Mi app"
 //        --dueno tu@correo --personas ana@correo,luis@correo
-import { appendFileSync, cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, writeFileSync, copyFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+// Copia a mano: cpSync se cae en Windows con Node 22 si la ruta lleva tildes o ñ.
+function copiar(de, a, vale = () => true) {
+  if (!vale(de)) return;
+  if (!statSync(de).isDirectory()) { mkdirSync(dirname(a), { recursive: true }); copyFileSync(de, a); return; }
+  mkdirSync(a, { recursive: true });
+  for (const x of readdirSync(de)) copiar(join(de, x), join(a, x), vale);
+}
 
 const plantilla = join(dirname(fileURLToPath(import.meta.url)), "..", "plantilla");
 const [carpeta, ...resto] = process.argv.slice(2);
@@ -28,12 +36,12 @@ if (next && existsSync(join(destino, "src"))) fin("Es un Next.js con carpeta src
 const chocan = ["middleware.js", "middleware.ts", "proxy.js", "proxy.ts", "servidor.mjs", "src/middleware.js", "src/middleware.ts", "src/proxy.ts"].filter((a) => existsSync(join(destino, a)));
 if (chocan.length) fin("Ya existe " + chocan.join(", ") + ". No lo piso: hay que juntar a mano la puerta con lo que hace ese archivo (ver referencias/montar.md).");
 
-cpSync(join(plantilla, "entrada"), join(destino, "entrada"), { recursive: true, filter: (f) => !f.endsWith(".datos-locales.json") });
+copiar(join(plantilla, "entrada"), join(destino, "entrada"), (f) => !f.endsWith(".datos-locales.json"));
 // En Next.js el archivo no lleva «runtime», y desde la versión 16 se llama proxy.js.
 let puerta = readFileSync(join(plantilla, "middleware.js"), "utf8");
 if (next) puerta = puerta.replace(', runtime: "nodejs"', "");
 writeFileSync(join(destino, next >= 16 ? "proxy.js" : "middleware.js"), puerta);
-cpSync(join(plantilla, "servidor.mjs"), join(destino, "servidor.mjs"));
+copiar(join(plantilla, "servidor.mjs"), join(destino, "servidor.mjs"));
 
 const conf = join(destino, "entrada", "entrada.config.mjs");
 let t = readFileSync(conf, "utf8");

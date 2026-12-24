@@ -1,8 +1,17 @@
 // Monta la carpeta web/ para tus clientes y lleva sus códigos de acceso. No publica nada: eso lo haces tú con tu cuenta.
+import { dirname } from 'node:path';
 import { createHash, randomBytes } from 'node:crypto';
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync, copyFileSync, readdirSync, statSync } from 'node:fs';
 import { ajustes, indice, leerJson, ruta, join, PROGRAMA } from './base.mjs';
 import { revisar, contarAvisos } from './privados.mjs';
+
+// Copia a mano: cpSync se cae en Windows con Node 22 si la ruta lleva tildes o ñ.
+function copiar(de, a, vale = () => true) {
+  if (!vale(de)) return;
+  if (!statSync(de).isDirectory()) { mkdirSync(dirname(a), { recursive: true }); copyFileSync(de, a); return; }
+  mkdirSync(a, { recursive: true });
+  for (const x of readdirSync(de)) copiar(join(de, x), join(a, x), vale);
+}
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 const clientes = () => leerJson(ruta('clientes.json'), []);
@@ -40,12 +49,12 @@ export function publicar() {
   for (const x of ['api', 'datos', 'public', 'lib']) rmSync(join(web, x), { recursive: true, force: true });
   mkdirSync(join(web, 'public', 'pdfjs'), { recursive: true });
   mkdirSync(join(web, 'datos'), { recursive: true });
-  cpSync(join(PROGRAMA, 'web-plantilla'), web, { recursive: true });
-  cpSync(join(PROGRAMA, 'lib', 'comun.mjs'), join(web, 'lib', 'comun.mjs'));
-  cpSync(join(PROGRAMA, 'publico', 'index.html'), join(web, 'public', 'index.html'));
-  for (const f of ['pdf.min.mjs', 'pdf.worker.min.mjs']) cpSync(join(PROGRAMA, 'node_modules', 'pdfjs-dist', 'legacy', 'build', f), join(web, 'public', 'pdfjs', f));
+  copiar(join(PROGRAMA, 'web-plantilla'), web);
+  copiar(join(PROGRAMA, 'lib', 'comun.mjs'), join(web, 'lib', 'comun.mjs'));
+  copiar(join(PROGRAMA, 'publico', 'index.html'), join(web, 'public', 'index.html'));
+  for (const f of ['pdf.min.mjs', 'pdf.worker.min.mjs']) copiar(join(PROGRAMA, 'node_modules', 'pdfjs-dist', 'legacy', 'build', f), join(web, 'public', 'pdfjs', f));
   mkdirSync(join(web, 'datos', 'paginas'), { recursive: true });
-  cpSync(ruta('corpus', 'paginas'), join(web, 'datos', 'paginas'), { recursive: true });
+  copiar(ruta('corpus', 'paginas'), join(web, 'datos', 'paginas'));
   writeFileSync(join(web, 'datos', 'indice.json'), JSON.stringify({ docs }));
   writeFileSync(join(web, 'datos', 'ajustes.json'), JSON.stringify({ nombre: a.nombre, de: a.de, ejemplos: a.ejemplos || [] }));
   writeFileSync(join(web, 'datos', 'clientes.json'), JSON.stringify(clientes().map(({ id, huella }) => ({ id, huella }))));
