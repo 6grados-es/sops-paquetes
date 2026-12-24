@@ -2,9 +2,17 @@
 //   node catalogo.mjs revisar <carpeta>   lee tienda.json y catalogo.csv y escribe salida/
 //   node catalogo.mjs web <carpeta>       abre cada ficha publicada y compara precio, disponibilidad, foto y robots.txt
 //   node catalogo.mjs nuevo <carpeta>     crea la carpeta con un ejemplo inventado
-import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Copia a mano: cpSync se cae en Windows con Node 22 si la ruta lleva tildes o ñ.
+function copiar(de, a, vale = () => true) {
+  if (!vale(de)) return;
+  if (!statSync(de).isDirectory()) { mkdirSync(dirname(a), { recursive: true }); copyFileSync(de, a); return; }
+  mkdirSync(a, { recursive: true });
+  for (const x of readdirSync(de)) copiar(join(de, x), join(a, x), vale);
+}
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const AYUDA = 'https://support.google.com/merchants/answer/';
@@ -302,7 +310,7 @@ else if (orden === 'web') process.exitCode = await web(carpeta);
 else if (orden === 'nuevo') {
   if (existsSync(join(carpeta, 'catalogo.csv'))) { console.error(`${carpeta} ya tiene un catálogo: no lo piso.`); process.exit(2); }
   mkdirSync(carpeta, { recursive: true });
-  for (const a of ['tienda.json', 'catalogo.csv']) cpSync(join(AQUI, '..', 'ejemplo', a), join(carpeta, a));
+  for (const a of ['tienda.json', 'catalogo.csv']) copiar(join(AQUI, '..', 'ejemplo', a), join(carpeta, a));
   // La carpeta de trabajo no se sube ni se publica con la web.
   const ignorar = join(dirname(resolve(carpeta)), '.gitignore'), linea = basename(resolve(carpeta)) + '/';
   const antes = existsSync(ignorar) ? readFileSync(ignorar, 'utf8') : '';
