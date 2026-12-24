@@ -197,11 +197,14 @@ function contenidoPagina(ch) {
   // OCR de cada página (lo que va dentro de las capturas)
   let ocr = [];
   const enWin = `${process.env.ProgramFiles}\\Tesseract-OCR\\tesseract.exe`, TESS = fs.existsSync(enWin) ? enWin : 'tesseract'; // en Windows no queda en el PATH
-  const lg = spawnSync(TESS, ['--list-langs'], { encoding: 'utf8' }), lista = `${lg.stdout}\n${lg.stderr}`, hayT = /^spa\r?$/m.test(lista) && /^eng\r?$/m.test(lista);
+  // Si el instalador bajó el español a Manuales/tessdata, se usa esa carpeta, con ruta suelta por las tildes del usuario.
+  const casa = process.env.MANUALES_CASA || path.join(os.homedir(), 'Manuales'), propio = fs.existsSync(path.join(casa, 'tessdata', 'spa.traineddata'));
+  const datos = propio ? ['--tessdata-dir', 'tessdata'] : [], desde = propio ? casa : undefined;
+  const lg = spawnSync(TESS, [...datos, '--list-langs'], { encoding: 'utf8', cwd: desde }), lista = `${lg.stdout}\n${lg.stderr}`, hayT = /^spa\r?$/m.test(lista) && /^eng\r?$/m.test(lista);
   try { sh('pdftoppm', ['-r', '150', '-png', pdf, path.join(tmp, 'p')]); // también en las vueltas web: una captura privada no llega a versiones/
-    if (hayT) ocr = fs.readdirSync(tmp).filter(f => f.endsWith('.png')).sort().map(f => sh(TESS, [path.join(tmp, f), '-', '-l', 'spa+eng']));
+    if (hayT) ocr = fs.readdirSync(tmp).filter(f => f.endsWith('.png')).sort().map(f => execFileSync(TESS, [path.join(tmp, f), '-', ...datos, '-l', 'spa+eng'], { cwd: desde, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }));
     else if (/<img\b|<image\b|background(-image)?\s*:[^;"}]*url\(/i.test(fs.readFileSync(html, 'utf8'))) throw new Error('sin Tesseract');
-  } catch { falla(true, 'I', 'capturas sin comprobar: falta Tesseract con spa y eng (Mac: brew install tesseract tesseract-lang · Windows: winget install -e --id UB-Mannheim.TesseractOCR --source winget, marcando «Spanish»)'); }
+  } catch { falla(true, 'I', 'capturas sin comprobar: falta Tesseract con spa y eng (Mac: brew install tesseract tesseract-lang · Windows: winget install -e --id UB-Mannheim.TesseractOCR --source winget, y vuelve a pasar el instalador, que baja el español)'); }
 
   // J · acabado
   m.forEach(pg => {

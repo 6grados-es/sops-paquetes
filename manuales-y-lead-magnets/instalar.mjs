@@ -41,9 +41,10 @@ if (faltan().length) {
 }
 
 // 1 bis · tesseract con español e inglés: lee lo que hay dentro de las capturas para que no se cuele un dato privado
+const dirTess = join(process.env.ProgramFiles || "C:\\Program Files", "Tesseract-OCR"), propios = join(casa, "tessdata");
 const tess = () => {
-  const enWin = join(process.env.ProgramFiles || "C:\\Program Files", "Tesseract-OCR", "tesseract.exe");
-  const r = spawnSync(win && existsSync(enWin) ? enWin : "tesseract", ["--list-langs"], { encoding: "utf8" });
+  const enWin = join(dirTess, "tesseract.exe"), propio = existsSync(join(propios, "spa.traineddata")); // ruta suelta: desde Manuales
+  const r = spawnSync(win && existsSync(enWin) ? enWin : "tesseract", [...(propio ? ["--tessdata-dir", "tessdata"] : []), "--list-langs"], { encoding: "utf8", cwd: propio ? casa : undefined });
   const l = `${r.stdout || ""}\n${r.stderr || ""}`;
   return /^spa\r?$/m.test(l) && /^eng\r?$/m.test(l);
 };
@@ -51,7 +52,17 @@ if (!tess()) {
   console.log("Falta Tesseract (con español). Lo instalo.");
   if (win) corre("winget", ["install", "-e", "--id", "UB-Mannheim.TesseractOCR", "--source", "winget"]);
   else if (process.platform === "darwin" && hay("brew")) corre("brew", ["install", "tesseract", "tesseract-lang"]);
-  if (!tess()) console.log("AVISO: sin Tesseract con spa y eng, el juez no aprobará un manual con capturas.\n  Mac: brew install tesseract tesseract-lang\n  Windows: winget install -e --id UB-Mannheim.TesseractOCR --source winget (marca «Spanish»)\n  Linux: sudo apt install tesseract-ocr tesseract-ocr-spa");
+  // En Windows el instalador de Tesseract trae solo inglés y en Program Files no se puede escribir: el español va en Manuales/tessdata.
+  if (win && !tess() && existsSync(join(dirTess, "tessdata", "eng.traineddata"))) {
+    try {
+      const r = await fetch("https://github.com/tesseract-ocr/tessdata_fast/raw/main/spa.traineddata");
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      mkdirSync(propios, { recursive: true });
+      for (const x of ["eng.traineddata", "osd.traineddata"]) if (existsSync(join(dirTess, "tessdata", x))) copyFileSync(join(dirTess, "tessdata", x), join(propios, x));
+      writeFileSync(join(propios, "spa.traineddata"), Buffer.from(await r.arrayBuffer()));
+    } catch (x) { console.log(`No he podido bajar el español de Tesseract: ${x.message}`); }
+  }
+  if (!tess()) console.log("AVISO: sin Tesseract con spa y eng, el juez no aprobará un manual con capturas.\n  Mac: brew install tesseract tesseract-lang\n  Windows: winget install -e --id UB-Mannheim.TesseractOCR --source winget   (y vuelve a pasar el instalador: baja el español)\n  Linux: sudo apt install tesseract-ocr tesseract-ocr-spa");
 }
 
 // 2 · las skills y el agente

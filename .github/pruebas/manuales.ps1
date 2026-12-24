@@ -69,14 +69,16 @@ $donde = @(Get-ChildItem "$env:ProgramFiles", "${env:ProgramFiles(x86)}", "$casa
 Write-Host "tesseract.exe está en: $($donde -join ' · ')"
 $tess = if ($donde) { $donde[0] } else { "$env:ProgramFiles\Tesseract-OCR\tesseract.exe" }
 if ($donde) { Write-Host "idiomas: $((& $tess --list-langs 2>&1 | Out-String) -replace '\s+', ' ')"; Get-ChildItem (Join-Path (Split-Path $tess) 'tessdata') -Filter *.traineddata | ForEach-Object { Write-Host "  $($_.Name)" } }
-Comprueba 'tras la primera pasada Tesseract lee español e inglés (spa y eng)' {
+function Idiomas {
   if (-not (Test-Path $tess)) { "no está $tess"; return $false }
-  $l = (& $tess --list-langs 2>&1 | Out-String); ($l -replace '\s+', ' '); ($l -match '(?m)^spa\r?$') -and ($l -match '(?m)^eng\r?$')
+  if (Test-Path -LiteralPath "$M\tessdata\spa.traineddata") { Push-Location -LiteralPath $M; $l = (& $tess --tessdata-dir tessdata --list-langs 2>&1 | Out-String); Pop-Location } else { $l = (& $tess --list-langs 2>&1 | Out-String) }
+  ($l -replace '\s+', ' '); ($l -match '(?m)^spa\r?$') -and ($l -match '(?m)^eng\r?$')
 }
 Orden "node $paq/instalar.mjs" -Titulo 'node instalar.mjs, segunda pasada (app cerrada y abierta)' -En $baja -Segundos 480
 $segunda = $script:ultima
 Comprueba 'el instalador no avisa de que falte nada en la segunda pasada' { ($segunda -split "`n" | Where-Object { $_ -match 'AVISO|Falta|NO SE HA' }) -join ' / '; $segunda -notmatch 'AVISO|Falta |NO SE HA' }
 
+Comprueba 'Tesseract lee español e inglés (spa y eng) tras el instalador' { Idiomas }
 # si el paquete no llegó a ponerlo, lo pone la prueba para poder seguir (queda dicho)
 if (@('python', 'pdfinfo', 'pdftoppm' | Where-Object { -not (Get-Command $_ -ErrorAction SilentlyContinue) }).Count) {
   Write-Host "(prueba) se instalan a mano Python y poppler para seguir"
