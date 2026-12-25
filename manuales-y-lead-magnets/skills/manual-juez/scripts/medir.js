@@ -15,7 +15,8 @@ function reglasPrivadas(html) {
   return fich.flatMap((f) => fs.readFileSync(f, 'utf8').split('\n')).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.startsWith('Aa:') ? new RegExp(l.slice(3)) : new RegExp(l, 'i'));
 }
 
-function sh(cmd, args) { return execFileSync(cmd, args, { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); }
+// «-enc UTF-8»: el pdftotext que trae Git para Windows escribe en Latin-1 si no se le dice.
+function sh(cmd, args) { return execFileSync(cmd, cmd === 'pdftotext' ? ['-enc', 'UTF-8', ...args] : args, { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); }
 // Una sola forma de comparar palabras (sin tildes, mayúsculas ni signos) y otra de limpiar lo que sale del PDF.
 const norm = (t) => String(t).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const limpio = (t) => String(t).normalize('NFKC').replace(/\s+/g, ' ');

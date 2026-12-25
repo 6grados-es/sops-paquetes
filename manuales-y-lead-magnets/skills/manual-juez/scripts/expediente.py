@@ -29,7 +29,7 @@ def clonar(de, a):
 
 
 def textos(pdf):
-    return subprocess.run(["pdftotext", "-layout", str(pdf), "-"], check=True, text=True, capture_output=True, encoding="utf-8").stdout.split("\f")[:-1]
+    return subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", str(pdf), "-"], check=True, text=True, capture_output=True, encoding="utf-8").stdout.split("\f")[:-1]
 
 
 def plano(t):

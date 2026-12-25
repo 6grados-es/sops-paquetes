@@ -24,7 +24,7 @@ const corre = (orden, args, cwd) => {
   catch (x) { throw new Error(x.code === "ENOENT" ? `falta el programa «${orden}»: vuelve a pasar el instalador` : `${x.stdout || ""}${x.stderr || ""}`.trim().slice(-900) || x.message); }
 };
 const guion = (n) => join(SKILL, "scripts", n);
-const textoPdf = (pdf) => corre("pdftotext", ["-layout", pdf, "-"]).split("\f").slice(0, -1);
+const textoPdf = (pdf) => corre("pdftotext", ["-enc", "UTF-8", "-layout", pdf, "-"]).split("\f").slice(0, -1);
 
 export const carpetas = () => {
   const base = join(RAIZ, "manuales");
