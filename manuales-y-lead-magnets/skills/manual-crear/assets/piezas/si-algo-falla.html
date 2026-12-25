@@ -8,6 +8,7 @@
 .pz-falla .f>span:first-child{border:1.5px dashed var(--acento);border-radius:6mm;padding:2mm 4mm}
 .pz-falla .f>span:last-child::before{content:"→";float:left;margin-left:-10mm;color:var(--acento);font-size:14pt;line-height:1}
 .pz-falla .f>span:last-child{background:var(--suave);border-radius:2mm;padding:2mm 4mm}
+@media screen and (max-width:640px){.pz-falla .f>span:last-child::before{content:"↓";float:none;display:block;text-align:center;margin:0 0 1mm}}
 </style>
 <div class="pz-falla" data-pieza="flujo">
 <h3>Si algo falla, sigue la flecha</h3>

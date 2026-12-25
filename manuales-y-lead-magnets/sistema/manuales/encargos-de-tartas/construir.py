@@ -83,24 +83,19 @@ P.append(pag(9, '<h2>Dónde se rompe la hoja y cómo lo arreglas</h2><p class="l
     + pieza('si-algo-falla', FALLO_1='Te pide iniciar sesión en internet', HAZ_1='Complétalo y reinicia la app.', FALLO_2='Claude pregunta «¿qué día?»', HAZ_2='Dile la fecha entera: «sábado 15 de mayo».')
     + ventana([('yo', 'Apunta a Nico, quiere una tarta de limón.'), ('el', '<b>¿Qué día y a qué hora la recoge?</b> Cuando lo sepa, la apunto.')]), ancla='falla'))
 ENC = (AQUI / 'encargo.txt').read_text(encoding="utf-8").rstrip('\n')
-P.append('<div class="pag" data-ancla="encargo"><canvas id="cab" width="1760" height="330"></canvas><div class="pz-prompt" data-pieza="codigo"><pre class="prompt">' + html.escape(ENC, quote=False) + '</pre></div>'
-    + '<canvas id="despues" data-pieza="dibujo" width="1760" height="520"></canvas><div class="pie"><canvas id="pieb" width="1760" height="60"></canvas></div></div>')
-CABECERA = '''<script>
-const v = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-Promise.all([document.fonts.load('800 80px Fraunces'), document.fonts.load('400 36px Inter'), document.fonts.load('700 36px Inter')]).then(() => {
-  const c = document.getElementById('cab').getContext('2d'), p = document.getElementById('pieb').getContext('2d');
-  const t = (x, s, f, col, y, x0 = 0) => { x.font = f + ' ' + v(f.startsWith('800') ? '--f-tit' : '--f-txt'); x.fillStyle = v(col); x.fillText(s, x0, y); };
-  t(c, 'Copia este encargo y pégaselo a Claude', '800 76px', '--tinta', 92);
-  t(c, 'En la app de Claude (plan de pago), pestaña Code, sesión nueva,', '700 42px', '--tinta', 180);\n  t(c, 'carpeta «encargos» abierta. Antes, cambia solo lo que va', '700 42px', '--tinta', 236);
-  t(c, '700 42px', '--tinta', 236);
-  t(c, 'entre corchetes. Ejemplo: [QUÉ VENDES] → «tartas por encargo».', '700 42px', '--acento', 292);
-  const d = document.getElementById('despues').getContext('2d'); d.textAlign = 'center';
-  const P = [[290, 270, 1, 'Tú cuentas', '«Rosa, sábado, 17:30»'], [880, 190, 2, 'Claude apunta', 'y te enseña la línea'], [1470, 110, 3, 'Tú envías', 'el mensaje al cliente']];
-  d.strokeStyle = v('--acento'); d.lineWidth = 8; d.setLineDash([24, 18]); d.beginPath(); P.forEach(([x, y], i) => i ? d.lineTo(x, y) : d.moveTo(x, y)); d.stroke(); d.setLineDash([]);
-  P.forEach(([x, y, n, a, b]) => { d.beginPath(); d.arc(x, y, 64, 0, 7); d.fillStyle = v('--papel'); d.fill(); d.stroke(); t(d, String(n), '800 60px', '--acento', y + 21, x); t(d, a, '800 58px', '--tinta', y + 150, x); t(d, b, '400 40px', '--gris', y + 215, x); });
-  p.textAlign = 'right'; t(p, 'Ejemplo inventado · tartas por encargo · 10', '400 30px', '--gris', 44, 1760);
-});
-</script>'''
+def despues():
+    P3 = [(290, 270, 1, 'Tú cuentas', '«Rosa, sábado, 17:30»'), (880, 190, 2, 'Claude apunta', 'y te enseña la línea'), (1470, 110, 3, 'Tú envías', 'el mensaje al cliente')]
+    t = lambda x, y, s, f, col: f'<text x="{x}" y="{y}" style="font:{f};fill:var(--{col})">{s}</text>'
+    o = '<path d="M' + ' L'.join(f'{x} {y}' for x, y, *_ in P3) + '" style="fill:none;stroke:var(--acento);stroke-width:8;stroke-dasharray:24 18"/>'
+    for x, y, n, a, b in P3:
+        o += (f'<circle cx="{x}" cy="{y}" r="64" style="fill:var(--papel);stroke:var(--acento);stroke-width:8"/>' + t(x, y + 21, n, '800 60px var(--f-tit)', 'acento')
+              + t(x, y + 150, a, '800 58px var(--f-tit)', 'tinta') + t(x, y + 215, b, '400 40px var(--f-txt)', 'gris'))
+    return f'<div class="despues" data-pieza="dibujo"><svg viewBox="0 0 1760 520" text-anchor="middle" role="img" aria-label="Tú cuentas, Claude apunta, tú envías">{o}</svg></div>'
+
+# La última hoja: el título y las instrucciones son texto normal y el dibujo es SVG; nada en <canvas> ni <script> (la web los quita).
+P.append(pag(10, '<div class="copia" data-sin-indice><h2>Copia este encargo y pégaselo a Claude</h2>'
+    + '<p>En la app de Claude (plan de pago), pestaña Code, sesión nueva, <br>carpeta «encargos» abierta. Antes, cambia solo lo que va <br><span>entre corchetes. Ejemplo: [QUÉ VENDES] → «tartas por encargo».</span></p></div>'
+    + '<div class="pz-prompt" data-pieza="codigo"><pre class="prompt">' + html.escape(ENC, quote=False) + '</pre></div>' + despues(), ancla='encargo'))
 
 CSS = '''
 .pag{padding:21mm 17mm 18mm}
@@ -144,10 +139,10 @@ h3{font:700 14pt var(--f-tit);margin:7mm 0 2mm}
 .rosa svg{display:block;width:100%;height:auto;margin-top:12mm}
 .ventana .caja{margin:5mm 6mm 3mm;border:1.5px solid var(--gris);border-radius:4mm;padding:4mm 5mm 9mm;color:var(--gris);font-size:11pt}
 .ventana .fila{display:flex;gap:4mm;margin:0 6mm;font-size:11pt}.ventana .fila span{border:1px solid var(--linea);border-radius:2mm;padding:1.5mm 3mm}.ventana .fila .marcado{border:2px solid var(--acento);color:var(--acento);font-weight:700}
-#despues{display:block;width:168mm;height:49.6mm;margin:3mm auto 0}#cab,#pieb{display:block;width:176mm;height:33mm}#pieb{width:100%;height:5mm}
+.copia{padding:7.4px 0 9.5px;font-feature-settings:normal}.copia h2{font-size:21.5pt;line-height:34px;margin:0 0 10.25px}.copia p{font:700 11.9pt/21.17px var(--f-txt)}.copia p span{color:var(--acento)}.despues{width:168mm;max-width:100%;margin:3mm auto 0;font-feature-settings:normal}.despues svg{display:block;width:100%;height:auto}
+@media screen and (max-width:640px){.copia br{display:none}}
 .pz-prompt{border:2px solid var(--tinta);border-radius:3mm;margin:4mm 0}.pz-prompt pre{font:9pt/1.5 var(--f-cod);padding:5mm 6mm;white-space:pre-wrap}
-.despues svg{display:block;width:100%;height:auto;margin-top:6mm}
 '''
-(AQUI / 'manual.html').write_text(f'<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>La hoja de encargos</title><link rel="stylesheet" href="marca.css"><style>{CSS}</style></head><body>\n' + '\n'.join(P) + CABECERA + '\n</body></html>\n', encoding="utf-8")
+(AQUI / 'manual.html').write_text(f'<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>La hoja de encargos</title><link rel="stylesheet" href="marca.css"><style>{CSS}</style></head><body>\n' + '\n'.join(P) + '\n</body></html>\n', encoding="utf-8")
 (AQUI / 'comprobar.json').write_text(json.dumps(['La carpeta «encargos» tiene encargos.csv y CLAUDE.md (pág. 5)', 'Has apuntado un encargo de prueba y Claude te ha enseñado la línea (pág. 6)', 'Al escribir «mañana», la lista sale por hora y con lo que falta por cobrar (pág. 7)', 'Al escribir «entregado» y el nombre, el estado cambia (pág. 8)', 'El mensaje al cliente lo envías tú'], ensure_ascii=False, indent=1), encoding="utf-8")
 print('manual.html')

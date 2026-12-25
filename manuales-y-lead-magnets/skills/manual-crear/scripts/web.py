@@ -51,6 +51,16 @@ def fuente_a_mirar(doc):
     return "\n".join([limpio, html.unescape(limpio), urllib.parse.unquote(limpio), *extra])
 
 
+# ---------- nada que la web vaya a perder ----------
+def sin_canvas(f):
+    """La web quita los <script> y un <canvas> sale en blanco: lo que se escriba o dibuje ahí no llega al lector."""
+    t = re.sub(r"<!--.*?-->", "", f.read_text(encoding="utf-8"), flags=re.S)
+    hay = [x for x, patron in (("<canvas>", r"<canvas\b"), ("<script>", r"<script\b(?![^>]*application/(?:ld\+)?json)")) if re.search(patron, t, re.I)]
+    if hay:
+        parar(f"\033[31m{f.name} lleva {' y '.join(hay)}: el texto o el dibujo de ahí se perdería en la web. "
+              "Pásalo a HTML o SVG normal (el título, con <h2>; el dibujo, con <svg>) y vuelve a lanzar.\033[0m")
+
+
 # ---------- el HTML y el PDF dicen lo mismo ----------
 def paginas_pdf(pdf):
     t = subprocess.run(["pdftotext", "-enc", "UTF-8", str(pdf), "-"], check=True, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
@@ -339,6 +349,7 @@ def main():
             parar("no encuentro el HTML del manual: pásalo con --html")
         elegido, fallos = None, []
         for f in lista:
+            sin_canvas(f)
             (tmp / "textos.json").write_text(json.dumps({**textos_de_imagen(carpeta, f), "web": propios, "prompts": []}), encoding="utf-8")
             r = subprocess.run(["node", str(WEB / "dom.js"), str(f), str(tmp / "dom.json"), "" if a.sin_pdf else str(tmp / "re.pdf"), str(tmp / "textos.json")], capture_output=True, text=True, encoding="utf-8", errors="replace")
             if r.returncode:

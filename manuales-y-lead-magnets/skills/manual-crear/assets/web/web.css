@@ -2,7 +2,7 @@
    Todo lo nuestro empieza por w- para no chocar con las clases de cada manual. */
 html,html body{background:#fff;margin:0;scroll-behavior:auto}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:68px}
-html body{font-size:18px;line-height:1.55;counter-reset:none}
+html body{font-size:17px;line-height:1.5;counter-reset:none}
 :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
 
 .w-arriba{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--linea);min-height:60px}
@@ -55,9 +55,9 @@ html body{font-size:18px;line-height:1.55;counter-reset:none}
 }
 
 /* la hoja deja de ser una hoja */
-html body .w-columna .pag{width:auto!important;height:auto!important;min-height:0!important;max-width:100%;overflow:visible!important;margin:0!important;padding:64px 0 0!important;border:0;box-shadow:none;page-break-after:auto;break-after:auto}
+html body .w-columna .pag{width:auto!important;height:auto!important;min-height:0!important;max-width:100%;overflow:visible!important;margin:0!important;padding:40px 0 0!important;border:0;box-shadow:none;page-break-after:auto;break-after:auto}
 html body .w-columna .pag::before,html body .w-columna .pag::after{content:none!important}
-html body .w-columna .pag:first-child{padding-top:28px!important}
+html body .w-columna .pag:first-child{padding-top:22px!important}
 html body .w-columna .pag.w-sigue{padding-top:18px!important}
 html body .w-columna .pag.w-tinta{padding:32px 22px!important;border-radius:14px;margin:18px 0!important;border:0}
 html body .w-columna .pag:not(.w-tinta){background:transparent!important}
@@ -100,7 +100,17 @@ html body .w-apila>*{flex:0 0 auto!important;width:auto!important;max-width:100%
 .w-fig.w-desliza{overflow-x:auto;min-width:0;max-width:100%}
 
 /* en el móvil, un dibujo de letra pequeña se ve entero y lleva debajo su botón para verlo grande */
-.w-pista{display:block;margin:-4px auto 18px;padding:9px 16px;border:1px solid var(--tinta);border-radius:999px;background:#fff;color:var(--tinta);font:600 15px/1.2 var(--f-txt);cursor:pointer}
+.w-pista{display:block;margin:-6px auto 12px;padding:7px 14px;border:1px solid var(--tinta);border-radius:999px;background:#fff;color:var(--tinta);font:600 15px/1.2 var(--f-txt);cursor:pointer}
+.w-fig.w-tira{margin:6px 0 4px;cursor:default}
+
+/* la carretera en el móvil: sin la vía dibujada, cada parada con su icono y una flecha hasta la siguiente */
+html body .w-columna .carretera.w-vertical{width:100%!important;height:auto!important}
+html body .w-columna .carretera.w-vertical>svg.via{display:none}
+html body .w-columna .carretera.w-vertical>li{position:relative!important;left:auto!important;top:auto!important;width:auto!important;display:flex;gap:14px;align-items:center;margin:0;font-size:17px!important}
+html body .w-columna .carretera.w-vertical>li+li{padding-top:30px}
+html body .w-columna .carretera.w-vertical>li+li::before{content:"↓";position:absolute;left:16px;top:2px;color:var(--acento);font-size:22px;line-height:26px}
+html body .w-columna .carretera.w-vertical>li .pin{position:static!important;flex:none;box-sizing:border-box;width:45px!important;height:45px!important}
+html body .w-columna .carretera.w-vertical>li p{margin:0!important;font-size:17px!important}
 
 /* el encargo, entero y en un bloque */
 .w-enc-cab h2{margin:0 0 10px;font:700 38px/1.1 var(--f-mano)}
@@ -151,7 +161,7 @@ html body .w-lupa .pag::before,html body .w-lupa .pag::after{content:none!import
   .w-de-encargo .w-copiar{width:100%}
   /* por encima del botón que lo lanza */
   .w-aviso{bottom:92px!important}
-  html body .w-columna .pag{padding-top:52px!important}
+  html body .w-columna .pag{padding-top:32px!important}
   html body .w-columna .pag.w-sigue{padding-top:14px!important}
   .w-columna{padding:0 18px 90px}
   .w-arriba .w-nombre{font-size:16px}

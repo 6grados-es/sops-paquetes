@@ -108,8 +108,21 @@
     // una figura en una columna que se ajusta a su contenido se quedaría del ancho del dibujo encogido (zoom 0.05): que ocupe su hueco
     figs.forEach((f) => { if (f.clientWidth && f.clientWidth < Math.min(120, +f.dataset.w * 0.3)) { f.style.width = `${f.dataset.w}px`; f.style.maxWidth = '100%'; } });
     const anchos = figs.map((f) => f.clientWidth);
+    // más compacta: en pantalla ancha un dibujo no pasa de unos dos tercios del alto, salvo que su letra bajara de 13 px
+    const tope = innerWidth >= 1000 ? Math.min(620, Math.max(420, innerHeight * 0.62)) : Infinity;
+    // una tira fina que se repite en muchas páginas (el «estás aquí» de una línea de metro) orienta, no se amplía
+    const huella = (el) => { const q = el.getBoundingClientRect(); return q.height && q.width / q.height > 6 ? `${el.tagName} ${Math.round(q.width)}x${Math.round(q.height)}` : ''; };
+    const tiras = figs.map((f) => { f.firstElementChild.style.zoom = '1'; const h = huella(f.firstElementChild); f.firstElementChild.style.zoom = '0.05'; return h; });
+    const esTira = tiras.map((h) => !!h && tiras.filter((x) => x === h).length >= 4);
     figs.forEach((f, i) => {
       const el = f.firstElementChild;
+      // la carretera no cabe a lo ancho en un móvil (sus curvas y flechas se salían): ahí va en vertical, una parada bajo otra
+      if (el.matches('.carretera')) {
+        if (el.dataset.estilo === undefined) el.dataset.estilo = el.getAttribute('style') || '';
+        const estrecho = innerWidth < 700;
+        el.classList.toggle('w-vertical', estrecho); el.setAttribute('style', estrecho ? '' : el.dataset.estilo);
+        if (estrecho) { f.classList.remove('w-desliza', 'w-chico', 'w-zoom', 'w-mini', 'w-tira'); ['tabindex', 'role', 'aria-label'].forEach((x) => f.removeAttribute(x)); return; }
+      }
       el.style.zoom = '1';
       el.style.removeProperty('margin-left'); el.style.removeProperty('margin-right');
       f.style.paddingTop = '';
@@ -119,6 +132,9 @@
       // siempre entero dentro de su hueco; lo que quede pequeño se amplía al tocarlo
       let k = Math.floor(Math.min(max, (anchos[i] || w) / w) * 1000) / 1000;
       // nunca cortado: si su letra baja de 9 px (el móvil), aprovecha todo el ancho de la pantalla y dice que se amplía al tocarlo
+      const altura = el.getBoundingClientRect().height;
+      if (altura * k > tope) k = Math.min(k, Math.max(tope / altura, +f.dataset.m ? 13 / +f.dataset.m : 0, 0.35));
+      if (esTira[i]) k = Math.min(k, 1);
       const m = +f.dataset.m || 0, justo = el.classList.contains('w-lienzo') || el.tagName === 'IMG' || !!el.querySelector('img,image');
       const chico = !justo && m > 0 && m * k < 9;
       if (chico) {
@@ -152,7 +168,8 @@
       // todo dibujo, captura o foto se puede ver en grande, también el que ya sale a su tamaño; una barra de pasos,
       // una cabecera o un rótulo de sección no son contenido: ni «Ampliar» ni «Ver el dibujo en grande»
       // solo si además es baja: una captura o un dibujo grande que se llame .cab o .cinta es contenido
-      const navega = el.tagName !== 'IMG' && el.getBoundingClientRect().height < 200 && (el.matches('.hilo,.barra,.cinta,.prog,.cab,nav') || (!!el.querySelector(':scope > .hilo') && ![...el.querySelectorAll('svg,img')].some((x) => !x.closest('.hilo'))) || !!f.closest('.tag,.hilo,.prog'));
+      const navega = esTira[i] || el.tagName !== 'IMG' && el.getBoundingClientRect().height < 200 && (el.matches('.hilo,.barra,.cinta,.prog,.cab,nav') || (!!el.querySelector(':scope > .hilo') && ![...el.querySelectorAll('svg,img')].some((x) => !x.closest('.hilo'))) || !!f.closest('.tag,.hilo,.prog'));
+      f.classList.toggle('w-tira', esTira[i]);
       if (navega) { f.classList.remove('w-chico'); return; }
       f.classList.add('w-zoom'); f.classList.toggle('w-mini', el.getBoundingClientRect().width < 110);
       f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ampliar');

@@ -41,9 +41,9 @@ h3{font:700 14pt var(--f-tit);margin:7mm 0 2mm}
 .rosa svg{display:block;width:100%;height:auto;margin-top:12mm}
 .ventana .caja{margin:5mm 6mm 3mm;border:1.5px solid var(--gris);border-radius:4mm;padding:4mm 5mm 9mm;color:var(--gris);font-size:11pt}
 .ventana .fila{display:flex;gap:4mm;margin:0 6mm;font-size:11pt}.ventana .fila span{border:1px solid var(--linea);border-radius:2mm;padding:1.5mm 3mm}.ventana .fila .marcado{border:2px solid var(--acento);color:var(--acento);font-weight:700}
-#despues{display:block;width:168mm;height:49.6mm;margin:3mm auto 0}#cab,#pieb{display:block;width:176mm;height:33mm}#pieb{width:100%;height:5mm}
+.copia{padding:7.4px 0 9.5px;font-feature-settings:normal}.copia h2{font-size:21.5pt;line-height:34px;margin:0 0 10.25px}.copia p{font:700 11.9pt/21.17px var(--f-txt)}.copia p span{color:var(--acento)}.despues{width:168mm;max-width:100%;margin:3mm auto 0;font-feature-settings:normal}.despues svg{display:block;width:100%;height:auto}
+@media screen and (max-width:640px){.copia br{display:none}}
 .pz-prompt{border:2px solid var(--tinta);border-radius:3mm;margin:4mm 0}.pz-prompt pre{font:9pt/1.5 var(--f-cod);padding:5mm 6mm;white-space:pre-wrap}
-.despues svg{display:block;width:100%;height:auto;margin-top:6mm}
 </style></head><body>
 <div class="pag portada"><h1>La hoja que hace que no se te pase un encargo</h1>
 <p class="entradilla">Tú lo cuentas como te llega. <b>Claude lo apunta</b>. La tarde de antes escribes «mañana» y te dice qué preparar.</p>
@@ -97,6 +97,7 @@ h3{font:700 14pt var(--f-tit);margin:7mm 0 2mm}
 .pz-falla .f>span:first-child{border:1.5px dashed var(--acento);border-radius:6mm;padding:2mm 4mm}
 .pz-falla .f>span:last-child::before{content:"→";float:left;margin-left:-10mm;color:var(--acento);font-size:14pt;line-height:1}
 .pz-falla .f>span:last-child{background:var(--suave);border-radius:2mm;padding:2mm 4mm}
+@media screen and (max-width:640px){.pz-falla .f>span:last-child::before{content:"↓";float:none;display:block;text-align:center;margin:0 0 1mm}}
 </style>
 <div class="pz-falla" data-pieza="flujo">
 <h3>Si algo falla, sigue la flecha</h3>
@@ -108,7 +109,7 @@ h3{font:700 14pt var(--f-tit);margin:7mm 0 2mm}
 </div>
 <!-- /pieza:si-algo-falla -->
 <figure class="ventana" data-pieza="mockup"><div class="barra"><i></i><i></i><i></i><img src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjQwIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5DbGF1ZGU8L3RpdGxlPjxwYXRoIGQ9Ik00LjcwOSAxNS45NTVsNC43Mi0yLjY0Ny4wOC0uMjMtLjA4LS4xMjhIOS4ybC0uNzktLjA0OC0yLjY5OC0uMDczLTIuMzM5LS4wOTctMi4yNjYtLjEyMi0uNTcxLS4xMjFMMCAxMS43ODRsLjA1NS0uMzUyLjQ4LS4zMjEuNjg2LjA2IDEuNTIuMTAzIDIuMjc4LjE1OCAxLjY1Mi4wOTcgMi40NDkuMjU1aC4zODlsLjA1NS0uMTU3LS4xMzQtLjA5OC0uMTAzLS4wOTctMi4zNTgtMS41OTYtMi41NTItMS42ODgtMS4zMzYtLjk3Mi0uNzI0LS40OTEtLjM2NC0uNDYyLS4xNTgtMS4wMDguNjU2LS43MjIuODgxLjA2LjIyNS4wNjEuODkzLjY4NiAxLjkwOCAxLjQ3NiAyLjQ5MSAxLjgzMy4zNjUuMzA0LjE0NS0uMTAzLjAxOS0uMDczLS4xNjQtLjI3NC0xLjM1NS0yLjQ0Ni0xLjQ0Ni0yLjQ5LS42NDQtMS4wMzItLjE3LS42MTlhMi45NyAyLjk3IDAgMDEtLjEwNC0uNzI5TDYuMjgzLjEzNCA2LjY5NiAwbC45OTYuMTM0LjQyLjM2NC42MiAxLjQxNCAxLjAwMiAyLjIyOSAxLjU1NSAzLjAzLjQ1Ni44OTguMjQzLjgzMi4wOTEuMjU1aC4xNThWOS4wMWwuMTI4LTEuNzA2LjIzNy0yLjA5NS4yMy0yLjY5NS4wOC0uNzYuMzc2LS45MS43NDctLjQ5Mi41ODQuMjguNDguNjg1LS4wNjcuNDQ0LS4yODYgMS44NTEtLjU1OSAyLjkwMy0uMzY0IDEuOTQyaC4yMTJsLjI0My0uMjQyLjk4NS0xLjMwNiAxLjY1Mi0yLjA2NC43My0uODIuODUtLjkwNC41NDctLjQzMWgxLjAzM2wuNzYgMS4xMjktLjM0IDEuMTY2LTEuMDY0IDEuMzQ3LS44ODEgMS4xNDItMS4yNjQgMS43LS43OSAxLjM2LjA3My4xMS4xODgtLjAyIDIuODU2LS42MDYgMS41NDMtLjI4IDEuODQxLS4zMTUuODMzLjM4OC4wOTEuMzk1LS4zMjguODA3LTEuOTY5LjQ4Ni0yLjMwOS40NjItMy40MzkuODEzLS4wNDIuMDMuMDQ5LjA2MSAxLjU0OS4xNDYuNjYyLjAzNmgxLjYyMmwzLjAyLjIyNS43OS41MjIuNDc0LjYzOC0uMDc5LjQ4NS0xLjIxNS42Mi0xLjY0LS4zODktMy44MjktLjkxLTEuMzEyLS4zMjloLS4xODJ2LjExbDEuMDkzIDEuMDY4IDIuMDA2IDEuODEgMi41MDkgMi4zMy4xMjcuNTc4LS4zMjIuNDU1LS4zNC0uMDQ5LTIuMjA1LTEuNjU3LS44NTEtLjc0Ny0xLjkyNi0xLjYyaC0uMTI4di4xN2wuNDQ0LjY0OSAyLjM0NSAzLjUyMS4xMjIgMS4wOC0uMTcuMzUzLS42MDguMjEzLS42NjgtLjEyMi0xLjM3NC0xLjkyNS0xLjQxNS0yLjE2Ny0xLjE0My0xLjk0My0uMTQuMDgtLjY3NCA3LjI1NC0uMzE2LjM3LS43MjkuMjgtLjYwNy0uNDYxLS4zMjItLjc0Ny4zMjItMS40NzYuMzg5LTEuOTI0LjMxNS0xLjUzLjI4Ni0xLjkuMTctLjYzMi0uMDEyLS4wNDItLjE0LjAxOC0xLjQzNCAxLjk2Ny0yLjE4IDIuOTQ1LTEuNzI2IDEuODQ1LS40MTQuMTY0LS43MTctLjM3LjA2Ny0uNjYyLjQwMS0uNTg5IDIuMzg4LTMuMDM2IDEuNDQtMS44ODIuOTMtMS4wODYtLjAwNi0uMTU4aC0uMDU1TDQuMTMyIDE4LjU2bC0xLjEzLjE0Ni0uNDg3LS40NTYuMDYxLS43NDYuMjMxLS4yNDMgMS45MDgtMS4zMTItLjAwNi4wMDZ6IiBmaWxsPSIjRDk3NzU3IiBmaWxsLXJ1bGU9Im5vbnplcm8iPjwvcGF0aD48L3N2Zz4=" alt=""><span>Claude, pestaña Code, carpeta encargos</span></div><div class="yo">Apunta a Nico, quiere una tarta de limón.</div><div class="el"><b>¿Qué día y a qué hora la recoge?</b> Cuando lo sepa, la apunto.</div><figcaption>Dibujo de lo que debes ver · datos inventados</figcaption></figure><div class="pie">Ejemplo inventado · tartas por encargo · 9</div></div>
-<div class="pag" data-ancla="encargo"><canvas id="cab" width="1760" height="330"></canvas><div class="pz-prompt" data-pieza="codigo"><pre class="prompt">Vas a llevar mi hoja de encargos. Trabaja solo dentro de la carpeta que tengo abierta.
+<div class="pag " data-ancla="encargo"><div class="copia" data-sin-indice><h2>Copia este encargo y pégaselo a Claude</h2><p>En la app de Claude (plan de pago), pestaña Code, sesión nueva, <br>carpeta «encargos» abierta. Antes, cambia solo lo que va <br><span>entre corchetes. Ejemplo: [QUÉ VENDES] → «tartas por encargo».</span></p></div><div class="pz-prompt" data-pieza="codigo"><pre class="prompt">Vas a llevar mi hoja de encargos. Trabaja solo dentro de la carpeta que tengo abierta.
 Mi negocio: [QUÉ VENDES]. Entrego: [DÓNDE ENTREGAS].
 
 1. Si no existe, crea encargos.csv con estas columnas, en este orden: día de entrega, hora, nombre, teléfono, qué lleva, precio, pagado, estado. Si ya existe, no la borres ni cambies lo apuntado.
@@ -118,21 +119,5 @@ Mi negocio: [QUÉ VENDES]. Entrego: [DÓNDE ENTREGAS].
 5. Cuando yo escriba «mañana»: enseña los encargos de mañana por hora, con lo que falta por cobrar, y la lista de lo que hay que preparar. Si no hay ninguno, dilo.
 6. Cuando yo escriba «entregado» y un nombre: cambia su estado a «entregado». Si hay dos con ese nombre, pregúntame cuál.
 
-Al acabar, dime qué archivos has creado y cómo se llama la carpeta. Después pídeme el primer encargo.</pre></div><canvas id="despues" data-pieza="dibujo" width="1760" height="520"></canvas><div class="pie"><canvas id="pieb" width="1760" height="60"></canvas></div></div><script>
-const v = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-Promise.all([document.fonts.load('800 80px Fraunces'), document.fonts.load('400 36px Inter'), document.fonts.load('700 36px Inter')]).then(() => {
-  const c = document.getElementById('cab').getContext('2d'), p = document.getElementById('pieb').getContext('2d');
-  const t = (x, s, f, col, y, x0 = 0) => { x.font = f + ' ' + v(f.startsWith('800') ? '--f-tit' : '--f-txt'); x.fillStyle = v(col); x.fillText(s, x0, y); };
-  t(c, 'Copia este encargo y pégaselo a Claude', '800 76px', '--tinta', 92);
-  t(c, 'En la app de Claude (plan de pago), pestaña Code, sesión nueva,', '700 42px', '--tinta', 180);
-  t(c, 'carpeta «encargos» abierta. Antes, cambia solo lo que va', '700 42px', '--tinta', 236);
-  t(c, '700 42px', '--tinta', 236);
-  t(c, 'entre corchetes. Ejemplo: [QUÉ VENDES] → «tartas por encargo».', '700 42px', '--acento', 292);
-  const d = document.getElementById('despues').getContext('2d'); d.textAlign = 'center';
-  const P = [[290, 270, 1, 'Tú cuentas', '«Rosa, sábado, 17:30»'], [880, 190, 2, 'Claude apunta', 'y te enseña la línea'], [1470, 110, 3, 'Tú envías', 'el mensaje al cliente']];
-  d.strokeStyle = v('--acento'); d.lineWidth = 8; d.setLineDash([24, 18]); d.beginPath(); P.forEach(([x, y], i) => i ? d.lineTo(x, y) : d.moveTo(x, y)); d.stroke(); d.setLineDash([]);
-  P.forEach(([x, y, n, a, b]) => { d.beginPath(); d.arc(x, y, 64, 0, 7); d.fillStyle = v('--papel'); d.fill(); d.stroke(); t(d, String(n), '800 60px', '--acento', y + 21, x); t(d, a, '800 58px', '--tinta', y + 150, x); t(d, b, '400 40px', '--gris', y + 215, x); });
-  p.textAlign = 'right'; t(p, 'Ejemplo inventado · tartas por encargo · 10', '400 30px', '--gris', 44, 1760);
-});
-</script>
+Al acabar, dime qué archivos has creado y cómo se llama la carpeta. Después pídeme el primer encargo.</pre></div><div class="despues" data-pieza="dibujo"><svg viewBox="0 0 1760 520" text-anchor="middle" role="img" aria-label="Tú cuentas, Claude apunta, tú envías"><path d="M290 270 L880 190 L1470 110" style="fill:none;stroke:var(--acento);stroke-width:8;stroke-dasharray:24 18"/><circle cx="290" cy="270" r="64" style="fill:var(--papel);stroke:var(--acento);stroke-width:8"/><text x="290" y="291" style="font:800 60px var(--f-tit);fill:var(--acento)">1</text><text x="290" y="420" style="font:800 58px var(--f-tit);fill:var(--tinta)">Tú cuentas</text><text x="290" y="485" style="font:400 40px var(--f-txt);fill:var(--gris)">«Rosa, sábado, 17:30»</text><circle cx="880" cy="190" r="64" style="fill:var(--papel);stroke:var(--acento);stroke-width:8"/><text x="880" y="211" style="font:800 60px var(--f-tit);fill:var(--acento)">2</text><text x="880" y="340" style="font:800 58px var(--f-tit);fill:var(--tinta)">Claude apunta</text><text x="880" y="405" style="font:400 40px var(--f-txt);fill:var(--gris)">y te enseña la línea</text><circle cx="1470" cy="110" r="64" style="fill:var(--papel);stroke:var(--acento);stroke-width:8"/><text x="1470" y="131" style="font:800 60px var(--f-tit);fill:var(--acento)">3</text><text x="1470" y="260" style="font:800 58px var(--f-tit);fill:var(--tinta)">Tú envías</text><text x="1470" y="325" style="font:400 40px var(--f-txt);fill:var(--gris)">el mensaje al cliente</text></svg></div><div class="pie">Ejemplo inventado · tartas por encargo · 10</div></div>
 </body></html>

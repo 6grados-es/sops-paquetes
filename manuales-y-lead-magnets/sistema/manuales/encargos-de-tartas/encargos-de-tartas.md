@@ -270,6 +270,10 @@ Dibujo de lo que debes ver · datos inventados
 
 ## Página 10
 
+### Copia este encargo y pégaselo a Claude
+
+En la app de Claude (plan de pago), pestaña Code, sesión nueva,  carpeta «encargos» abierta. Antes, cambia solo lo que va  entre corchetes. Ejemplo: [QUÉ VENDES] → «tartas por encargo».
+
 ```
 Vas a llevar mi hoja de encargos. Trabaja solo dentro de la carpeta que tengo abierta.
 Mi negocio: [QUÉ VENDES]. Entrego: [DÓNDE ENTREGAS].
@@ -283,3 +287,5 @@ Mi negocio: [QUÉ VENDES]. Entrego: [DÓNDE ENTREGAS].
 
 Al acabar, dime qué archivos has creado y cómo se llama la carpeta. Después pídeme el primer encargo.
 ```
+
+[Dibujo: 1 · Tú cuentas · «Rosa, sábado, 17:30» · 2 · Claude apunta · y te enseña la línea · 3 · Tú envías · el mensaje al cliente]

@@ -299,7 +299,7 @@ function transformar(textos) {
 
   // ---- títulos y remisiones ----
   const titulos = pags.map((pg) => {
-    const h = [...pg.querySelectorAll('h1'), ...pg.querySelectorAll('h2')].find((x) => !x.closest('.w-cab'));
+    const h = [...pg.querySelectorAll('h1'), ...pg.querySelectorAll('h2')].find((x) => !x.closest('.w-cab,[data-sin-indice]'));
     if (h) { const c = h.cloneNode(true); c.querySelectorAll('br').forEach((x) => x.replaceWith(' ')); return limpio(c.textContent); }
     if (pg.querySelector('.w-enc')) return 'Que lo haga tu IA';
     let mejor = null, tam = 20;

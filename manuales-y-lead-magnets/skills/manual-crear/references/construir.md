@@ -17,6 +17,8 @@
 10. **La vista**, `vista-paginas.png`: todas las láminas en miniatura (`node $C/assets/web/capturar.js <id>.web.html <temporal>` y `magick` `+append` y `-append`). Sirve para ver el ritmo.
 
 ## La web
+Títulos, instrucciones y dibujos van en HTML o SVG normal, **nunca en `<canvas>` ni pintados con `<script>`**: la web los quita, y `web.py` se para en rojo si los encuentra.
+
 La web sale sola del HTML (`web.py`) y `medir.js` la prueba antes del juez. Se para con las frases que solo valen en papel («en la 4.ª página», «la hoja siguiente», «tijeras»): se cambian solo para la web en `web-textos.json`, en la carpeta del manual, sin tocar el PDF.
 
 ```json
