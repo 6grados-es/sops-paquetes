@@ -9,7 +9,7 @@ Cuentas algo que ya haces bien y Claude lo convierte en un manual. De un solo tr
 Lo hacen dos skills: `manual-crear` lo escribe y lo dibuja, y `manual-juez` revisa la web con agentes que no lo han escrito (como mucho 3 veces) y saca el PDF. Aprenden en tu copia: cada fallo del juez y cada corrección tuya cambian una regla o una casilla.
 
 ## Qué necesitas
-La app de Claude (pestaña Code), [Node](https://nodejs.org) 18 o más nuevo y Google Chrome o Microsoft Edge. Python, poppler y Tesseract (lee lo que hay dentro de las capturas) los pone el instalador (en Mac usa Homebrew si lo tienes; en Windows, winget). Si te falta todo, en Mac (con [Homebrew](https://brew.sh)): `brew install node python poppler tesseract tesseract-lang && brew install --cask google-chrome`. En Windows ya viene Edge: `winget install -e --id OpenJS.NodeJS.LTS`.
+La app de Claude (pestaña Code), [Node](https://nodejs.org) 18 o más nuevo y Google Chrome o Microsoft Edge. Python, poppler y Tesseract (lee lo que hay dentro de las capturas) los pone el instalador (en Mac usa Homebrew si lo tienes; en Windows, winget). Si te falta todo, en Mac (con [Homebrew](https://brew.sh)): `brew install node python poppler tesseract tesseract-lang && brew install --cask google-chrome`. En Windows ya viene Edge: `winget install -e --id OpenJS.NodeJS.LTS --source winget`.
 
 ## Instalar
 Pega esto en Claude, con la carpeta descomprimida:
