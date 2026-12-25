@@ -6,7 +6,7 @@
 | Un día | Apuntar preguntas y elegir tres |
 | Otro | Tres frases de gancho, la palabra que pides y el guion de cada una |
 | Otro | Grabar todo de una sentada |
-| Tres días alternos (por defecto, martes, jueves y sábado) | Publicar un vídeo cada día |
+| Tres días alternos (por defecto, jueves, sábado y lunes) | Publicar un vídeo cada día |
 | Cada día | Contestar hasta que haya charla |
 | 7 días después de cada vídeo | Mirar números y cambiar una cosa |
 
@@ -24,7 +24,7 @@ Tres «sí»: entra. Si dudas entre dos, gana la que más gente entiende.
 - Aviso: «Si [lo que hace la gente], [lo que le pasa]. Mira esto antes.»
 - Pregunta abierta (nunca de sí o no): «¿Qué pasa con [cosa] cuando [problema]?»
 - Resultado: «Así [lo que quiere conseguir], sin [lo que teme].»
-Cada gancho nombra el problema y promete algo que el guion cumple. En pantalla, menos de 8 palabras.
+Cada gancho nombra el problema y promete algo que el guion cumple. En pantalla, menos de 8 palabras. En cada vídeo de la semana, se publica una primera frase de un tipo distinto.
 
 ## Guion
 Gancho, tres frases que contestan (en orden, una idea), cierre con la palabra. Palabras de un niño de 11 años. Léelo en voz alta: si te trabas, se acorta; si pasa de un minuto, se quita una frase.
