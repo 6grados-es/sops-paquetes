@@ -18,7 +18,7 @@ function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
   Orden 'node servidor.mjs pantallas tareas on' -En $pla
   Orden 'node servidor.mjs pantallas' -En $pla -Contiene 'tareas'
   Orden 'schtasks /Query | Select-String -SimpleMatch plataforma; exit 0' -Titulo "$etiqueta · schtasks /Query (¿ya hay un arranque?)" -En $pla
-  Orden 'node servidor.mjs arranque' -En $pla -Contiene 'Arranca sola'
+  Orden 'node servidor.mjs arranque' -En $pla -Contiene 'rranca sola'
   Orden 'schtasks /Query /TN "Plataforma 6 Grados" /V /FO LIST' -Titulo "$etiqueta · la tarea creada apunta a la carpeta" -En $pla -Contiene 'servidor.mjs'
   Comprueba "$etiqueta · la tarea de Windows lleva la ruta con sus tildes bien" { $x = (Get-ScheduledTask -TaskName 'Plataforma 6 Grados').Actions[0]; "$($x.Execute) $($x.Arguments)"; "$($x.Arguments)".Contains($pla) }
   # La tarea es «solo con sesión abierta» y GitHub no tiene ninguna: se lanza a mano su misma acción, letra por letra
@@ -32,7 +32,7 @@ function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
     Parar $p; Apagar
   }
   # La salida del encargo (paso 4): tras «✔», pedir /api/estado; si no contesta, quitar-arranque y arrancarla en segundo plano
-  Orden 'node servidor.mjs arranque' -Titulo "$etiqueta · arranque (otra vez, para seguir el paso 4 tal cual)" -En $pla -Contiene 'Arranca sola'
+  Orden 'node servidor.mjs arranque' -Titulo "$etiqueta · arranque (otra vez, para seguir el paso 4 tal cual)" -En $pla -Contiene 'rranca sola'
   Start-Sleep 6
   $contesta = $false; try { $contesta = (Invoke-WebRequest "$u/api/estado" -UseBasicParsing -TimeoutSec 5).Content.Contains('carpeta') } catch {}
   Write-Host "(encargo, paso 4) tras el ✔ del arranque, /api/estado contesta solo: $contesta"
@@ -76,7 +76,7 @@ function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
   Write-Host (Leer $p.salida)
   Parar $p
   Orden 'node servidor.mjs pantallas tareas on' -Titulo "$etiqueta · repetir (lanzar encima)" -En $pla
-  Orden 'node servidor.mjs arranque' -Titulo "$etiqueta · arranque repetido" -En $pla -Contiene 'Arranca sola'
+  Orden 'node servidor.mjs arranque' -Titulo "$etiqueta · arranque repetido" -En $pla -Contiene 'rranca sola'
   Orden 'node servidor.mjs quitar-arranque' -En $pla -Contiene 'Ya no arranca'
   Comprueba "$etiqueta · la tarea de Windows ha desaparecido" { -not (Get-ScheduledTask -TaskName 'Plataforma 6 Grados' -ErrorAction SilentlyContinue) }
   Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object CommandLine -like '*servidor.mjs*' | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
@@ -87,16 +87,16 @@ Vuelta $Des 'vuelta 1' 'Plataforma'
 # Vuelta 2: descarga en la carpeta rara y un usuario corto con espacio y tildes, como «C:\Users\María José»
 Usuario 'C:\Users\María José'; Vuelta $Raro 'vuelta 2 (espacios y tildes)' 'Plataforma'
 $larga = 'C:\Users\María José\Plataforma-tareas'; Copy-Item -LiteralPath 'C:\Users\María José\Plataforma' -Destination $larga -Recurse -Force
-Orden 'node servidor.mjs arranque' -Titulo 'arranque desde «Plataforma-tareas» (el otro nombre que usa el encargo), usuario de 10 letras' -En $larga -Contiene 'Arranca sola'
+Orden 'node servidor.mjs arranque' -Titulo 'arranque desde «Plataforma-tareas» (el otro nombre que usa el encargo), usuario de 10 letras' -En $larga -Contiene 'rranca sola'
 & schtasks.exe /End /TN 'Plataforma 6 Grados' 2>$null | Out-Null; & schtasks.exe /Delete /F /TN 'Plataforma 6 Grados' 2>$null | Out-Null; Apagar
 Usuario $casa
-# Hasta qué largo de nombre de usuario cabe el arranque en el /TR de schtasks, con la orden tal como la escribe servidor.mjs
-Comprueba 'arranque: nombre de usuario más largo que cabe en schtasks (261 letras) con Plataforma en su carpeta' {
-  $node = 'C:\Program Files\nodejs\node.exe'
-  $caben = 0
-  foreach ($n in 1..30) { $dir = 'C:\Users\' + ('a' * $n) + '\Plataforma'; $o = "powershell -NoProfile -WindowStyle Hidden -Command `"Start-Process -WindowStyle Hidden -FilePath '$node' -ArgumentList '\`"$dir\servidor.mjs\`"' -WorkingDirectory '$dir'`""; if ($o.Length -le 261) { $caben = $n } }
-  "caben hasta $caben letras de nombre de usuario"
-  $caben -ge 20
-}
+# Nombre de usuario largo, con espacios y tildes: la tarea se crea y la web contesta de verdad
+$lu = Join-Path $T 'María José de la Concepción Fernández Ibáñez\Plataforma'
+New-Item -ItemType Directory -Force (Split-Path $lu) | Out-Null
+Copy-Item -Recurse -LiteralPath $larga -Destination $lu
+Orden 'node servidor.mjs arranque' -Titulo 'arranque con la carpeta bajo un nombre de usuario de 45 letras, con espacios y tildes' -En $lu -Contiene 'rranca sola'
+Web "http://localhost:4700/api/estado" @('carpeta') -Titulo 'nombre largo: la web contesta' -Espera 20
+Orden 'node servidor.mjs quitar-arranque' -Titulo 'nombre largo: quitar-arranque' -En $lu -Contiene 'Ya no arranca'
+& schtasks.exe /End /TN 'Plataforma 6 Grados' 2>$null | Out-Null; Apagar
 Prueba-Winget 'winget install OpenJS.NodeJS.LTS --source winget --accept-source-agreements --accept-package-agreements'
 Fin

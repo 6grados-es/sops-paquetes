@@ -38,5 +38,5 @@ try {
     if (orden === 'quitar') await cambiar('archivar');
     if (orden === 'recuperar') await cambiar('desarchivar');
     console.log('Cambiado.');
-  } else console.log('ver · nueva "nombre" [AAAA-MM-DD|sin] · nombre <id> "nuevo" · fecha <id> AAAA-MM-DD|sin · hecha|reabrir|quitar|recuperar <id>');
+  } else console.log("ver · nueva 'nombre' [AAAA-MM-DD|sin] · nombre <id> 'nuevo' · fecha <id> AAAA-MM-DD|sin · hecha|reabrir|quitar|recuperar <id>");
 } catch (e) { console.error('✘ ' + e.message); process.exitCode = 1; }
