@@ -15,8 +15,7 @@ function reglasPrivadas(html) {
   return fich.flatMap((f) => fs.readFileSync(f, 'utf8').split('\n')).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.startsWith('Aa:') ? new RegExp(l.slice(3)) : new RegExp(l, 'i'));
 }
 
-// «-enc UTF-8»: el pdftotext que trae Git para Windows escribe en Latin-1 si no se le dice.
-function sh(cmd, args) { return execFileSync(cmd, cmd === 'pdftotext' ? ['-enc', 'UTF-8', ...args] : args, { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); }
+function sh(cmd, args) { return execFileSync(cmd, cmd === 'pdftotext' ? ['-enc', 'UTF-8', ...args] : args, { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } // -enc: el pdftotext de Git para Windows escribe en Latin-1
 // Una sola forma de comparar palabras (sin tildes, mayúsculas ni signos) y otra de limpiar lo que sale del PDF.
 const norm = (t) => String(t).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const limpio = (t) => String(t).normalize('NFKC').replace(/\s+/g, ' ');
@@ -198,9 +197,7 @@ function contenidoPagina(ch) {
   // OCR de cada página (lo que va dentro de las capturas)
   let ocr = [];
   const enWin = `${process.env.ProgramFiles}\\Tesseract-OCR\\tesseract.exe`, TESS = fs.existsSync(enWin) ? enWin : 'tesseract'; // en Windows no queda en el PATH
-  // Si el instalador bajó el español a Manuales/tessdata, se usa esa carpeta, con ruta suelta por las tildes del usuario.
-  const casa = process.env.MANUALES_CASA || path.join(os.homedir(), 'Manuales'), propio = fs.existsSync(path.join(casa, 'tessdata', 'spa.traineddata'));
-  const datos = propio ? ['--tessdata-dir', 'tessdata'] : [], desde = propio ? casa : undefined;
+  const casa = process.env.MANUALES_CASA || path.join(os.homedir(), 'Manuales'), propio = fs.existsSync(path.join(casa, 'tessdata', 'spa.traineddata')), datos = propio ? ['--tessdata-dir', 'tessdata'] : [], desde = propio ? casa : undefined; // el español que bajó el instalador, con ruta suelta por las tildes
   const lg = spawnSync(TESS, [...datos, '--list-langs'], { encoding: 'utf8', cwd: desde }), lista = `${lg.stdout}\n${lg.stderr}`, hayT = /^spa\r?$/m.test(lista) && /^eng\r?$/m.test(lista);
   try { sh('pdftoppm', ['-r', '150', '-png', pdf, path.join(tmp, 'p')]); // también en las vueltas web: una captura privada no llega a versiones/
     if (hayT) ocr = fs.readdirSync(tmp).filter(f => f.endsWith('.png')).sort().map(f => execFileSync(TESS, [path.join(tmp, f), '-', ...datos, '-l', 'spa+eng'], { cwd: desde, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }));

@@ -170,7 +170,7 @@ if ($prep) {
   Web 'http://127.0.0.1:4800/' -Contiene 'Señales y pedidos de Iñaki, año a año', 'Aprobado por el juez' -Titulo 'el panel abierto enseña el manual nuevo aprobado'
   Orden "python `"$C\scripts\reparar.py`" `"$q`"" -Titulo 'python reparar.py <carpeta>' -En $M -Espera 0, 1
 }
-Orden "python `"$J\scripts\aprender.py`" peso" -Titulo 'python aprender.py peso' -En $M -Espera 0, 1
+Orden "python `"$J\scripts\aprender.py`" peso" -Titulo 'python aprender.py peso' -En $M
 Orden "python `"$J\scripts\aprender.py`" pendiente `"$q`"" -Titulo 'python aprender.py pendiente <carpeta>' -En $M
 Orden "python `"$J\scripts\aprender.py`" dueno `"Aquí hay demasiadas cosas`" --manual `"$q`"" -Titulo 'python aprender.py dueno (corrección del dueño, con tilde)' -En $M
 Parar $p
