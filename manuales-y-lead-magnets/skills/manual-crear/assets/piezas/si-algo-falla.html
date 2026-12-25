@@ -1,0 +1,20 @@
+<!-- pieza:si-algo-falla -->
+<!-- para: qué ve la persona y qué hace cuando algo falla -->
+<!-- fuente: https://code.claude.com/docs/en/desktop-quickstart · 22-dic-2026 -->
+<style>
+.pz-falla{break-inside:avoid;margin:4mm 0}
+.pz-falla h3{font-family:var(--f-tit);font-size:14pt;margin-bottom:2mm}
+.pz-falla .f{display:grid;grid-template-columns:1fr 1.2fr;column-gap:9mm;align-items:center;margin-bottom:2mm;break-inside:avoid}
+.pz-falla .f>span:first-child{border:1.5px dashed var(--acento);border-radius:6mm;padding:2mm 4mm}
+.pz-falla .f>span:last-child::before{content:"→";float:left;margin-left:-10mm;color:var(--acento);font-size:14pt;line-height:1}
+.pz-falla .f>span:last-child{background:var(--suave);border-radius:2mm;padding:2mm 4mm}
+</style>
+<div class="pz-falla" data-pieza="flujo">
+<h3>Si algo falla, sigue la flecha</h3>
+<div class="f"><span>«command not found», o que el programa «no se reconoce»</span><span>Dile a Claude: «instala lo que falta y repite».</span></div>
+<div class="f"><span>Que Claude Code te pide mejorar de plan</span><span>Necesitas un plan de pago de Claude.</span></div>
+<div class="f"><span>{{FALLO_1}}</span><span>{{HAZ_1}}</span></div>
+<div class="f"><span>{{FALLO_2}}</span><span>{{HAZ_2}}</span></div>
+<div class="f"><span>Otra cosa</span><span>Haz una captura, pégasela a Claude y pregunta: «¿qué hago ahora?».</span></div>
+</div>
+<!-- /pieza:si-algo-falla -->

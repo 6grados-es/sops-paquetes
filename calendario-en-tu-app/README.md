@@ -21,5 +21,3 @@ Solo mirar: ves las citas de esta semana, las mismas que en Google Calendar. Apu
 La dirección secreta y la llave son como contraseñas. Se guardan en `.config/calendario-en-tu-app`, dentro de tu carpeta de usuario y fuera de tu aplicación. El calendario solo se enseña en tu ordenador: en una web publicada no sale.
 
 Si ya la tenías, la anterior se guarda en `skills-anteriores`.
-
-Lo probado es con datos inventados y un Google de mentira. «Conectar» con una cuenta de Google de verdad y un Windows de verdad todavía no se han probado.

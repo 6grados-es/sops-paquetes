@@ -12,6 +12,7 @@ Con la carpeta descomprimida, pega esto en Claude:
 
 A mano: en Mac `sh instalar.command`; en Windows `powershell -ExecutionPolicy Bypass -File instalar.ps1`.
 Queda en la carpeta `MiIA` de tu usuario, con un ejemplo inventado (Vivero Las Jaras). Volver a instalar no toca tu material, tus preguntas ni tus ajustes.
+Para quitarlo: borra la carpeta `MiIA` (guarda antes lo tuyo) y las carpetas `ia-preparar` e `ia-examinar` de `.claude/skills`, en tu usuario (y `.claude/skills-anteriores`, si instalaste dos veces).
 La clase del ejemplo lleva un teléfono falso a propósito: la primera vez, `preparar` se para y lo señala. Ese es el revisor trabajando.
 
 ## Usarlo

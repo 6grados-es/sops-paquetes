@@ -43,8 +43,8 @@ Antes de cambiar una semana (corregir, añadir, rehacer) el guion guarda cómo e
 
 ## Cada lunes
 
-Si lo piden, crea en la app una tarea programada **local** (no en la nube: allí no están sus registros), los lunes a la hora que digan, con este texto: «Con la skill horas-ahorradas, cuenta las semanas que falten. No preguntes nada.» Avisa de dos cosas: solo salta con la app abierta y el ordenador despierto, y conviene pulsar «Run now» (Ejecutar ahora) una vez para aprobar los permisos. Si no tienes herramienta para programar, dile cómo crearla: pestaña Code, «Scheduled» (o «Routines»), tarea nueva, solo en este ordenador, semanal.
+Si lo piden, crea en la app una tarea programada **local** (no en la nube: allí no están sus registros), los lunes a la hora que digan, con este texto: «Con la skill horas-ahorradas, cuenta las semanas que falten. No preguntes nada.» Avisa de dos cosas: solo salta con la app abierta y el ordenador despierto, y conviene pulsar «Run now» (Ejecutar ahora) una vez para aprobar los permisos. Si no tienes herramienta para programar, dile cómo crearla: pestaña Code, «Scheduled» (o «Routines»), tarea nueva, solo en este ordenador, semanal, y en la carpeta la del usuario.
 
 ## Enseñar cómo queda
 
-`demo` genera una semana inventada en `mis-horas-ahorradas/ejemplo/`, sin tocar sus datos.
+`demo` genera una semana inventada en `mis-horas-ahorradas/ejemplo/`, sin tocar sus datos. Sus primeras cifras son altas a propósito, para que se vean los frenos: no las tomes como tarifa.

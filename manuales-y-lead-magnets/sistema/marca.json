@@ -1,0 +1,20 @@
+{
+  "nombre": "Estudio Faro",
+  "logo": "logo.svg",
+  "web": "https://example.com",
+  "boton": {
+    "texto": "Reserva 20 minutos",
+    "url": "https://example.com/reserva"
+  },
+  "colores": {
+    "tinta": "#1c2430",
+    "papel": "#ffffff",
+    "acento": "#0f6b6b",
+    "suave": "#eef4f3"
+  },
+  "tipografia": {
+    "titulos": "\"Fraunces\",serif",
+    "texto": "\"Inter\",sans-serif"
+  },
+  "fuentes_propias": []
+}

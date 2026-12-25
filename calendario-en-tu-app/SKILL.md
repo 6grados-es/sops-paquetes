@@ -36,7 +36,7 @@ Según lo que tenga:
 | servidor en Node, Express o Vite | monta `calendario.manejar(req, res)` como dice `poner.mjs`, antes del resto de rutas; pon el `<div>` y el `<script>` de la fila de arriba en la página donde quiera verlo y reinicia su aplicación |
 | otra cosa (Python, PHP, Next.js…) | deja la pantalla sola y pon en su aplicación un enlace a `http://localhost:4710` |
 
-Para que case con su aplicación, cambia en `calendario/pantalla.css` las tres variables de `.cet`: `--cet-t` (texto y botón principal), `--cet-g` (texto gris) y `--cet-l` (líneas). Si vuelves a lanzar `poner.mjs`, el CSS vuelve al original: ponlas otra vez, y repite `--puerto` si lo usaste.
+Para que case con su aplicación, cambia en `calendario/pantalla.css` las cuatro variables de `.cet`: `--cet-t` (texto y botón principal), `--cet-g` (texto gris), `--cet-l` (líneas) y `--cet-a` (el día de hoy: el color de su marca). Si vuelves a lanzar `poner.mjs`, el CSS vuelve al original: ponlas otra vez, y repite `--puerto` si lo usaste.
 
 **Si su aplicación está publicada en internet** (`poner.mjs` se para y lo dice): explícale que enseñar ahí su calendario se lo enseña a cualquiera, y que este módulo solo contesta en su ordenador, así que en la web publicada no saldrá. Sigue solo si dice que sí a tenerlo en su ordenador (`--aunque-este-publicada`). No quites ese freno ni montes un túnel o un reenvío para saltártelo.
 

@@ -1,0 +1,22 @@
+<!-- pieza:antes-del-encargo -->
+<!-- para: qué tener listo antes de pegar el encargo -->
+<!-- fuente: https://code.claude.com/docs/en/desktop-quickstart · 22-dic-2026 -->
+<!-- fuente: https://code.claude.com/docs/en/permission-modes · 22-dic-2026 -->
+<style>
+.pz-antes{break-inside:avoid;margin:4mm 0}
+.pz-antes h3{font-family:var(--f-tit);font-size:14pt;margin-bottom:2mm}
+.pz-antes ul{list-style:none}
+.pz-antes li{display:flex;gap:3mm;padding:2mm 0;border-top:1px solid var(--linea)}
+.pz-antes li::before{content:"";flex:none;width:4mm;height:4mm;margin-top:.5mm;border:2px solid var(--acento);border-radius:1mm}
+</style>
+<div class="pz-antes" data-pieza="framework">
+<h3>Ten esto a mano antes de pegar el encargo</h3>
+<ul>
+<li><span><b>La app de Claude</b> en tu ordenador (claude.com/download), con un plan de pago. Entra en la pestaña <b>Code</b> y abre {{CARPETA}}.</span></li>
+<li><span>El modo de permisos, debajo de donde escribes: míralo antes del primer mensaje. Decide cuánto te pregunta. Si te pide permiso para algo que has pedido, «Permitir una vez».</span></li>
+<li><span>Programas: {{PROGRAMAS}}. Si falta alguno, lo instala tu Claude.</span></li>
+<li><span>Cuentas en las que vas a entrar: {{CUENTAS}}.</span></li>
+<li><span>A mano: {{A_MANO}}.</span></li>
+</ul>
+</div>
+<!-- /pieza:antes-del-encargo -->

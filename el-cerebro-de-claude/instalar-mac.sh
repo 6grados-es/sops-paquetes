@@ -22,7 +22,7 @@ while [ $# -gt 0 ]; do
 done
 
 general="$base/CLAUDE.md"
-tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/cerebro.XXXXXX"); trap 'rm -rf "$tmp"' EXIT
 
 # Tu archivo sin la seccion «## Mi cerebro» (solo ese titulo exacto, o seguido de un parentesis). Lo que va
 # entre ``` no cuenta como titulo.

@@ -60,7 +60,7 @@ ${barra('sin IA', f.sin_ia, 'sin')}${barra('tú', f.rato, 'tu')}
 <div class="dias">${['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'].map((d, i) => `<div><b>${d}</b><span>${maxDia[i] ? maxDia[i] + "'" : '·'}</span></div>`).join('')}</div>
 <div class="relojes"><div class="reloj"><small>sin IA habrías tardado</small><strong>${hm(t.sin_ia)}</strong></div><div class="reloj"><small>tú has estado</small><strong>${hm(t.rato)}</strong></div><div class="sello">ahorro<strong>${hm(t.ahorro)}</strong></div></div>
 </section>
-<p class="mini">En cada día, los minutos que estuviste tú con Claude (incluido ponerlo a punto, que no suma). «Sin IA» es una estimación, no una medida.</p>
+<p class="mini">En cada día, los minutos que estuviste tú con Claude (incluido ponerlo a punto, que no suma). «Sin IA» es una estimación, no una medida.${t.ahorro > t.sin_ia - t.rato ? ` La resta no da justa: ${hm(t.ahorro - (t.sin_ia - t.rato))} de tu rato en tareas que no ahorraron no restan.` : ''}</p>
 <section><h2>Tarea por tarea</h2><ol class="tareas">${tareas.map(fila).join('\n') || '<li>No hay tareas.</li>'}</ol>
 ${puesta.length ? `<p class="mini" style="margin-top:14px">Aparte, sin sumar: ${puesta.map((f) => `${esc(f.tarea)}, ${hm(f.rato)}`).join(' · ')} (poner a punto Claude).</p>` : ''}</section>
 <section><h2>Semana a semana (ahorro)</h2><div class="historia">${hist.map((x) => `<div class="barra"><span>${fecha(x.semana)}${x.reglas !== s.reglas ? ' *' : ''}</span><span><i style="width:${((100 * totales(x).ahorro) / maxH).toFixed(1)}%"></i></span><span>${hm(totales(x).ahorro)}</span></div>`).join('')}</div>

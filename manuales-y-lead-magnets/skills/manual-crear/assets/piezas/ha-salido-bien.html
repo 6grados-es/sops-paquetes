@@ -1,0 +1,19 @@
+<!-- pieza:ha-salido-bien -->
+<!-- para: cómo sabe la persona que ha salido -->
+<style>
+.pz-bien{break-inside:avoid;margin:4mm 0}
+.pz-bien h3{font-family:var(--f-tit);font-size:14pt;margin-bottom:2mm}
+.pz-bien ol{list-style:none;display:flex;gap:3mm;margin-top:4mm}
+.pz-bien li{flex:1;border-top:3px solid var(--acento);padding-top:2mm}
+.pz-bien li::before{content:"";display:block;width:8mm;height:8mm;border:2px solid var(--acento);border-radius:50%;margin-bottom:2mm}
+</style>
+<div class="pz-bien" data-pieza="estados">
+<h3>Comprueba que ha salido</h3>
+<p>Rellena cada círculo cuando lo veas con tus ojos, no porque Claude lo diga.</p>
+<ol>
+<li>{{VES_1}}</li>
+<li>{{VES_2}}</li>
+<li>{{VES_3}}</li>
+</ol>
+</div>
+<!-- /pieza:ha-salido-bien -->

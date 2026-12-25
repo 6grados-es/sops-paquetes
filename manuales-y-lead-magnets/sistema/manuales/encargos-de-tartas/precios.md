@@ -1,0 +1,3 @@
+claude.com/pricing, 24-dic-2026: «The Pro plan costs $20 per month if billed monthly». «Claude Code is included in Pro, not Free.»
+code.claude.com/docs/en/desktop-quickstart, 24-dic-2026: «You need a Pro, Max, Ultra, Team, or Enterprise subscription». «Manual: Claude proposes each change and waits for your approval before applying it».
+code.claude.com/docs/en/desktop-quickstart, 24-dic-2026: «Click the Code tab at the top of the sidebar»; «Prompt to upgrade: you need to subscribe to a paid plan first»; «Prompt to sign in online: complete the sign-in and restart the app»; «select Open folder…, and choose your project's directory».
