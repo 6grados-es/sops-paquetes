@@ -36,12 +36,12 @@ function Vuelta([string]$dir, [string]$etiqueta, [string]$nombre) {
   Start-Sleep 6
   $contesta = $false; try { $contesta = (Invoke-WebRequest "$u/api/estado" -UseBasicParsing -TimeoutSec 5).Content.Contains('carpeta') } catch {}
   Write-Host "(encargo, paso 4) tras el ✔ del arranque, /api/estado contesta solo: $contesta"
-  if (-not $contesta) {
-    Orden 'node servidor.mjs quitar-arranque' -Titulo "$etiqueta · paso 4: no contesta, quitar-arranque" -En $pla
-    Orden "Start-Process -WindowStyle Hidden -FilePath node -ArgumentList 'servidor.mjs' -WorkingDirectory '$pla'" -Titulo "$etiqueta · paso 4: arrancarla en segundo plano (Start-Process oculto)" -En $pla
-    Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · paso 4: sigue viva al cerrarse la terminal que la lanzó y contesta" -Espera 20
-    Apagar
-  }
+  # La salida de repuesto se prueba siempre, conteste o no el arranque: es una orden del encargo
+  Orden 'node servidor.mjs quitar-arranque' -Titulo "$etiqueta · paso 4, salida de repuesto: quitar-arranque" -En $pla
+  Orden "Start-Process -WindowStyle Hidden -FilePath node -ArgumentList 'servidor.mjs' -WorkingDirectory '$pla'" -Titulo "$etiqueta · paso 4: arrancarla en segundo plano (Start-Process oculto)" -En $pla
+  Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · paso 4: sigue viva al cerrarse la terminal que la lanzó y contesta" -Espera 20
+  Apagar
+
   $p = Fondo 'node' 'servidor.mjs' $pla
   Web "$u/" @('Tareas') -Titulo "$etiqueta · la página"
   Web "$u/api/estado" @('carpeta') -Titulo "$etiqueta · /api/estado"
